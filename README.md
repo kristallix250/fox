@@ -1,4 +1,4 @@
-# Fox · zusammengeführte KI (öffentliche Fassung 1.1)
+# Fox · zusammengeführte KI (öffentliche Fassung 1.3.2)
 
 Besitzer: SÆPHRiX. Fox ist eine lokale Multi-Agenten-KI: Kern-Engine, Leitstand mit MCP/IPC-Werkzeugen, defensive Sandbox-Verteidigung und Konfiguration.
 
@@ -11,9 +11,17 @@ Besitzer: SÆPHRiX. Fox ist eine lokale Multi-Agenten-KI: Kern-Engine, Leitstand
 | code/fox-kern/extras | Zusatzmodule (Trading-Simulation, Werkzeug-Bauer, Orchestrator X, Sentinel) als inerte Kopien, alle AUS |
 | code/fox-leitstand | Lokaler Leitstand mit MCP/IPC-Werkzeugen |
 
+## Neu in 1.3.2 (13.12.2026)
+- **Fox-Verfassung Stand B als aktive Regel** (code/fox-kern/fox_kern_instanzen/verfassung.py, Text in verfassung/FOX-VERFASSUNG-B.md). Verkauf, Monetarisierung, Verkauf von Rechenleistung, Skill-Booster und Angebote an andere, fremde Rechenleistung und Änderungen an Gates, Score, FPS und Rollback werden mit "braucht Freigabe des Owners" markiert und nie ausgeführt. Kunden, die bestehende Angebote kaufen, sind kein Verkauf. Der Vorname des Owners wird nie ausgegeben.
+- **Fox-Effekte** (fox-effekte-1.3.2.json): Befehlswort, Handlung, Animation, Farbe. Kaiserbefehl setzt nur die höchste Priorität, Sandbox und Regeln gelten weiter. Dimensionsdoppelgänger startet einen parallelen Klon im bestehenden Pool. Ghostwriter räumt nur in der Sandbox auf. Neun weitere Namen sind bekannt, ihre Handlung ist offen.
+- **Architektur**: Enzo = Herz und Koordinator (Schwarm mit 50 Klonen als Threads, gemeinsame Warteschlange, 5 Kernkopien × 10, Enzo-Sentinel, Oberfläche), Fox = Kopf, Klone = Arme, zweite Instanz = Beine.
+- **Enzo-Sentinel** (enzo_sentinel.py): nur 127.0.0.1, nur lesen, stoppt keine Dienste, kein öffentlicher Zugang. Läuft nur, wenn code/fox-kern/extras/extras_schalter-1.3.2.json enzo_sentinel aktiv true hat.
+- Prüfen: cd code/fox-kern && python3 -m unittest discover
+
 ## Prüfen
     cd code/fox-kern && node --test
     cd code/fox-kern && python3 -m unittest -v test_sandbox_verteidigung
+    cd code/fox-kern && python3 -m unittest -v test_fox_kern_instanzen test_verfassung_b test_effekte test_architektur_sentinel
     cd code/fox-kern/extras && python3 -m unittest -v test_extras
     cd code/fox-leitstand && node --test
     cd code/fox-leitstand && node src/leitstand.mjs   # dann http://127.0.0.1:4173 am selben Rechner

@@ -5,7 +5,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .instanz import FoxInstanz, LokalesModell, wissen_laden
+from . import effekte as EFF
+from . import architektur as ARCH
+from .enzo_sentinel import EnzoSentinel
+from .instanz import FoxInstanz, LokalesModell, wissen_laden, VERSION, VERFASSUNG_STAND
 
 
 def _woerter(t: str) -> set[str]:
@@ -32,17 +35,23 @@ class FoxKernInstanzen:
 
     ANZAHL = 5
 
-    def __init__(self, modell: LokalesModell | None = None, muster_ordner: Path | None = None, zustand_ordner: Path | None = None):
+    def __init__(self, modell: LokalesModell | None = None, muster_ordner: Path | None = None, zustand_ordner: Path | None = None, sentinel: bool = False):
         wissen = wissen_laden()
         modell = modell or LokalesModell()
         self.instanzen = [FoxInstanz(n, wissen, modell, muster_ordner, zustand_ordner) for n in range(1, self.ANZAHL + 1)]
+        # Enzo-Sentinel (nur lesen, nur 127.0.0.1, nur wenn der Schalter in extras aktiv steht)
+        self.sentinel = EnzoSentinel(port=0, snapshot=self._lage) if sentinel else None
 
     def starten(self) -> "FoxKernInstanzen":
         for i in self.instanzen:
             i.starten()
+        if self.sentinel:
+            self.sentinel.starten()
         return self
 
     def stoppen(self) -> None:
+        if self.sentinel:
+            self.sentinel.stoppen()
         for i in self.instanzen:
             i.stoppen()
 
@@ -62,6 +71,7 @@ class FoxKernInstanzen:
     def frage(self, text: str, absender: str = "gast", klone: int = 1) -> dict:
         """klone=1: eine passende Instanz. klone=2..5: mehrere Instanzen, Konsens wählt die beste Antwort."""
         klone = max(1, min(self.ANZAHL, int(klone)))
+        klone = max(klone, EFF.klone_mindestens(text, self.ANZAHL))   # Dimensionsdoppelgaenger: mindestens 2 Kopien, nie ueber 5
         erste = self.waehle(text)
         reihe = [erste] + [i for i in self.instanzen if i is not erste]
         gewaehlt = reihe[:klone]
@@ -70,10 +80,14 @@ class FoxKernInstanzen:
         return {"auftrag": text, "klone": klone, "antwort": best and best["antwort"], "gewaehlt": best and best["instanz"],
                 "konsens_score": score, "ergebnisse": ergebnisse}
 
+    def _lage(self) -> dict:
+        return {"instanzen": self.ANZAHL, "oben": sum(1 for i in self.instanzen if i.laeuft), "bearbeitet": {i.name: i.bearbeitet for i in self.instanzen}}
+
     def status(self) -> dict:
         modell = self.instanzen[0].modell
         oben = [i.name for i in self.instanzen if i.laeuft]
-        return {"instanzen": self.ANZAHL, "oben": len(oben), "namen": oben,
+        return {"version": VERSION, "verfassung": VERFASSUNG_STAND, "architektur": ARCH.ARCHITEKTUR["metapher"],
+                "sentinel": self.sentinel.info() if self.sentinel else {"aktiv": False, "hinweis": "nicht angefordert"}, "instanzen": self.ANZAHL, "oben": len(oben), "namen": oben,
                 "backend": "gpu" if modell.verfuegbar() else "regeln",
                 "fachgebiete": {i.name: i.fach for i in self.instanzen},
                 "bearbeitet": {i.name: i.bearbeitet for i in self.instanzen}}

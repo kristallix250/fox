@@ -1,0 +1,38 @@
+{
+  "hinweis": "Version 1.3.2: nur der Enzo-Sentinel ist AN (Freigabe des Owners SÆPHRiX, 13.12.2026). Er bindet nur an 127.0.0.1 und ist nur lesend. Alle anderen Zusatzmodule bleiben AUS. Der alte Stand steht unveraendert in extras_schalter.json.",
+  "aktiviert_durch": "Freigabe SÆPHRiX (Owner), 13.12.2026",
+  "module": {
+    "trading_simulation": {
+      "aktiv": false
+    },
+    "trading_apex_ipc": {
+      "aktiv": false
+    },
+    "trading_shadow": {
+      "aktiv": false
+    },
+    "werkzeug_bauer": {
+      "aktiv": false
+    },
+    "orchestrator_x": {
+      "aktiv": false
+    },
+    "enzo_sentinel": {
+      "aktiv": true,
+      "quellcode": "fox_kern_instanzen/enzo_sentinel.py",
+      "bind": "127.0.0.1",
+      "modus": "nur lesen und beobachten",
+      "netzwerk": "nur Loopback, keine Firewall-Regel, kein oeffentlicher Zugang",
+      "original": "quellcode/sentinel.py bleibt AUS (lauschte auf allen Schnittstellen)"
+    },
+    "zahlung_bridge": {
+      "aktiv": false
+    },
+    "hauptbuch": {
+      "aktiv": false
+    },
+    "lizenz": {
+      "aktiv": false
+    }
+  }
+}

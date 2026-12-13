@@ -20,6 +20,10 @@ import urllib.request
 from collections import deque
 from pathlib import Path
 
+from . import verfassung as VERF
+from . import effekte as EFF
+from . import architektur as ARCH
+
 HIER = Path(__file__).resolve().parent
 WISSEN_ORDNER = HIER / "wissen"
 CONFIG_PFAD = HIER.parents[2] / "config.json"
@@ -32,6 +36,9 @@ FACHGEBIETE = {
     4: ("kosten-tarife", "Preise, Abos, Spielstunde, Terminal", ("preis", "kosten", "abo", "tarif", "euro", "spielstunde", "terminal", "stunde")),
     5: ("zusammenfassung", "Verdichten und Gegenlesen", ("fasse", "zusammenfass", "verdichte", "kurz", "gegenlesen", "überblick", "ueberblick")),
 }
+
+VERSION = "1.3.2"
+VERFASSUNG_STAND = VERF.STAND
 
 BESITZER_NAMEN = {"saephrix"}
 
@@ -342,24 +349,41 @@ class FoxInstanz:
         sv = _sandbox().pruefen(text, self.muster_ordner)
         if not sv["weiter"]:
             antwort = "Diese Eingabe wirkt verdächtig (%s). Ich habe sie in die Sandbox umgeleitet und nicht ausgeführt." % ", ".join(sv["bewertung"]["regeln"])
-            return {**basis, "antwort": antwort, "quelle": "sandbox", "regeln": sv["bewertung"]["regeln"],
+            return {**basis, "antwort": VERF.bereinigen(antwort), "quelle": "sandbox", "verfassung": VERF.STAND, "regeln": sv["bewertung"]["regeln"],
                     "dauer_s": round(time.time() - t0, 3)}
-        if text.startswith("/"):
+        regel = VERF.pruefen(text)
+        if regel:
+            # Verfassung B: Freigabe-Pflicht und Zustimmungsfrage, nichts wird ausgefuehrt
+            antwort, quelle = regel["antwort"], "verfassung" if regel["typ"] == "verfassung" else "freigabe"
+            extra = {"regel": regel["regel"], "freigabe_noetig": bool(regel.get("freigabe_noetig"))}
+        elif EFF.erkennen(text) and not text.strip().lower().startswith("/effekte"):
+            # Fox-Effekte (nach Sandbox und Verfassung): Handlung, Animation, Farbe; Kaiserbefehl = nur Prioritaets-Flag
+            ef = EFF.verarbeiten(text, self._aus_wissen)
+            antwort, quelle = ef["antwort"], "effekt"
+            extra = {"effekte": ef["effekte"], "aktion": ef["aktion"], "prioritaet": ef["prioritaet"]}
+            if ef["weiter_mit"]:
+                a2, _q = self._antwort(ef["weiter_mit"], besitzer)
+                antwort = antwort + " " + a2
+        elif text.startswith("/"):
             antwort = self._befehl(text, besitzer)
             quelle = "befehl"
+            extra = {}
         else:
             antwort, quelle = self._antwort(text, besitzer)
+            extra = {}
         self._merken(text, antwort)
         self.bearbeitet += 1
         if (not besitzer) and re.search(r"\bich bin s(ae|æ)phrix\b", text.lower()):
             antwort += " (Hinweis: SÆPHRiX erkenne ich nur über die Anmeldung, nicht über Text.)"
-        return {**basis, "antwort": gruss + antwort, "quelle": quelle, "dauer_s": round(time.time() - t0, 3)}
+        final = VERF.bereinigen(gruss + antwort)
+        return {**basis, **extra, "antwort": final, "quelle": quelle, "verfassung": VERF.STAND,
+                "namensfilter": final != gruss + antwort, "dauer_s": round(time.time() - t0, 3)}
 
     def _befehl(self, text: str, besitzer: bool) -> str:
         teile = text.split(None, 1)
         cmd, arg = teile[0].lower(), (teile[1] if len(teile) > 1 else "")
         if cmd == "/hilfe":
-            return "Befehle: /hilfe, /wer, /status, /haltungen, /abo, /wissen <frage>. Weitere Befehle bestätige ich nur für SÆPHRiX; ausgeführt wird erst nach seinem Ja."
+            return "Befehle: /hilfe, /wer, /status, /haltungen, /abo, /verfassung, /effekte, /architektur, /wissen <frage>. Weitere Befehle bestätige ich nur für SÆPHRiX; ausgeführt wird erst nach seinem Ja."
         if cmd == "/wer":
             return "Ich bin %s, eine Fox-Kerninstanz. Fachgebiet: %s (%s)." % (self.name, self.fach, self.beschreibung)
         if cmd == "/status":
@@ -369,6 +393,12 @@ class FoxInstanz:
             return "Aktive Haltungen: %s. Täuschende Haltungen sind aus." % ", ".join(aktive_haltungen())
         if cmd == "/abo":
             return abo_tabelle()
+        if cmd == "/architektur":
+            return ARCH.BESCHREIBUNG
+        if cmd == "/effekte":
+            return EFF.uebersicht()
+        if cmd == "/verfassung":
+            return VERF.VERFASSUNG_KURZ
         if cmd == "/wissen":
             return self._aus_wissen(arg or "fox")
         if not besitzer:

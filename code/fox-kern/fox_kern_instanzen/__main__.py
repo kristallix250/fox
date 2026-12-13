@@ -12,9 +12,10 @@ def main() -> int:
     p.add_argument("--auftrag", help="Einzelner Auftrag, danach Ende")
     p.add_argument("--absender", default="gast", help="angemeldeter Absender (SÆPHRiX wird nur darüber erkannt)")
     p.add_argument("--klone", type=int, default=1, help="1 bis 5 Instanzen, Konsens bei mehr als 1")
+    p.add_argument("--sentinel", action="store_true", help="Enzo-Sentinel starten (nur 127.0.0.1, nur lesen, braucht den Schalter in extras)")
     p.add_argument("--status", action="store_true", help="Status ausgeben")
     a = p.parse_args()
-    with FoxKernInstanzen() as fox:
+    with FoxKernInstanzen(sentinel=a.sentinel) as fox:
         if a.status:
             print(json.dumps(fox.status(), ensure_ascii=False, indent=2))
             return 0

@@ -1,0 +1,281 @@
+{
+  "version": "1.3.2",
+  "stand": "2026-12-13",
+  "hinweis": "Fox-Effekte-Tabelle: Befehlswort -> technische Handlung, Animation, Farbe. Nichts wird ausgefuehrt, Aktionen werden nur vorgemerkt oder aus dem Fox-Wissen beantwortet. Kaiserbefehl setzt nur die Prioritaet in der Warteschlange und umgeht weder Sandbox noch Regeln. Befehle mit Aktion 'offen' sind bekannt, der Owner hat noch keine Beschreibung gegeben.",
+  "farben": {
+    "tuerkis_gelb": {
+      "name": "türkis-gelb",
+      "art": "verlauf",
+      "hex": [
+        "#00E5C8",
+        "#FFE14D"
+      ]
+    },
+    "tuerkis_pink": {
+      "name": "türkis-pink",
+      "art": "verlauf",
+      "hex": [
+        "#00E5C8",
+        "#FF4FB8"
+      ]
+    },
+    "rot": {
+      "name": "Rot",
+      "art": "einzeln",
+      "hex": [
+        "#FF3B3B"
+      ]
+    },
+    "blau": {
+      "name": "Blau",
+      "art": "einzeln",
+      "hex": [
+        "#2F6BFF"
+      ]
+    },
+    "rot_cyan": {
+      "name": "Rot/Cyan (Komplementärpaar)",
+      "art": "paar",
+      "hex": [
+        "#FF3B3B",
+        "#00FFFF"
+      ]
+    },
+    "blau_cyan": {
+      "name": "Blau/Cyan",
+      "art": "paar",
+      "hex": [
+        "#2F6BFF",
+        "#00FFFF"
+      ]
+    }
+  },
+  "befehle": [
+    {
+      "id": "kaiserbefehl",
+      "wort": "Kaiserbefehl",
+      "woerter": [
+        "Kaiserbefehl"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "höchste Auftragspriorität",
+      "aktion": "prioritaet_hoechste",
+      "animation": "Goldener Impuls (Kaiser-Impuls)",
+      "farbe": "tuerkis_gelb",
+      "prioritaet": "hoechste",
+      "modifikator": true
+    },
+    {
+      "id": "zerfleischen",
+      "wort": "Zerfleischen",
+      "woerter": [
+        "Zerfleischen"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "akustische / harte Rückmeldung",
+      "aktion": "harte_rueckmeldung",
+      "animation": "Reißwelle",
+      "farbe": "rot_cyan",
+      "ersetzt": "Brüllen"
+    },
+    {
+      "id": "jagd",
+      "wort": "Jagd",
+      "woerter": [
+        "Jagd"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "eigenständige Entwicklung",
+      "aktion": "eigenstaendige_entwicklung",
+      "animation": "Flammenimpuls",
+      "farbe": "rot"
+    },
+    {
+      "id": "futterbeschaffung",
+      "wort": "Futterbeschaffung",
+      "woerter": [
+        "Futterbeschaffung"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "Wissensrecherche",
+      "aktion": "wissensrecherche",
+      "animation": "Datenstrom",
+      "farbe": "blau"
+    },
+    {
+      "id": "zerlegen",
+      "wort": "Zerlegen",
+      "woerter": [
+        "Zerlegen"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "Codeanalyse",
+      "aktion": "codeanalyse",
+      "animation": "Aufspaltung",
+      "farbe": "tuerkis_pink"
+    },
+    {
+      "id": "essen_fressen",
+      "wort": "Essen / Fressen",
+      "woerter": [],
+      "woerter_am_anfang": [
+        "Essen",
+        "Fressen"
+      ],
+      "handlung": "Wissensaufnahme",
+      "aktion": "wissensaufnahme",
+      "animation": "Absorption",
+      "farbe": "tuerkis_pink"
+    },
+    {
+      "id": "zerkratzen",
+      "wort": "Zerkratzen",
+      "woerter": [
+        "Zerkratzen"
+      ],
+      "woerter_am_anfang": [
+        "Kratzen"
+      ],
+      "alias_hinweis": "Kratzen ist Alias von Zerkratzen, nicht von Zerfleischen",
+      "handlung": "Fehlersuche",
+      "aktion": "fehlersuche",
+      "animation": "Krallenspuren",
+      "farbe": "rot"
+    },
+    {
+      "id": "dimensionsdoppelgaenger",
+      "wort": "Dimensionsdoppelgänger",
+      "woerter": [
+        "Dimensionsdoppelgänger"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "startet einen parallelen Fox-Klon, der denselben Auftrag parallel bearbeitet (bestehender Klon-Pool, Grenze 5 Kopien × 10)",
+      "aktion": "paralleler_klon",
+      "animation": "Dimensionsriss / Spiegelbild",
+      "farbe": "blau_cyan",
+      "modifikator": true,
+      "klone_mindestens": 2
+    },
+    {
+      "id": "ghostwriter",
+      "wort": "Ghostwriter",
+      "woerter": [
+        "Ghostwriter"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "räumt Verweise und Reste gelöschter Inhalte in der Sandbox auf und sammelt wiederverwendbare Skills in einer neuen Skills-Datei",
+      "aktion": "sandbox_aufraeumen_skills_sammeln",
+      "animation": "Geisterschrift / Nebelspur",
+      "farbe": "tuerkis_pink",
+      "regeln": "Nichts außerhalb der Sandbox löschen, nichts überschreiben, nur neue Versionen anlegen."
+    },
+    {
+      "id": "feuerblitz",
+      "wort": "Feuerblitz",
+      "woerter": [
+        "Feuerblitz"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    },
+    {
+      "id": "donnerblitz",
+      "wort": "Donnerblitz",
+      "woerter": [
+        "Donnerblitz"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    },
+    {
+      "id": "poseidons_enigma",
+      "wort": "Poseidons Enigma",
+      "woerter": [
+        "Poseidons Enigma"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    },
+    {
+      "id": "foxe_dreizack",
+      "wort": "Foxe Dreizack",
+      "woerter": [
+        "Foxe Dreizack"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    },
+    {
+      "id": "kartenpfote",
+      "wort": "Kartenpfote",
+      "woerter": [
+        "Kartenpfote"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    },
+    {
+      "id": "kammer_des_foxes",
+      "wort": "Kammer des Foxes",
+      "woerter": [
+        "Kammer des Foxes"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    },
+    {
+      "id": "karma_des_foxes",
+      "wort": "Karma des Foxes",
+      "woerter": [
+        "Karma des Foxes"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    },
+    {
+      "id": "zollsturm",
+      "wort": "Zollsturm",
+      "woerter": [
+        "Zollsturm"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    },
+    {
+      "id": "walkuere",
+      "wort": "Walküre",
+      "woerter": [],
+      "woerter_am_anfang": [
+        "Walküre"
+      ],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
+    }
+  ]
+}
