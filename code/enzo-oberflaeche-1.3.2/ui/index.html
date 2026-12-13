@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enzo-Oberfläche · Fox 1.3.2</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">ENZO · HERZ UND OBERFLÄCHE · FOX 1.3.2</p>
+<h1>Enzo-Oberfläche</h1>
+<p>Enzo = Herz, Fox = Kopf, Klone = Arme, zweite Instanz = Beine. Nur mit Anmeldung, nur lokal.</p>
+</header>
+
+<section class="panel" id="login">
+<h2>Anmeldung</h2>
+<form id="loginform">
+<label>Zugangscode<input id="code" type="password" autocomplete="current-password" required></label>
+<button>Anmelden</button>
+</form>
+<p id="loginfehler" role="alert"></p>
+</section>
+
+<section class="panel" id="app" hidden>
+<div class="buehne">
+<iframe id="schatten" src="/schatten-3d.html" title="Schatten 3D, Avatar von Fox" sandbox="allow-scripts allow-same-origin"></iframe>
+<div class="zustand">Schatten: <span id="zustand" data-zustand="idle">idle</span> <span id="farbe"></span></div>
+</div>
+<form id="frageform">
+<label>Frage oder Befehl an Fox<textarea id="frage" rows="3" maxlength="2000" required placeholder="Was kostet die Spielstunde? · /effekte · Zerlegen main.py"></textarea></label>
+<button id="senden">Senden</button>
+<button type="button" class="secondary" id="abmelden">Abmelden</button>
+</form>
+<div id="antwort" aria-live="polite"></div>
+<details><summary>Effekte, Verfassung, Architektur</summary><pre id="info"></pre></details>
+</section>
+</main>
+</body>
+</html>

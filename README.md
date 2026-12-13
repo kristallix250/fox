@@ -18,6 +18,12 @@ Besitzer: SÆPHRiX. Fox ist eine lokale Multi-Agenten-KI: Kern-Engine, Leitstand
 - **Enzo-Sentinel** (enzo_sentinel.py): nur 127.0.0.1, nur lesen, stoppt keine Dienste, kein öffentlicher Zugang. Läuft nur, wenn code/fox-kern/extras/extras_schalter-1.3.2.json enzo_sentinel aktiv true hat.
 - Prüfen: cd code/fox-kern && python3 -m unittest discover
 
+## Neu in 1.3.2: Shadowwalker und Schatten 3D
+- **Shadowwalker** ist als Effekt-Befehl bekannt, die Handlung ist offen (keine Beschreibung). Die Effekt-Tabelle hat 19 Einträge.
+- **Enzo-Oberfläche mit Schatten 3D** (code/enzo-oberflaeche-1.3.2/): WebGL-Fuchs ohne externe Bibliothek und ohne CDN. Zustände: idle, thinking während eine Anfrage bearbeitet wird, speaking während die Antwort gezeigt wird; bei einem Effekt-Befehl färbt sich der Avatar in der Effektfarbe. Nur 127.0.0.1, nur mit Anmeldung; der Zugangscode kommt aus einer eigenen Datei (ENZO_UI_CODE_DATEI) und liegt nicht im Repository.
+    cd code/enzo-oberflaeche-1.3.2 && ENZO_UI_CODE_DATEI=/pfad/zu/eigener-code-datei python3 oberflaeche.py
+    cd code/enzo-oberflaeche-1.3.2 && python3 -m unittest test_enzo_oberflaeche
+
 ## Prüfen
     cd code/fox-kern && node --test
     cd code/fox-kern && python3 -m unittest -v test_sandbox_verteidigung

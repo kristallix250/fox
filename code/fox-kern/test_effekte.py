@@ -22,7 +22,7 @@ ERWARTET = {
     "Dimensionsdoppelgänger": ("paralleler_klon", "Dimensionsriss", "Blau/Cyan", ["#2F6BFF", "#00FFFF"]),
     "Ghostwriter": ("sandbox_aufraeumen_skills_sammeln", "Geisterschrift", "türkis-pink", ["#00E5C8", "#FF4FB8"]),
 }
-OFFEN = ["Feuerblitz", "Donnerblitz", "Poseidons Enigma", "Foxe Dreizack", "Kartenpfote", "Kammer des Foxes", "Karma des Foxes", "Zollsturm", "Walküre"]
+OFFEN = ["Feuerblitz", "Donnerblitz", "Poseidons Enigma", "Foxe Dreizack", "Kartenpfote", "Kammer des Foxes", "Karma des Foxes", "Zollsturm", "Walküre", "Shadowwalker"]
 
 
 class Basis(unittest.TestCase):
@@ -43,7 +43,7 @@ class TestTabelle(unittest.TestCase):
         self.assertEqual(d["farben"]["rot"]["hex"], ["#FF3B3B"])
         self.assertEqual(d["farben"]["blau"]["hex"], ["#2F6BFF"])
         self.assertEqual(d["farben"]["rot_cyan"]["hex"], ["#FF3B3B", "#00FFFF"])
-        self.assertEqual(len(d["befehle"]), 18)
+        self.assertEqual(len(d["befehle"]), 19)
         self.assertEqual(d["farben"]["blau_cyan"]["hex"], ["#2F6BFF", "#00FFFF"])
         self.assertFalse(any(b["wort"].lower().startswith("br") for b in d["befehle"]), "Bruellen ist ersetzt")
 

@@ -276,6 +276,18 @@
       "aktion": "offen",
       "animation": null,
       "farbe": null
+    },
+    {
+      "id": "shadowwalker",
+      "wort": "Shadowwalker",
+      "woerter": [
+        "Shadowwalker"
+      ],
+      "woerter_am_anfang": [],
+      "handlung": "offen",
+      "aktion": "offen",
+      "animation": null,
+      "farbe": null
     }
   ]
 }
