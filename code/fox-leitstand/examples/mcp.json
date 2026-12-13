@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "fox": {"command":"node","args":["/ABSOLUTER/PFAD/fox-schnittstellen/src/entry.mjs","fox","mcp"]},
+    "marketing": {"command":"node","args":["/ABSOLUTER/PFAD/fox-schnittstellen/src/entry.mjs","marketing","mcp"]}
+  }
+}

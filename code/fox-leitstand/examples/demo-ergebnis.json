@@ -1,0 +1,36 @@
+{
+  "fixture": true,
+  "frame": {
+    "samples": 4,
+    "budget_ms": 16.666666666666668,
+    "p50_ms": 10,
+    "p95_ms": 18,
+    "p99_ms": 18,
+    "over_budget": 1
+  },
+  "draft": {
+    "status": "draft",
+    "project": "Beispiel",
+    "product": "Beispiel-Spiel",
+    "audience": "Testgruppe",
+    "goal": "Testfeedback",
+    "claims_from_supplied_evidence": [
+      {
+        "id": "fps-messung",
+        "area": "gaming",
+        "source": "Beispielmessung-01",
+        "text": "Vier Test-Framezeiten ausgewertet."
+      }
+    ],
+    "held": [
+      {
+        "id": "sicherheitszusage",
+        "area": "sicherheit",
+        "source": "noch-offen",
+        "text": "Alle Sicherheitsprüfungen bestanden."
+      }
+    ],
+    "source_hash": "d414e3f5c077e63a917b3c8a848487e6fd00167e19872bae56362b9a26a82694",
+    "published": false
+  }
+}

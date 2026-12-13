@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- Copyright (c) 2026 SÆPHRiX -->
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fox × Fox-Marketing | Leitstand</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body><main>
+<header><p class="eyebrow">NACHTSTROM / LOKALER LEITSTAND</p><h1>Fox <span>×</span> Fox-Marketing</h1><p>Projektbelege prüfen, Werkzeuge ausführen und Marketingentwürfe ableiten.</p><p id="connection" role="status">Lokale Prozesse werden geprüft …</p></header>
+<section class="panel"><div class="eyebrow">01 / FOX → Fox-Marketing</div><h2>Projektübergabe</h2>
+<p>Fox verpackt deine Angaben mit einer Prüfsumme. Fox-Marketing übernimmt in den Entwurf nur Aussagen mit passender, von dir bestätigter Belegreferenz. Das ist keine unabhängige Prüfung und veröffentlicht nichts.</p>
+<button type="button" class="secondary" id="example">Testfall einsetzen</button>
+<form id="handover">
+<div class="columns"><label>Projektkennung<input name="project" placeholder="mein-projekt" required maxlength="80"></label><label>Produkt<input name="product" required maxlength="100"></label>
+<label>Zielgruppe<input name="audience" required maxlength="160"></label><label>Ziel<input name="goal" required maxlength="160"></label></div>
+<div class="columns"><label>Belege (JSON)<textarea name="areas" rows="8" required placeholder='[{"area":"gaming","verified":true,"evidence":"messung-01"}]'></textarea></label>
+<label>Aussagen (JSON)<textarea name="claims" rows="8" required placeholder='[{"id":"fps","area":"gaming","source":"messung-01","text":"Framezeiten ausgewertet."}]'></textarea></label></div>
+<button>Entwurf erstellen</button></form>
+<div id="brief" aria-live="polite"></div></section>
+<section class="panel"><div class="eyebrow">02 / BEIDE PROZESSE</div><h2>Werkzeug-Konsole</h2>
+<form id="toolform"><label>Werkzeug<select id="tools" required><option value="">Wird geladen …</option></select></label>
+<p id="description"></p><details><summary>Eingabeschema anzeigen</summary><pre id="schema"></pre></details>
+<label>Eingabe (JSON)<textarea id="args" rows="7" spellcheck="false" required>{}</textarea></label><button>Ausführen</button></form><pre id="result" aria-live="polite"></pre></section>
+<section class="panel"><div class="eyebrow">03 / INTEGRATIONSSTAND</div><h2>Quellen und offene Anschlüsse</h2>
+<dl><dt>Fox und Fox-Marketing</dt><dd>Lokale Werkzeuge, getrennte Prozesse. MCP separat über die Kommandozeile.</dd><dt>LEO und Enzo</dt><dd>Werkzeug für übergebene Frame-Daten vorhanden; keine laufende Anbindung.</dd><dt>DASH und NEXUS</dt><dd>Vorhandene Referenzpakete, hier nicht als Laufzeit eingebunden.</dd><dt>Genesis und Nemesis</dt><dd>Originalquellen nicht verifiziert; keine erfundene Integration.</dd></dl></section>
+</main></body></html>

@@ -1,0 +1,28 @@
+v24.24.0
+✔ Gaming: P95 und Budgetverletzungen korrekt (1.739955ms)
+✔ Design: Kontrast Schwarz/Weiß 21, identische Farben 1 (0.629055ms)
+✔ Anime: Framegenaue Grenzen ohne Rundungsverlust (0.411889ms)
+✔ Architektur: Reihenfolge, kritischer Pfad, Zyklus und fehlende Referenz (0.794354ms)
+✔ Sicherheit: Fremdfelder, Rollenwechsel, Shell- und Gehirnrechte abgelehnt (0.408344ms)
+✔ Enzo/LEO-Umschlag wird numerisch ausgewertet; fremdes Projekt und Tupeltyp scheitern (0.509736ms)
+✔ Fox-Marketing übernimmt nur beleggleiche Claims, Manipulation scheitert (0.945161ms)
+✔ Marketing-Rechner: kein Break-even ohne Beiträge (0.267982ms)
+✔ Content-Kalender: Schaltjahr, ungültiges Datum und Entwurfsstatus (1.182897ms)
+✔ Zwei reale IPC-Prozesse bilden die nachweisbasierte Übergabe (84.886021ms)
+✔ MCP-Prozess verwirft übergroße Zeile und verarbeitet danach einen Ping (81.41535ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 291.167734
+Offizielles MCP Python SDK: beide stdio-Server gestartet, Tools aufgelistet, Fox → Fox-Marketing und Eingabeablehnung geprüft.
+
+0.2.0 — Lokaler Leitstand, Node v24.24.0, Linux
+- 15/15 Node-Testeinträge bestanden (inklusive dreier HTTP-Untertests).
+- Beide MCP-stdio-Prozesse erneut mit dem offiziellen MCP-Python-SDK getestet.
+- Über lokalen HTTP-Endpunkt: UI und JS erreichbar, zehn Werkzeuge aus realen IPC-Prozessen, Fox → Fox-Marketing, zurückgehaltene unbelegte Aussage, abgewiesene geänderte Prüfsummen-Nutzlast.
+- Fremder Host/Ursprung, nicht registriertes Werkzeug und übergroße Eingabe abgewiesen.
+- JavaScript-Syntax geprüft. Darstellung und Bedienung in einem realen Browser oder auf iPhone/Android sind nicht verifiziert.

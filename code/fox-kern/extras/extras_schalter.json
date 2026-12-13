@@ -1,0 +1,55 @@
+{
+  "hinweis": "Alle Zusatzmodule sind AUS. Aktivierung nur mit ausdrücklicher Freigabe von SÆPHRiX (Besitzer).",
+  "aktiviert_durch": null,
+  "module": {
+    "trading_simulation": {
+      "aktiv": false,
+      "quellcode": "quellcode/fox_all_in_one.py",
+      "netzwerk": "gesperrt (abrufen von Kursen wäre echter API-Aufruf)",
+      "braucht": [
+        "Freigabe SÆPHRiX"
+      ]
+    },
+    "trading_apex_ipc": {
+      "aktiv": false,
+      "quellcode": "quellcode/apex.rs",
+      "netzwerk": "Unix-Socket; nicht kompiliert/gestartet",
+      "braucht": [
+        "Freigabe SÆPHRiX"
+      ]
+    },
+    "trading_shadow": {
+      "aktiv": false,
+      "quellcode": "quellcode/shadow_eminence.rs",
+      "netzwerk": "nicht kompiliert/gestartet",
+      "braucht": [
+        "Freigabe SÆPHRiX",
+        "Prüfung Handelsrecht/Risiko"
+      ]
+    },
+    "werkzeug_bauer": {
+      "aktiv": false,
+      "quellcode": "quellcode/verified_tool_builder.py",
+      "netzwerk": "gesperrt (GenAI-Aufruf)",
+      "braucht": [
+        "Freigabe SÆPHRiX"
+      ]
+    },
+    "orchestrator_x": {
+      "aktiv": false,
+      "quellcode": "quellcode/x.py, quellcode/x_cli.py",
+      "netzwerk": "nein",
+      "braucht": [
+        "Freigabe SÆPHRiX"
+      ]
+    },
+    "enzo_sentinel": {
+      "aktiv": false,
+      "quellcode": "quellcode/sentinel.py",
+      "netzwerk": "Server auf 0.0.0.0 im Original: nicht starten",
+      "braucht": [
+        "Freigabe SÆPHRiX"
+      ]
+    }
+  }
+}

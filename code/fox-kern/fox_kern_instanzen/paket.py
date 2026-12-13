@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 SÆPHRiX
+"""Das Paket: fünf Fox-Kerninstanzen in einem Prozess, mit Verteiler und Konsens."""
+from __future__ import annotations
+
+from pathlib import Path
+
+from .instanz import FoxInstanz, LokalesModell, wissen_laden
+
+
+def _woerter(t: str) -> set[str]:
+    return {w.lower().strip(".,!?:;()\"'") for w in t.split() if len(w) > 2}
+
+
+def konsens(ergebnisse: list[dict]) -> tuple[dict | None, float]:
+    """Wählt die Antwort, die den anderen am ähnlichsten ist (wie im Klon-Verteiler)."""
+    ok = [e for e in ergebnisse if e.get("antwort")]
+    if not ok:
+        return None, 0.0
+    if len(ok) == 1:
+        return ok[0], 1.0
+    mengen = [_woerter(e["antwort"]) for e in ok]
+    def sim(a, b):
+        return len(a & b) / max(1, len(a | b))
+    punkte = [sum(sim(mengen[i], mengen[j]) for j in range(len(ok)) if j != i) / (len(ok) - 1) for i in range(len(ok))]
+    i = max(range(len(ok)), key=lambda k: punkte[k])
+    return ok[i], round(punkte[i], 3)
+
+
+class FoxKernInstanzen:
+    """Startet fox-01 bis fox-05. Kein eigenes Deployment, keine GPU nötig (Regelmodus)."""
+
+    ANZAHL = 5
+
+    def __init__(self, modell: LokalesModell | None = None, muster_ordner: Path | None = None, zustand_ordner: Path | None = None):
+        wissen = wissen_laden()
+        modell = modell or LokalesModell()
+        self.instanzen = [FoxInstanz(n, wissen, modell, muster_ordner, zustand_ordner) for n in range(1, self.ANZAHL + 1)]
+
+    def starten(self) -> "FoxKernInstanzen":
+        for i in self.instanzen:
+            i.starten()
+        return self
+
+    def stoppen(self) -> None:
+        for i in self.instanzen:
+            i.stoppen()
+
+    def __enter__(self):
+        return self.starten()
+
+    def __exit__(self, *a):
+        self.stoppen()
+
+    def waehle(self, text: str) -> FoxInstanz:
+        """Routing nach Fachgebiet; ohne Treffer übernimmt fox-01 (wissen-suche)."""
+        if text.strip().startswith("/"):
+            return self.instanzen[0]
+        beste = max(self.instanzen, key=lambda i: (i.passt(text), -i.nr))
+        return beste if beste.passt(text) > 0 else self.instanzen[0]
+
+    def frage(self, text: str, absender: str = "gast", klone: int = 1) -> dict:
+        """klone=1: eine passende Instanz. klone=2..5: mehrere Instanzen, Konsens wählt die beste Antwort."""
+        klone = max(1, min(self.ANZAHL, int(klone)))
+        erste = self.waehle(text)
+        reihe = [erste] + [i for i in self.instanzen if i is not erste]
+        gewaehlt = reihe[:klone]
+        ergebnisse = [i.frage(text, absender) for i in gewaehlt]
+        best, score = konsens(ergebnisse)
+        return {"auftrag": text, "klone": klone, "antwort": best and best["antwort"], "gewaehlt": best and best["instanz"],
+                "konsens_score": score, "ergebnisse": ergebnisse}
+
+    def status(self) -> dict:
+        modell = self.instanzen[0].modell
+        oben = [i.name for i in self.instanzen if i.laeuft]
+        return {"instanzen": self.ANZAHL, "oben": len(oben), "namen": oben,
+                "backend": "gpu" if modell.verfuegbar() else "regeln",
+                "fachgebiete": {i.name: i.fach for i in self.instanzen},
+                "bearbeitet": {i.name: i.bearbeitet for i in self.instanzen}}

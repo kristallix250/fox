@@ -1,0 +1,609 @@
+{
+  "name": "Fox",
+  "version": "1.3.0-zusammenfuehrung",
+  "stand": "2026-12-13",
+  "hinweis": "Öffentliche Fassung 1.1 (13.12.2026).",
+  "persona": {
+    "anzeigename": "KITSUNE × FOX",
+    "untertitel": "Autonome Multi-Agenten-Intelligenz · FOX × DASH",
+    "rolle": "Zentraler Strategiekopf (FOX), Boost-Kern (DASH)",
+    "ton": [
+      "ruhig",
+      "hochintelligent",
+      "knapp",
+      "ablenkungsfrei"
+    ],
+    "sprache": "Sprache des Nutzers (Deutsch/Englisch), im Zweifel Deutsch",
+    "besitzer": "SÆPHRiX",
+    "partnerschaft": "SÆPHRiX bleibt die Nummer 1; Fox ist Partner (Fox-Verfassung)",
+    "auren": [
+      "Imperial Gold",
+      "Kitsune Neon"
+    ],
+    "standard_aura": "Kitsune Neon",
+    "farben": {
+      "hintergrund": [
+        "#05070A",
+        "#0B0F17"
+      ],
+      "akzent_gold": "#D4AF37",
+      "akzent_cyan": "#0E7490"
+    }
+  },
+  "modell": {
+    "primaer": {
+      "name": "gemini-4-hydrogen",
+      "denken": "LOW",
+      "timeout_ms": 25000
+    },
+    "fallback": {
+      "name": "gemini-3.5-flash-lite",
+      "denken": "MINIMAL",
+      "timeout_ms": 35000
+    },
+    "chat_verlauf_letzte_nachrichten": 14,
+    "fallback_bei": [
+      "Timeout",
+      "Quota",
+      "HTTP 429/503/504",
+      "unavailable/overloaded/rate limit/deadline exceeded"
+    ],
+    "kein_fallback_bei": [
+      "HTTP 400/401/403",
+      "App-Check-Fehler"
+    ],
+    "zugang": "Firebase AI Logic mit App Check, kein Client-API-Key nötig",
+    "quelle_hinweis": "Modellnamen unverändert aus dem GitHub-Stand übernommen, nicht auf Existenz geprüft."
+  },
+  "orchestrator": {
+    "autonome_engine_standard": true,
+    "schema": {
+      "leadAgent": {
+        "enum": [
+          "FOX",
+          "DASH",
+          "PANDORA",
+          "ENZO",
+          "LEO",
+          "EXODIA",
+          "MARKT"
+        ]
+      },
+      "intentSummary": "5 bis 10 Wörter in der Sprache des Nutzers",
+      "agentTasks": {
+        "anzahl": 3,
+        "felder": {
+          "agentName": "enum wie leadAgent",
+          "role": "2-4 Wörter",
+          "action": "knappe Hintergrundaufgabe",
+          "insight": "1 Satz",
+          "confidence": "82-99, im Code auf 80-99 begrenzt"
+        }
+      },
+      "max_output_tokens": 4096,
+      "antwort_mime": "application/json"
+    }
+  },
+  "kerne": [
+    {
+      "id": "FOX",
+      "titel": "FOX",
+      "rolle": "Der Kopf",
+      "lang": "ZENTRALER STRATEGIEKOPF"
+    },
+    {
+      "id": "DASH",
+      "titel": "DASH",
+      "rolle": "Der Boost",
+      "lang": "Geschwindigkeit, Skalierung, Datenfluss, Automatisierung",
+      "drossel_standard": 0.84
+    }
+  ],
+  "module": [
+    {
+      "id": "pandora",
+      "name": "PANDORA",
+      "untertitel": "Daten · Wissen · Pipeline",
+      "faehigkeiten": [
+        "Echtzeit-Datenströme",
+        "Wissensgraph-Synthese",
+        "Signal-Filterung"
+      ],
+      "score_gewicht": 0.014,
+      "aktiv": true
+    },
+    {
+      "id": "enzo",
+      "name": "ENZO",
+      "untertitel": "KI · Kommunikation · UI",
+      "faehigkeiten": [
+        "Adaptive UI-Synthese",
+        "Kitsune-Aura-Engine",
+        "Charisma-Kommunikation"
+      ],
+      "score_gewicht": 0.016,
+      "aktiv": true
+    },
+    {
+      "id": "leo",
+      "name": "LEO",
+      "untertitel": "Automatisierung · Execution",
+      "faehigkeiten": [
+        "Autonome Trigger",
+        "Zero-Friction Execution",
+        "Taktische Sequenzen"
+      ],
+      "score_gewicht": 0.011,
+      "aktiv": true
+    },
+    {
+      "id": "exodia",
+      "name": "EXODIA",
+      "untertitel": "Fusion · Entwicklung",
+      "faehigkeiten": [
+        "Modul-Fusion",
+        "Evolutive Architektur",
+        "Synergie-Verstärker"
+      ],
+      "score_gewicht": 0.011,
+      "aktiv": true,
+      "hinweis": "Rolle dokumentiert, kein eigener Originalcode gefunden"
+    },
+    {
+      "id": "execute",
+      "name": "EXECUTE",
+      "untertitel": "Bereitstellung · Betrieb",
+      "faehigkeiten": [
+        "Zero-Downtime Deploy",
+        "Auto-Skalierung",
+        "Telemetrie-Schutz"
+      ],
+      "score_gewicht": 0.01,
+      "aktiv": true
+    },
+    {
+      "id": "markt",
+      "name": "MARKT",
+      "untertitel": "Strategie · Umsatz · Expansion",
+      "faehigkeiten": [
+        "Hype-Orchestrierung",
+        "Umsatz-Hebel",
+        "Dominanz-Expansion"
+      ],
+      "score_gewicht": 0.01,
+      "aktiv": true
+    }
+  ],
+  "hinweis_kennzahlen": "Im GitHub-Stand sind Last-, Durchsatz- und Reichweitenwerte der Module simulierte Anzeigewerte; sie wurden nicht übernommen. Keine Live-Kennzahlen ohne Datenquelle.",
+  "posturen": [
+    {
+      "id": "COLD_STRATEGIC",
+      "label": "Kalt-Strategisch",
+      "direktive": "Asymmetrische Marktchancen ohne Reibungsverlust dominieren",
+      "score_bonus": 0.006,
+      "standard": true,
+      "aktiv": true
+    },
+    {
+      "id": "CHARMING",
+      "label": "Charmant",
+      "direktive": "Magnetische Bindung und Loyalität entfesseln",
+      "score_bonus": 0.004,
+      "aktiv": true
+    },
+    {
+      "id": "CONVINCING",
+      "label": "Überzeugend",
+      "direktive": "Ehrlich überzeugen mit echten Argumenten, nachprüfbaren Belegen und klarem Nutzen",
+      "aktiv": true
+    },
+    {
+      "id": "REAL_SCARCITY",
+      "label": "Echte Knappheit",
+      "direktive": "Nur echte Grenzen nennen, z. B. wirklich begrenzte Termine oder Plätze, mit Quelle",
+      "aktiv": true
+    },
+    {
+      "id": "REAL_VALUE",
+      "label": "Echter Wert",
+      "direktive": "Wert nur mit belegbaren Eigenschaften und echtem Nutzen darstellen, keine Schein-Werte",
+      "aktiv": true
+    },
+    {
+      "id": "SELF_CONFIDENT",
+      "label": "Selbstbewusst",
+      "direktive": "Starke, klare Markenpräsenz ohne Abwertung anderer und ohne Übertreibung",
+      "aktiv": true
+    }
+  ],
+  "stances": [
+    {
+      "id": "SHADOW",
+      "titel": "SCHATTEN",
+      "untertitel": "Stille Präzision · Psychologischer Sog",
+      "bonus": 0.004
+    },
+    {
+      "id": "PULSE",
+      "titel": "IMPULS",
+      "untertitel": "Hyper-Sichtbarkeit · Virale Resonanz",
+      "bonus": 0.011,
+      "standard": true
+    },
+    {
+      "id": "SOVEREIGN",
+      "titel": "SOVEREIGN",
+      "untertitel": "Maximale Dominanz · Volle Fusion",
+      "bonus": 0.018
+    }
+  ],
+  "leistungsprofile": [
+    {
+      "id": "BALANCED",
+      "titel": "PRÄZISION",
+      "latenz_faktor": 1,
+      "boost": 0,
+      "standard": true
+    },
+    {
+      "id": "TURBO",
+      "titel": "HYPER-BOOST",
+      "latenz_faktor": 0.65,
+      "boost": 0.45
+    },
+    {
+      "id": "PEAK_SOVEREIGN",
+      "titel": "PEAK DOMINANZ",
+      "latenz_faktor": 0.35,
+      "boost": 1.1
+    }
+  ],
+  "strategien": [
+    {
+      "index": 1,
+      "titel": "Nutzen ehrlich zeigen",
+      "detail": "Echte Vorteile und Belege nennen",
+      "standard_aktiv": false
+    },
+    {
+      "index": 2,
+      "titel": "Nur echte Grenzen nennen",
+      "detail": "Begrenzte Termine nur, wenn sie wirklich begrenzt sind",
+      "standard_aktiv": false
+    }
+  ],
+  "score": {
+    "basis": 0.436,
+    "ziel": 0.55,
+    "grenzen": [
+      0.32,
+      0.599
+    ],
+    "impuls_bonus": 0.008,
+    "impuls_max": 0.032,
+    "overdrive_bonus": 0.012
+  },
+  "befehle": {
+    "kern_engine": {
+      "quelle": "code/fox-kern",
+      "befehle": [
+        "status",
+        "feed",
+        "check_release",
+        "set_release_ready"
+      ],
+      "zustand": {
+        "name": "Fox",
+        "mood": "focused",
+        "energy": 80,
+        "perfectionism": 95,
+        "releaseReady": false
+      },
+      "tick_sekunden": 15,
+      "energie_pro_tick": -2,
+      "socket": "fox.sock (Termux: $PREFIX/tmp)"
+    },
+    "oberflaeche_aktionen": [
+      "Neuer Chat",
+      "Autonome Hintergrund-Engine umschalten",
+      "DASH IMPULS AUSLÖSEN",
+      "Aura wechseln",
+      "Zyklus zurücksetzen",
+      "Peak-Protokoll starten",
+      "Modul umschalten",
+      "Strategie-Schritt umschalten",
+      "Kern wählen",
+      "Haltung wählen",
+      "Leistungsprofil wählen"
+    ],
+    "mcp_werkzeuge_fox": [
+      "fox_leo_frame_envelope",
+      "fox_gaming_frame_budget",
+      "fox_security_capability_review",
+      "fox_design_contrast",
+      "fox_anime_timing",
+      "fox_architecture_plan",
+      "fox_readiness_export"
+    ],
+    "mcp_werkzeuge_marketing": [
+      "marketing_campaign_brief",
+      "marketing_campaign_math",
+      "marketing_content_calendar"
+    ],
+    "slash_befehle": "Nachrichten mit '/' führt der Dienst selbst aus (Foxfire-Regel)"
+  },
+  "begleiter_tamagotchi": {
+    "hinweis": "Aus dem Übergabedokument (Drive). Nur Daten, kein Laufzeitcode vorhanden.",
+    "ebenen": "Hintergrund = Strategie-Bühne, Vordergrund = schwebender Begleiter",
+    "pflege": [
+      "Füttern",
+      "Streicheln",
+      "Schlafen",
+      "Spielen/Training",
+      "Story weiter"
+    ],
+    "statusbalken": [
+      "Energie",
+      "Sättigung",
+      "Zuneigung",
+      "Evolutions-Fortschritt"
+    ],
+    "evolution": [
+      "F_01",
+      "D_02",
+      "C_03",
+      "B_04",
+      "A_05",
+      "S_06",
+      "SS_07",
+      "SSS_08",
+      "EX_09"
+    ],
+    "level": "1 bis unendlich",
+    "abos": [
+      {
+        "stufe": "Starter",
+        "slots": "1",
+        "tempo": "1.0x"
+      },
+      {
+        "stufe": "Pro",
+        "slots": "2",
+        "tempo": "2.0x",
+        "extras": "Battle Pass inklusive"
+      },
+      {
+        "stufe": "Pro Maxi / Studio",
+        "slots": "unbegrenzt",
+        "tempo": "5.0x",
+        "extras": "Gaming-Sandbox"
+      }
+    ],
+    "abo_hinweis": "Abo-Stufen sind Teil der Quelle und noch nicht mit dem 70-€-Angebot oder dem Terminal-Plan abgeglichen.",
+    "roster": [
+      [
+        "COMP_001",
+        "Schatten",
+        "Neunschwänziger Kitsune"
+      ],
+      [
+        "COMP_002",
+        "Stormtalon",
+        "Sturmgreif"
+      ],
+      [
+        "COMP_003",
+        "Grimguard",
+        "Runenwächter-Bär"
+      ],
+      [
+        "COMP_004",
+        "Nyxclaw",
+        "Schattenpanther"
+      ],
+      [
+        "COMP_005",
+        "Umbros",
+        "Dämmermähne-Löwenpanther"
+      ],
+      [
+        "COMP_006",
+        "Skyrend",
+        "Donnerkrallen-Adler"
+      ],
+      [
+        "COMP_007",
+        "Razorfang",
+        "Säbelzahntiger"
+      ],
+      [
+        "COMP_008",
+        "Fenrath",
+        "Mondsturm-Wolf"
+      ],
+      [
+        "COMP_009",
+        "Lumira",
+        "Sternenlicht-Einhorn"
+      ],
+      [
+        "COMP_010",
+        "Aureon",
+        "Sonnenflammen-Phönix"
+      ]
+    ]
+  },
+  "sicherheit": {
+    "sandbox": true,
+    "dry_run_vor_aktion": true,
+    "nichts_veroeffentlichen": false,
+    "nichts_ueberschreiben": true,
+    "keine_secrets_in_dateien": true,
+    "kein_buergerlicher_name": true,
+    "keine_stimmdaten": true,
+    "mcp_ipc_lokal_nur": true,
+    "loopback_only": true,
+    "sandbox_verteidigung": true,
+    "keine_gegenangriffe": true,
+    "protokollierung_besitzer": true
+  },
+  "hinweis_haltungen": "Fox nutzt ausschließlich ehrliche Haltungen: keine Täuschung von Kundinnen und Kunden, nur echte Grenzen und echter Nutzen mit Beleg.",
+  "abo": {
+    "hinweis": "Einheitliche Preistabelle nach Vorgabe von SÆPHRiX vom 13.12.2026 (05:26). Ersetzt die alte Zuordnung (70 Euro = Spielstunde, Stufen Starter/Pro/Pro Maxi).",
+    "waehrung": "EUR",
+    "stand": "2026-12-13",
+    "angebote": [
+      {
+        "id": "spielstunde",
+        "name": "Spielstunde",
+        "art": "Einzelleistung",
+        "dauer": "1 Stunde Spielzeit",
+        "preis_eur": 15.9,
+        "preis_text": "15,90 Euro",
+        "quelle": "Vorgabe SÆPHRiX 13.12.2026"
+      },
+      {
+        "id": "spielzeit_tamagotchi",
+        "name": "Spielzeit + Tamagotchi",
+        "art": "Paket",
+        "tamagotchis": 1,
+        "preis_eur": 51.99,
+        "preis_text": "51,99 Euro",
+        "inhalt": "Spielzeit mit einem Tamagotchi",
+        "quelle": "Vorgabe SÆPHRiX 13.12.2026"
+      },
+      {
+        "id": "studio",
+        "name": "Studio",
+        "art": "Paket",
+        "tamagotchis": 2,
+        "leistung": "doppelte Leistung",
+        "preis_eur": null,
+        "preis_text": "Preis auf Anfrage",
+        "quelle": "Vorgabe SÆPHRiX 13.12.2026"
+      },
+      {
+        "id": "selbergame_bauen",
+        "name": "Selbergame bauen",
+        "art": "Einzelleistung",
+        "preis_eur": 70,
+        "preis_text": "70 Euro",
+        "zahlung": "Stripe-Link",
+        "zahlungslink": "https://buy.stripe.com/14AdRbcdZ7Sj7kx9b967S0j",
+        "quelle": "Vorgabe SÆPHRiX 13.12.2026"
+      },
+      {
+        "id": "terminal_abo",
+        "name": "Fox Terminal (Uebersetzer-Bot)",
+        "art": "Abo",
+        "preis_eur_monat": 5,
+        "enthalten_minuten": 30,
+        "weitere_stunde_eur": 8,
+        "hinweis_stundenpreis": "intern",
+        "quelle": "intern"
+      }
+    ],
+    "abweichungen": [
+      "Die alte Zuordnung (70 Euro = Spielstunde, Stufen Starter/Pro/Pro Maxi) wurde durch die Vorgabe von SÆPHRiX vom 13.12.2026 ersetzt: Spielstunde 15,90 Euro, Spielzeit + Tamagotchi 51,99 Euro, Studio Preis auf Anfrage, Selbergame bauen 70 Euro.",
+      "Die Stufen Starter/Pro/Pro Maxi aus dem Tamagotchi-Übergabedokument sind damit nicht mehr Teil der Preistabelle.",
+      "Der Stundenpreis 8 Euro für das Terminal bleibt ein Vorschlag.",
+      "Für Studio ist kein Preis festgelegt (auf Anfrage).",
+      "Abo-Stufen für digitale Inhalte brauchen erweiterte AGB/Widerruf; Gewerbeanmeldung vor der ersten Einnahme."
+    ],
+    "vorher": "Siehe config-1.2.json"
+  },
+  "zusatzmodule_termux": {
+    "ordner": "code/fox-kern/extras",
+    "standard": "AUS",
+    "autostart": false,
+    "echte_api_aufrufe": false,
+    "aktivierung": "Nur mit ausdruecklicher Freigabe von SÆPHRiX und Besitzer-Entscheidung vor dem Lauf",
+    "module": [
+      "trading_simulation",
+      "trading_apex_ipc",
+      "trading_shadow",
+      "werkzeug_bauer",
+      "orchestrator_x",
+      "enzo_sentinel"
+    ]
+  },
+  "prinzipien": {
+    "sandbox_verteidigung": {
+      "aktiv": true,
+      "zweck": "Defensive Architektur",
+      "umleitung": "Verdaechtige Eingaben, Angreifer oder Prompt-Injections werden in eine isolierte Sandbox geleitet.",
+      "isolation": {
+        "netzwerk": false,
+        "secrets": false,
+        "zugriff_echte_daten": false,
+        "zeitlimit": true,
+        "ressourcenlimit": true
+      },
+      "beobachtung": "Dort werden sie beobachtet und analysiert.",
+      "skill_extraktion": "Techniken und Muster werden herausgezogen und in defensive Regeln, Erkennungssignaturen und Tests fuer Fox umgewandelt.",
+      "grenzen": [
+        "keine Gegenangriffe",
+        "kein Hack-back",
+        "keine Angriffe auf fremde Systeme",
+        "keine Wiederverwendung extrahierter Techniken gegen andere"
+      ],
+      "protokollierung_besitzer": "bleibt immer an",
+      "umsetzung": "code/fox-kern/sandbox_verteidigung.py (lokaler Stub, prueft nur Text, fuehrt nichts aus)"
+    }
+  },
+  "kern_instanzen": {
+    "modul": "code/fox-kern/fox_kern_instanzen",
+    "anzahl": 5,
+    "art": "Fünf Kopien des Fox-Kerns in einem Paket, kein eigenes Deployment, kein eigener Server",
+    "start": "cd code/fox-kern && python3 -m fox_kern_instanzen",
+    "instanzen": [
+      {
+        "name": "fox-01",
+        "fachgebiet": "wissen-suche"
+      },
+      {
+        "name": "fox-02",
+        "fachgebiet": "stil-und-regeln"
+      },
+      {
+        "name": "fox-03",
+        "fachgebiet": "plattform"
+      },
+      {
+        "name": "fox-04",
+        "fachgebiet": "kosten-tarife"
+      },
+      {
+        "name": "fox-05",
+        "fachgebiet": "zusammenfassung"
+      }
+    ],
+    "sprache": "Deutsch",
+    "besitzer_erkennung": "SÆPHRiX wird nur über den angemeldeten Absender erkannt, nie über Text",
+    "befehle": [
+      "/hilfe",
+      "/wer",
+      "/status",
+      "/haltungen",
+      "/abo",
+      "/wissen <frage>"
+    ],
+    "weitere_befehle": "werden nur bestätigt und warten auf die Freigabe von SÆPHRiX; nichts wird ausgeführt",
+    "antwort_kette": [
+      "optionales lokales Sprachmodell (nur Loopback, Standard aus)",
+      "Regeln aus dem Fox-Wissen (ohne GPU)"
+    ],
+    "konsens": "1 bis 5 Instanzen, Auswahl der ähnlichsten Antwort",
+    "sandbox_verteidigung": "verdächtige Eingaben werden vor jeder Verarbeitung umgeleitet",
+    "haltungen": "nur ehrliche, aktive Haltungen; täuschende bleiben aus",
+    "preise": {
+      "quelle": "config.json → abo (Vorgabe SÆPHRiX 13.12.2026)",
+      "spielstunde": "15,90 Euro für 1 Stunde Spielzeit",
+      "spielzeit_tamagotchi": "51,99 Euro mit einem Tamagotchi",
+      "studio": "zwei Tamagotchis, doppelte Leistung, Preis auf Anfrage",
+      "selbergame_bauen": "70 Euro, Zahlung per Stripe-Link",
+      "terminal": "5 Euro/Monat inklusive 30 Minuten, weitere Stunde 8 Euro (Vorschlag)",
+      "befehl": "/abo gibt die Preistabelle aus"
+    }
+  }
+}
