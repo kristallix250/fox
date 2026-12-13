@@ -24,6 +24,15 @@ Besitzer: SÆPHRiX. Fox ist eine lokale Multi-Agenten-KI: Kern-Engine, Leitstand
 - Zusatzmodule laufen nur nach ausdrücklicher Freigabe von SÆPHRiX.
 - Sandbox-Verteidigung ist streng defensiv: keine Gegenangriffe, kein Hack-back.
 
+## Preise (Vorgabe von SÆPHRiX, 13.12.2026)
+- Spielstunde: 15,90 Euro für 1 Stunde Spielzeit
+- Spielzeit + Tamagotchi: 51,99 Euro mit einem Tamagotchi
+- Studio: zwei Tamagotchis, doppelte Leistung, Preis auf Anfrage
+- Selbergame bauen: 70 Euro, Zahlung per Stripe-Link https://buy.stripe.com/14AdRbcdZ7Sj7kx9b967S0j
+- Fox Terminal: 5 Euro pro Monat inklusive 30 Minuten, jede weitere Stunde 8 Euro (Vorschlag)
+
+Maßgeblich ist config.json, Abschnitt abo. /abo gibt die Preistabelle aus.
+
 ## Lizenz
 Copyright (c) 2026 SÆPHRiX.
 
