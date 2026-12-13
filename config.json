@@ -449,7 +449,7 @@
   },
   "hinweis_haltungen": "Fox nutzt ausschließlich ehrliche Haltungen: keine Täuschung von Kundinnen und Kunden, nur echte Grenzen und echter Nutzen mit Beleg.",
   "abo": {
-    "hinweis": "Einheitliche Preistabelle nach Vorgabe von SÆPHRiX vom 13.12.2026 (05:26). Ersetzt die alte Zuordnung (70 Euro = Spielstunde, Stufen Starter/Pro/Pro Maxi).",
+    "hinweis": "Einheitliche Preistabelle nach Vorgabe von SÆPHRiX vom 13.12.2026, Stand 1.3.1. Ersetzt die alte Zuordnung (70 Euro = Spielstunde, Stufen Starter/Pro/Pro Maxi).",
     "waehrung": "EUR",
     "stand": "2026-12-13",
     "angebote": [
@@ -460,7 +460,9 @@
         "dauer": "1 Stunde Spielzeit",
         "preis_eur": 15.9,
         "preis_text": "15,90 Euro",
-        "quelle": "Vorgabe SÆPHRiX 13.12.2026"
+        "quelle": "Vorgabe SÆPHRiX 13.12.2026",
+        "zahlung": "Stripe-Link",
+        "zahlungslink": "https://buy.stripe.com/cNi14p1zlfkL6gtdrp67S0k"
       },
       {
         "id": "spielzeit_tamagotchi",
@@ -470,7 +472,9 @@
         "preis_eur": 51.99,
         "preis_text": "51,99 Euro",
         "inhalt": "Spielzeit mit einem Tamagotchi",
-        "quelle": "Vorgabe SÆPHRiX 13.12.2026"
+        "quelle": "Vorgabe SÆPHRiX 13.12.2026",
+        "zahlung": "Stripe-Link",
+        "zahlungslink": "https://buy.stripe.com/aFa28t6TF7Sj0W9evt67S0l"
       },
       {
         "id": "studio",
@@ -478,9 +482,11 @@
         "art": "Paket",
         "tamagotchis": 2,
         "leistung": "doppelte Leistung",
-        "preis_eur": null,
-        "preis_text": "Preis auf Anfrage",
-        "quelle": "Vorgabe SÆPHRiX 13.12.2026"
+        "preis_eur": 109.99,
+        "preis_text": "109,99 Euro",
+        "quelle": "Vorgabe SÆPHRiX 13.12.2026 (05:41)",
+        "zahlung": "Stripe-Link",
+        "zahlungslink": "https://buy.stripe.com/00w4gB3HtgoPgV71IH67S0n"
       },
       {
         "id": "selbergame_bauen",
@@ -489,8 +495,18 @@
         "preis_eur": 70,
         "preis_text": "70 Euro",
         "zahlung": "Stripe-Link",
-        "zahlungslink": "https://buy.stripe.com/14AdRbcdZ7Sj7kx9b967S0j",
+        "zahlungslink": "https://buy.stripe.com/14AbJ3di3fkLfR30ED67S0m",
         "quelle": "Vorgabe SÆPHRiX 13.12.2026"
+      },
+      {
+        "id": "erstelltes_spiel_kaufen",
+        "name": "Erstelltes Spiel kaufen",
+        "art": "Einzelleistung",
+        "preis_eur": 119.9,
+        "preis_text": "119,90 Euro",
+        "zahlung": "Stripe-Link",
+        "zahlungslink": "https://buy.stripe.com/14AdRbcdZ7Sj7kx9b967S0j",
+        "quelle": "Vorgabe SÆPHRiX 13.12.2026 (neuer Link-Stand)"
       },
       {
         "id": "terminal_abo",
@@ -504,11 +520,11 @@
       }
     ],
     "abweichungen": [
-      "Die alte Zuordnung (70 Euro = Spielstunde, Stufen Starter/Pro/Pro Maxi) wurde durch die Vorgabe von SÆPHRiX vom 13.12.2026 ersetzt: Spielstunde 15,90 Euro, Spielzeit + Tamagotchi 51,99 Euro, Studio Preis auf Anfrage, Selbergame bauen 70 Euro.",
+      "Die alte Zuordnung (70 Euro = Spielstunde, Stufen Starter/Pro/Pro Maxi) wurde durch die Vorgabe von SÆPHRiX vom 13.12.2026 ersetzt.",
       "Die Stufen Starter/Pro/Pro Maxi aus dem Tamagotchi-Übergabedokument sind damit nicht mehr Teil der Preistabelle.",
       "Der Stundenpreis 8 Euro für das Terminal bleibt ein Vorschlag.",
-      "Für Studio ist kein Preis festgelegt (auf Anfrage).",
-      "Abo-Stufen für digitale Inhalte brauchen erweiterte AGB/Widerruf; Gewerbeanmeldung vor der ersten Einnahme."
+      "Abo-Stufen für digitale Inhalte brauchen erweiterte AGB/Widerruf; Gewerbeanmeldung vor der ersten Einnahme.",
+      "Stand 1.3.1: Studio kostet 109,99 Euro (Stripe-Link https://buy.stripe.com/00w4gB3HtgoPgV71IH67S0n). Der Link 14AdRb… gehört zu 'Erstelltes Spiel kaufen' 119,90 Euro, nicht mehr zu Selbergame bauen 70 Euro."
     ],
     "vorher": "Siehe config-1.2.json"
   },
@@ -597,13 +613,15 @@
     "sandbox_verteidigung": "verdächtige Eingaben werden vor jeder Verarbeitung umgeleitet",
     "haltungen": "nur ehrliche, aktive Haltungen; täuschende bleiben aus",
     "preise": {
-      "quelle": "config.json → abo (Vorgabe SÆPHRiX 13.12.2026)",
-      "spielstunde": "15,90 Euro für 1 Stunde Spielzeit",
-      "spielzeit_tamagotchi": "51,99 Euro mit einem Tamagotchi",
-      "studio": "zwei Tamagotchis, doppelte Leistung, Preis auf Anfrage",
-      "selbergame_bauen": "70 Euro, Zahlung per Stripe-Link",
+      "quelle": "config.json → abo (Vorgabe SÆPHRiX 13.12.2026, Stand 1.3.1)",
+      "spielstunde": "15,90 Euro für 1 Stunde Spielzeit, Stripe-Link https://buy.stripe.com/cNi14p1zlfkL6gtdrp67S0k",
+      "spielzeit_tamagotchi": "51,99 Euro mit einem Tamagotchi, Stripe-Link https://buy.stripe.com/aFa28t6TF7Sj0W9evt67S0l",
+      "studio": "zwei Tamagotchis, doppelte Leistung, 109,99 Euro, Stripe-Link https://buy.stripe.com/00w4gB3HtgoPgV71IH67S0n",
+      "selbergame_bauen": "70 Euro, Stripe-Link https://buy.stripe.com/14AbJ3di3fkLfR30ED67S0m",
       "terminal": "5 Euro/Monat inklusive 30 Minuten, weitere Stunde 8 Euro (Vorschlag)",
-      "befehl": "/abo gibt die Preistabelle aus"
+      "befehl": "/abo gibt die Preistabelle aus",
+      "erstelltes_spiel_kaufen": "119,90 Euro, Stripe-Link https://buy.stripe.com/14AdRbcdZ7Sj7kx9b967S0j"
     }
-  }
+  },
+  "hinweis_preise": "Preise Stand 1.3.1 (13.12.2026)."
 }

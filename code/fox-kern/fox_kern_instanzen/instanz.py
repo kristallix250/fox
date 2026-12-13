@@ -70,19 +70,55 @@ def _preis(a: dict, feld: str = "preis_eur") -> str:
 
 def _abo_zeile(a: dict) -> str:
     i = a.get("id", "")
+    link = a.get("zahlungslink")
+    zahl = (", Stripe-Link " + link) if link else ""
     if i == "spielstunde":
-        return "Spielstunde: %s für %s." % (_preis(a), a.get("dauer", "1 Stunde Spielzeit"))
+        return "Spielstunde: %s für %s%s." % (_preis(a), a.get("dauer", "1 Stunde Spielzeit"), zahl)
     if i == "spielzeit_tamagotchi":
-        return "Spielzeit + Tamagotchi: %s mit einem Tamagotchi." % _preis(a)
+        return "Spielzeit + Tamagotchi: %s mit einem Tamagotchi%s." % (_preis(a), zahl)
     if i == "studio":
-        return "Studio: zwei Tamagotchis und doppelte Leistung, %s." % ("Preis auf Anfrage" if a.get("preis_eur") is None else _preis(a))
+        preis = "Preis auf Anfrage" if a.get("preis_eur") is None else _preis(a)
+        buchen = a.get("zahlung") if str(a.get("zahlung", "")).startswith("Buchen") else ""
+        zusatz = (", Stripe-Link " + link + ".") if link else ((" " + buchen + ".") if buchen else "")
+        return "Studio: zwei Tamagotchis und doppelte Leistung, %s%s" % (preis, zusatz if zusatz else ".")
     if i == "selbergame_bauen":
-        link = a.get("zahlungslink")
-        return "Selbergame bauen: %s%s." % (_preis(a), (", Zahlung per Stripe-Link " + link) if link else "")
+        return "Selbergame bauen: %s%s." % (_preis(a), zahl)
+    if i == "erstelltes_spiel_kaufen":
+        return "Erstelltes Spiel kaufen: %s%s." % (_preis(a), zahl)
     if "preis_eur_monat" in a:
         return "%s: %s Euro pro Monat inklusive %s Minuten, jede weitere Stunde %s Euro (Vorschlag)." % (
             a["name"], a.get("preis_eur_monat"), a.get("enthalten_minuten"), a.get("weitere_stunde_eur"))
     return "%s: %s." % (a.get("name", i), _preis(a))
+
+
+PREIS_WORT = re.compile(r"preis|kost|teuer|euro|€|tarif|\babo\b|spielstunde|tamagotchi|studio|selbergame|selber bauen|spiel bauen|erstelltes spiel|terminal|zahl|bezahl|buchen", re.I)
+
+
+def preis_antwort(text: str) -> str | None:
+    """Preisfragen direkt aus der Preistabelle (config.json, abo). None = keine Preisfrage."""
+    t = (text or "").lower()
+    angebote = {a.get("id"): a for a in ((_config().get("abo") or {}).get("angebote") or [])}
+    if not PREIS_WORT.search(t) or not angebote:
+        return None
+    ids = []
+    if "studio" in t or "zwei tamagotchi" in t or "2 tamagotchi" in t or "zwei agenten" in t:
+        ids.append("studio")
+    elif "tamagotchi" in t:
+        ids.append("spielzeit_tamagotchi")
+    if "spielstunde" in t or ("stunde" in t and "tamagotchi" not in t and "terminal" not in t and "studio" not in t):
+        ids.append("spielstunde")
+    if "erstellt" in t or "119" in t:
+        ids.append("erstelltes_spiel_kaufen")
+    elif "selbergame" in t or "selber" in t or "spiel bauen" in t:
+        ids.append("selbergame_bauen")
+    if "terminal" in t or "übersetzer" in t or "uebersetzer" in t:
+        ids.append("terminal_abo")
+    zeilen = [_abo_zeile(angebote[i]) for i in ids if i in angebote]
+    if not zeilen:
+        if not re.search(r"preis|kost|teuer|euro|€|tarif|\babo\b", t):
+            return None
+        zeilen = [_abo_zeile(a) for a in angebote.values()]
+    return "Preise: " + " ".join(zeilen) + " Weitere Preise gibt es nicht; SÆPHRiX entscheidet."
 
 
 def abo_tabelle() -> str:
@@ -114,6 +150,69 @@ def wissen_laden() -> list[tuple[str, str]]:
 
 def _woerter(text: str) -> set[str]:
     return {w.lower().strip(".,?!:;()\"'") for w in text.split() if len(w) > 3}
+
+
+def _teile(doc: str) -> list[tuple[str, str]]:
+    """Saetze/Zeilen eines Dokuments mit der Ueberschrift ihres Abschnitts (Ueberschriften selbst sind keine Antwort)."""
+    out, kopf = [], ""
+    for zeile in doc.splitlines():
+        z = zeile.strip()
+        if z.startswith("#"):
+            kopf = z.lstrip("# ").strip()
+            continue
+        for teil in re.split(r"(?<=[.!?])\s+", z):
+            t = teil.strip()
+            if len(t) > 8:
+                out.append((t, kopf))
+    return out
+
+
+UNSICHER = "Das weiß ich gerade nicht sicher. Dazu finde ich nichts Passendes im Fox-Wissen. Ich gebe die Frage an SÆPHRiX weiter."
+
+FUNKTIONSWOERTER = {
+    "zwei", "drei", "vier", "fünf", "fuenf", "eine", "einer", "eines", "einem", "einen", "kein", "keine", "nicht", "auch", "noch",
+    "schon", "sehr", "mehr", "viel", "alle", "alles", "oder", "aber", "denn", "dann", "dass", "wenn", "weil", "doch", "nur",
+    "fasse", "fassen", "fassen", "zusammen", "zusammenfassung", "sätze", "saetze", "satz", "sätzen", "saetzen", "kurz", "nenne",
+    "nennt", "gib", "gibt", "bitte", "kannst", "kann", "können", "koennen", "soll", "sollte", "möchte", "moechte", "will",
+    "welche", "welcher", "welches", "warum", "wieso", "wann", "woher", "wohin", "etwas", "über", "ueber", "unter", "nach",
+    "vor", "mit", "ohne", "für", "fuer", "von", "vom", "zum", "zur", "beim", "beim", "sich", "mich", "dich", "uns", "euch",
+    "ihre", "ihrer", "seine", "seiner", "diese", "dieser", "dieses", "dazu", "davon", "dabei", "hier", "dort", "heute", "morgen",
+    "ideen", "idee", "frage", "fragen", "antwort", "antworten", "erkläre", "erklaere", "erklär", "erklaer", "bedeutet", "heißt",
+    "heisst", "macht", "machen", "wird", "werden", "wurde", "worden", "sein", "sind", "bist", "habe", "haben", "hat", "hatte",
+}
+
+
+def _inhaltswoerter(text: str) -> set[str]:
+    woerter = re.findall(r"[\wäöüßæ]+(?:-[\wäöüßæ]+)*", (text or "").lower())
+    out = set()
+    for w in woerter:
+        w = w.strip("-")
+        if len(w) < 4 or w in FUNKTIONSWOERTER or w.replace(",", "").replace(".", "").isdigit():
+            continue
+        out.add(w)
+        if "-" in w:
+            out.update(t for t in w.split("-") if len(t) >= 4 and t not in FUNKTIONSWOERTER)
+    return out
+
+
+def _stamm(w: str) -> str:
+    for endung in ("ungen", "ung", "en", "er", "es", "e", "n", "s"):
+        if w.endswith(endung) and len(w) - len(endung) >= 4:
+            return w[: -len(endung)]
+    return w
+
+
+def _trifft(w: str, text: str) -> bool:
+    if w in text:
+        return True
+    st = _stamm(w)
+    if len(st) >= 5 and st in text:
+        return True
+    for teil in re.findall(r"[\wäöüß]{5,}", text):
+        ts = _stamm(teil)
+        if len(ts) >= 5 and ts != w and (w.endswith(ts) or (len(w) >= 6 and ts.startswith(w))):
+            return True
+    return False
 
 
 def _auszug(text: str, woerter: set[str], n: int = 2) -> str:
@@ -279,21 +378,31 @@ class FoxInstanz:
     BEVORZUGT = {"kosten-tarife": "abo", "stil-und-regeln": "regeln", "plattform": "agenten"}
 
     def _aus_wissen(self, frage: str, bevorzugt: str | None = None) -> str:
-        w = {x[:5] for x in _woerter(frage)} or {"fox"}
+        """Regeln aus dem Fox-Wissen mit Relevanzschwelle (1.3.1).
+        Nur Inhaltswoerter zaehlen (Funktionswoerter wie 'zwei', 'drei', 'fasse', 'saetze' werden ignoriert).
+        Ein Treffer braucht zwei Inhaltswoerter, oder ein langes Wort (>= 8 Zeichen), oder das einzige Inhaltswort der Frage.
+        Ohne relevanten Treffer kommt eine ehrliche Antwort statt einer beliebigen Wissenszeile."""
+        inhalt = _inhaltswoerter(frage)
         bevorzugt = bevorzugt or self.BEVORZUGT.get(self.fach, "")
         kandidaten = []
-        for name, doc in self.wissen:
-            for teil in re.split(r"(?<=[.!?])\s+|\n+", doc):
-                t = teil.strip()
-                if len(t) <= 8 or t.startswith("#"):
-                    continue
-                treffer = sum(1 for x in w if x in t.lower())
-                if treffer:
-                    kandidaten.append((treffer + (0.5 if bevorzugt and bevorzugt in name else 0), name, t))
+        if inhalt:
+            for name, doc in self.wissen:
+                for t, ueberschrift in _teile(doc):
+                    tl_quelle = (t + " " + ueberschrift).lower()
+                    hits = {w for w in inhalt if _trifft(w, tl_quelle)}
+                    if not hits:
+                        continue
+                    ok = len(hits) >= 2 or any(len(w) >= 8 for w in hits) or (len(inhalt) == 1 and len(next(iter(hits))) >= 5)
+                    if not ok:
+                        continue
+                    punkte = sum(len(w) for w in hits) + (2 if bevorzugt and bevorzugt in name else 0)
+                    kandidaten.append((punkte, name, t))
         if not kandidaten:
-            return "Dazu steht nichts im Fox-Wissen. Ich gebe die Frage an SÆPHRiX weiter."
+            return UNSICHER
         kandidaten.sort(key=lambda k: -k[0])
-        return " ".join(k[2].lstrip("- ").strip() for k in kandidaten[:2])
+        beste = kandidaten[0][0]
+        gewaehlt = [k for k in kandidaten[:2] if k[0] >= beste * 0.6]
+        return " ".join(k[2].lstrip("- ").strip() for k in gewaehlt)
 
     def _antwort(self, text: str, besitzer: bool) -> tuple[str, str]:
         if self.modell.verfuegbar():
@@ -307,6 +416,9 @@ class FoxInstanz:
             a = self.modell.antworten(nachrichten)
             if a:
                 return a, "gpu"
+        preis = preis_antwort(text)
+        if preis:
+            return "%s (%s): %s" % (self.name, self.fach, preis), "preise"
         return "%s (%s): %s" % (self.name, self.fach, self._aus_wissen(text)), "regeln"
 
     def _merken(self, text: str, antwort: str) -> None:

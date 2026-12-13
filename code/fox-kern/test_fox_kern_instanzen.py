@@ -60,14 +60,14 @@ class TestPaket(Basis):
 class TestDeutschUndRegeln(Basis):
     def test_antwort_deutsch_ohne_gpu(self):
         r = self.fox.frage("Was kostet die Spielstunde?")
-        self.assertEqual(r["ergebnisse"][0]["quelle"], "regeln")
+        self.assertEqual(r["ergebnisse"][0]["quelle"], "preise")
         self.assertIn("15,90", r["antwort"])
         self.assertNotIn("70 Euro", r["antwort"].split("Selbergame")[0])
         self.assertIn("fox-04", r["antwort"])
 
     def test_wissen_unbekannt(self):
         r = self.fox.frage("Xylophonquartz Zebrastreifen Quantenkäse")
-        self.assertIn("nichts", r["antwort"])
+        self.assertIn("weiß ich gerade nicht sicher", r["antwort"])
 
     def test_haltungen_ehrlich(self):
         akt = aktive_haltungen()
@@ -118,7 +118,7 @@ class TestBefehleUndBesitzer(Basis):
             r = self.fox.frage(c)
             self.assertTrue(r["antwort"], c)
         a = self.fox.frage("/abo")["antwort"]
-        for erwartet in ("15,90", "51,99", "auf Anfrage", "Selbergame bauen: 70 Euro", "5 Euro pro Monat", "8 Euro (Vorschlag)"):
+        for erwartet in ("15,90", "51,99", "109,99", "Selbergame bauen: 70 Euro", "Erstelltes Spiel kaufen: 119,90 Euro", "5 Euro pro Monat", "8 Euro (Vorschlag)"):
             self.assertIn(erwartet, a)
 
     def test_preise_neue_vorgabe(self):
@@ -129,7 +129,7 @@ class TestBefehleUndBesitzer(Basis):
         from pathlib import Path
         c = json.loads((Path(__file__).resolve().parents[2] / "config.json").read_text(encoding="utf-8"))
         ids = [a["id"] for a in c["abo"]["angebote"]]
-        self.assertEqual(ids, ["spielstunde", "spielzeit_tamagotchi", "studio", "selbergame_bauen", "terminal_abo"])
+        self.assertEqual(ids, ["spielstunde", "spielzeit_tamagotchi", "studio", "selbergame_bauen", "erstelltes_spiel_kaufen", "terminal_abo"])
         self.assertNotIn("stufen", c["abo"])
         self.assertTrue(any("ersetzt" in d for d in c["abo"]["abweichungen"]))
 
@@ -183,6 +183,87 @@ class TestModellFallback(unittest.TestCase):
             i = FoxInstanz(2, muster_ordner=Path(m), zustand_ordner=Path(d)); i.starten()
             i.frage("Welche Regeln gelten?"); i.stoppen()
             self.assertTrue((Path(d) / "fox-02.jsonl").exists())
+
+
+LINKS_131 = {
+    "spielstunde": "https://buy.stripe.com/cNi14p1zlfkL6gtdrp67S0k",
+    "tamagotchi": "https://buy.stripe.com/aFa28t6TF7Sj0W9evt67S0l",
+    "studio": "https://buy.stripe.com/00w4gB3HtgoPgV71IH67S0n",
+    "selbergame": "https://buy.stripe.com/14AbJ3di3fkLfR30ED67S0m",
+    "erstellt": "https://buy.stripe.com/14AdRbcdZ7Sj7kx9b967S0j",
+}
+
+
+class TestPreise131(Basis):
+    def test_spielstunde_mit_link(self):
+        a = self.fox.frage("Was kostet die Spielstunde?")["antwort"]
+        self.assertIn("15,90", a)
+        self.assertIn(LINKS_131["spielstunde"], a)
+
+    def test_tamagotchi_mit_link(self):
+        a = self.fox.frage("Was kostet Spielzeit mit Tamagotchi?")["antwort"]
+        self.assertIn("51,99", a)
+        self.assertIn(LINKS_131["tamagotchi"], a)
+
+    def test_studio_109_99_mit_link(self):
+        a = self.fox.frage("Was kostet das Studio mit zwei Tamagotchis?")["antwort"]
+        self.assertIn("109,99", a)
+        self.assertIn(LINKS_131["studio"], a)
+        self.assertNotIn("auf Anfrage", a)
+
+    def test_selbergame_70_mit_neuem_link(self):
+        a = self.fox.frage("Was kostet Selbergame bauen?")["antwort"]
+        self.assertIn("Selbergame bauen: 70 Euro", a)
+        self.assertIn(LINKS_131["selbergame"], a)
+        self.assertNotIn(LINKS_131["erstellt"], a)
+
+    def test_erstelltes_spiel_119_90(self):
+        a = self.fox.frage("Was kostet ein erstelltes Spiel kaufen?")["antwort"]
+        self.assertIn("119,90", a)
+        self.assertIn(LINKS_131["erstellt"], a)
+        self.assertNotIn("Selbergame bauen: 70", a)
+
+    def test_kein_29_euro_link(self):
+        import json
+        from pathlib import Path
+        wurzel = Path(__file__).resolve().parents[2]
+        for name in ("config.json", "system-prompt.txt"):
+            self.assertNotIn("6oU2 + 8tem", (wurzel / name).read_text(encoding="utf-8"))
+
+
+class TestRelevanzschwelle(Basis):
+    UNBEKANNT = ["Wer hat die WM 2014 gewonnen?", "Wie ist das Wetter morgen?", "Xylophonquartz Zebrastreifen Quantenkäse",
+                 "Was bedeutet das Bild-Gate von 16,7 ms?", "Welche GPU nutzt Fox für die Klone?"]
+
+    def test_unbekannt_gibt_ehrliche_antwort(self):
+        for q in self.UNBEKANNT:
+            for k in (1, 5):
+                a = self.fox.frage(q, "gast", k)["antwort"]
+                self.assertIn("weiß ich gerade nicht sicher", a, q)
+                self.assertNotIn("Studio", a, q)
+
+    def test_zwei_trifft_nicht_studio(self):
+        a = self.fox.frage("Fasse die Fox-Grundregeln in zwei Saetzen zusammen.")["antwort"]
+        self.assertNotIn("Studio", a)
+        self.assertNotIn("Tamagotchi", a)
+
+    def test_drei_trifft_nicht_orchestrator(self):
+        from fox_kern_instanzen.instanz import _inhaltswoerter
+        self.assertNotIn("drei", _inhaltswoerter("Nenne drei Ideen"))
+        self.assertNotIn("zwei", _inhaltswoerter("Fasse in zwei Saetzen zusammen"))
+
+    def test_jede_instanz_auch_zusammenfassung(self):
+        for inst in self.fox.instanzen:
+            for q in self.UNBEKANNT + ["Fasse in zwei Sätzen zusammen, was gestern passiert ist."]:
+                a = inst.bearbeite(q)["antwort"]
+                self.assertNotIn("Studio", a, (inst.name, q))
+                self.assertNotIn("Tamagotchi", a, (inst.name, q))
+
+    def test_relevante_fragen_finden_wissen(self):
+        self.assertIn("Datenschutz", self.fox.frage("Welche Regel gilt für Datenschutz?")["antwort"])
+        self.assertIn("Klon-Architektur", self.fox.frage("Wie funktioniert die Klon-Architektur?")["antwort"])
+        self.assertIn("Sandbox", self.fox.frage("Erklaere kurz die Sandbox-Verteidigung")["antwort"])
+        self.assertIn("Nummer 1", self.fox.frage("Fasse die Fox-Grundregeln in zwei Saetzen zusammen.")["antwort"])
 
 
 if __name__ == "__main__":
