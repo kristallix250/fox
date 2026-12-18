@@ -52,3 +52,6 @@ Die letzten zwei Kommandos warten jeweils im **MCP-stdio**-Modus auf einen Clien
 DASH 2.0 und NEXUS ONE 0.2.0 sind im früheren privaten Drive-Paket erhalten. Ihre Laufzeiten wurden in diesem Repository nicht geöffnet oder verbunden. Jarvis, KRYPTEX, Pandora Hub und die weiteren Projektstände bleiben als separate Originale erhalten. Der Enzo-/LEO-Belegadapter verarbeitet ausschließlich ausdrücklich übergebene JSON-Daten in der bestehenden Schnittstellenform.
 
 **Offen:** eindeutig zuordenbare Quellstände für Blitz, Donner/Club, Exodia, Genesis und Nemesis sowie der Fox-Marketing-Originalexport. Diese Namen werden nicht mit erfundenen Modulen gefüllt. Ein Anschluss braucht eine dokumentierte Schnittstelle oder einen freigegebenen Export, nicht den Zugriff auf ein Gehirn.
+
+## FOX Gaming Studio
+Die zusätzliche Gaming-Rolle erweitert denselben Leitstand, MCP und IPC. Details, Befehle und Grenzen: [GAMING.md](GAMING.md).

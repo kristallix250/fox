@@ -3,7 +3,8 @@
 import {check,Invalid,obj} from "./schema.mjs";
 import {fox} from "./fox.mjs";
 import {marketing} from "./marketing.mjs";
-const roles=Object.freeze({fox:Object.freeze(fox),marketing:Object.freeze(marketing)});
+import {gaming} from "./gaming.mjs";
+const roles=Object.freeze({fox:Object.freeze(fox),marketing:Object.freeze(marketing),gaming:Object.freeze(gaming)});
 export const LINE_MAX=128*1024;
 const own=(o,k)=>Object.hasOwn(o,k);
 const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);

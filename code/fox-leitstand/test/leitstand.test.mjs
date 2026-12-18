@@ -16,7 +16,8 @@ test('Loopback-Leitstand liefert UI, listet echte Werkzeuge und führt Fox → F
     const script=await fetch(app.url+'/app.js');assert.equal(script.status,200);
     assert.match(await script.text(),/fox_readiness_export/);
     const catalog=await (await fetch(app.url+'/api/tools')).json();
-    assert.deepEqual(catalog.map(x=>[x.role,x.tools.length]),[['fox',7],['marketing',3]]);
+    assert.deepEqual(catalog.slice(0,2).map(x=>[x.role,x.tools.length]),[['fox',7],['marketing',3]]);
+    assert.equal(catalog[2].role,'gaming');assert.ok(catalog[2].tools.length>=20);
   });
   const a={project:'real-test',areas:[{area:'gaming',verified:true,evidence:'run-1'},{area:'sicherheit',verified:false,evidence:'offen'}]};
   const brief={product:'Spiel',audience:'Test',goal:'Feedback',claims:[{id:'p95',area:'gaming',text:'Frametimes erfasst.',source:'run-1'},{id:'unsicher',area:'sicherheit',text:'Alles bestanden.',source:'offen'}]};

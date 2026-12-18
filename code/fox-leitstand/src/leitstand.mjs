@@ -14,7 +14,7 @@ const assets = new Map(await Promise.all([
 const limit = 32 * 1024;
 
 export async function startLeitstand(port=4173){
-  const workers = new Map([['fox',openIpc('fox')],['marketing',openIpc('marketing')]]);
+  const workers = new Map([['fox',openIpc('fox')],['marketing',openIpc('marketing')],['gaming',openIpc('gaming')]]);
   let busy=0;
   const server=createServer({requestTimeout:5000,headersTimeout:3000}, async (req,res)=>{
     const send=(code,data,type='application/json; charset=utf-8')=>res.writeHead(code,{

@@ -4,8 +4,8 @@ import {once} from "node:events";
 import {TextDecoder} from "node:util";
 import {createIpc,createMcp,LINE_MAX} from "./runtime.mjs";
 const [role,transport,...rest]=process.argv.slice(2);
-if(rest.length||!["fox","marketing"].includes(role)||!["mcp","ipc"].includes(transport)){
- console.error("Aufruf: node src/entry.mjs fox|marketing mcp|ipc");process.exit(2);
+if(rest.length||!["fox","marketing","gaming"].includes(role)||!["mcp","ipc"].includes(transport)){
+ console.error("Aufruf: node src/entry.mjs fox|marketing|gaming mcp|ipc");process.exit(2);
 }
 if(transport==="ipc"){
  if(typeof process.send!=="function"){console.error("IPC benötigt einen lokalen Node-Elternprozess.");process.exit(2);}

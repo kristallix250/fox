@@ -3,7 +3,7 @@
 import {fork} from "node:child_process";
 import {fileURLToPath} from "node:url";
 export function openIpc(role,{timeout=3000}={}){
- if(!["fox","marketing"].includes(role))throw Error("Ungültige Rolle.");
+ if(!["fox","marketing","gaming"].includes(role))throw Error("Ungültige Rolle.");
  const child=fork(fileURLToPath(new URL("./entry.mjs",import.meta.url)),[role,"ipc"],{
   stdio:["ignore","ignore","ignore","ipc"],execArgv:[],env:{},serialization:"json"
  });

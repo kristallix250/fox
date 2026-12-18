@@ -1,0 +1,35 @@
+✔ Gaming: P95 und Budgetverletzungen korrekt (2.153424ms)
+✔ Design: Kontrast Schwarz/Weiß 21, identische Farben 1 (0.83438ms)
+✔ Anime: Framegenaue Grenzen ohne Rundungsverlust (0.445767ms)
+✔ Architektur: Reihenfolge, kritischer Pfad, Zyklus und fehlende Referenz (1.837709ms)
+✔ Sicherheit: Fremdfelder, Rollenwechsel, Shell- und Gehirnrechte abgelehnt (0.608306ms)
+✔ Enzo/LEO-Umschlag wird numerisch ausgewertet; fremdes Projekt und Tupeltyp scheitern (0.704188ms)
+✔ Fox-Marketing übernimmt nur beleggleiche Claims, Manipulation scheitert (1.848013ms)
+✔ Marketing-Rechner: kein Break-even ohne Beiträge (0.256398ms)
+✔ Content-Kalender: Schaltjahr, ungültiges Datum und Entwurfsstatus (1.284913ms)
+✔ hierarchy, all 18 phases, unique roles and valid dependencies (1.966909ms)
+✔ production plan / gates do not assert completion or release (0.959965ms)
+✔ economy, probability and balance calculations (0.407901ms)
+✔ pathfinding and projectile calculations (1.395948ms)
+✔ profiling, memory, assets, audio, animation, networking (0.886487ms)
+✔ QA matrix, critical bugs, retention and DAG (2.59153ms)
+✔ IPC gaming role executes tools and prevents cross-role calls (97.248143ms)
+✔ MCP real stdio negotiation and gaming tools (189.079067ms)
+✔ studio: actual subprocess collaboration, generated game executed, no overwrite (318.762981ms)
+✔ sandbox adapter fails closed without explicit approval and pinned image (2.922156ms)
+✔ Cloudflare Worker local contract: unauthorized, bounded and valid tools (62.473995ms)
+▶ Loopback-Leitstand liefert UI, listet echte Werkzeuge und führt Fox → Fox-Marketing aus
+  ✔ Startseite und JS werden mit restriktiver CSP ausgeliefert (144.863703ms)
+  ✔ Frametimes → verknüpfter Entwurf; unbelegte Aussage bleibt draußen (37.722984ms)
+  ✔ Fremdursprung, fremder Host, unbekanntes Werkzeug und große Eingabe werden abgelehnt (15.977214ms)
+✔ Loopback-Leitstand liefert UI, listet echte Werkzeuge und führt Fox → Fox-Marketing aus (223.240522ms)
+✔ Zwei reale IPC-Prozesse bilden die nachweisbasierte Übergabe (133.956303ms)
+✔ MCP-Prozess verwirft übergroße Zeile und verarbeitet danach einen Ping (117.868435ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 833.948873

@@ -1,1 +1,17 @@
-{"name":"fox-schnittstellen","version":"0.2.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test","fox:mcp":"node src/entry.mjs fox mcp","marketing:mcp":"node src/entry.mjs marketing mcp","demo":"node src/demo.mjs","leitstand":"node src/leitstand.mjs"}}
+{
+  "name": "fox-schnittstellen",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "fox:mcp": "node src/entry.mjs fox mcp",
+    "marketing:mcp": "node src/entry.mjs marketing mcp",
+    "demo": "node src/demo.mjs",
+    "leitstand": "node src/leitstand.mjs",
+    "gaming:mcp": "node src/entry.mjs gaming mcp"
+  }
+}
