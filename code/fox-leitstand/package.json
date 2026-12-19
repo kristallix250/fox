@@ -1,6 +1,6 @@
 {
   "name": "fox-schnittstellen",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -22,6 +22,11 @@
     "learn:agent": "node src/agent-learning.mjs",
     "studio:production": "node src/production-runtime.mjs",
     "learn:workflow": "node src/workflow.mjs",
-    "studio:release": "node src/studio-release.mjs"
+    "studio:release": "node src/studio-release.mjs",
+    "model:check": "node src/provider-check.mjs --live",
+    "sandbox:wasm": "node src/wasm-sandbox.mjs",
+    "learn:policy": "node src/gaming-policy.mjs",
+    "bank:mcp": "node src/entry.mjs bank mcp",
+    "bank:batch": "node src/bank-batch.mjs"
   }
 }

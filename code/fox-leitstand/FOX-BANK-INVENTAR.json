@@ -1,0 +1,432 @@
+{
+  "source": "actual FOX IPC bank and architecture tools",
+  "inventory": {
+    "total_specialist_tools": 168,
+    "domains": [
+      {
+        "role": "fox",
+        "tools": 7
+      },
+      {
+        "role": "gaming",
+        "tools": 42
+      },
+      {
+        "role": "marketing",
+        "tools": 32
+      },
+      {
+        "role": "technology",
+        "tools": 32
+      },
+      {
+        "role": "film",
+        "tools": 28
+      },
+      {
+        "role": "series",
+        "tools": 27
+      }
+    ],
+    "stages": [
+      {
+        "stage": "100",
+        "maximum_calls": 100,
+        "finite": true
+      },
+      {
+        "stage": "1000",
+        "maximum_calls": 1000,
+        "finite": true
+      },
+      {
+        "stage": "10000",
+        "maximum_calls": 10000,
+        "finite": true
+      },
+      {
+        "stage": "pi",
+        "maximum_calls": 10000,
+        "finite": true
+      }
+    ],
+    "kits": [
+      {
+        "id": "game-release",
+        "title": "Gaming: from concept to validated release"
+      },
+      {
+        "id": "growth-experiment",
+        "title": "Marketing: measurable experiment"
+      },
+      {
+        "id": "resilient-service",
+        "title": "Technology: robust application"
+      },
+      {
+        "id": "cinematic-production",
+        "title": "Film: frame-accurate production"
+      },
+      {
+        "id": "story-continuity",
+        "title": "Series: scalable story architecture"
+      }
+    ],
+    "scope": "Only registered executable tools. External services require distinct approved adapters."
+  },
+  "example": {
+    "total_matches": 45,
+    "matches": [
+      {
+        "role": "gaming",
+        "name": "gaming_pathfinding",
+        "description": "Kürzesten begehbaren 4-Nachbarn-Pfad im Grid berechnen (A*).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "start": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "goal": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 63
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 63
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 4096
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "start",
+            "goal",
+            "blocked"
+          ],
+          "additionalProperties": false
+        },
+        "automatic_allowed": true
+      },
+      {
+        "role": "gaming",
+        "name": "gaming_code_blueprint",
+        "description": "Originalen, eigenständig ausführbaren JavaScript-Gridspiel-Kern mit deterministischem Zustand erzeugen.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 30
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 30
+            },
+            "goal": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "goal"
+          ],
+          "additionalProperties": false
+        },
+        "automatic_allowed": true
+      },
+      {
+        "role": "gaming",
+        "name": "gaming_playable_web",
+        "description": "Generiert eigenständiges original spielbares HTML-Gridspiel mit Tastatur und Touchsteuerung.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 14
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 14
+            },
+            "goal": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "goal"
+          ],
+          "additionalProperties": false
+        },
+        "automatic_allowed": true
+      },
+      {
+        "role": "gaming",
+        "name": "gaming_replay",
+        "description": "Spielt deterministische Grid-Eingaben nach, einschließlich Hindernissen, Sieg und Replay-Log.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "start": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "goal": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "blocked": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 63
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 63
+                  }
+                },
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "up",
+                  "down",
+                  "left",
+                  "right"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "width",
+            "height",
+            "start",
+            "goal",
+            "blocked",
+            "actions"
+          ],
+          "additionalProperties": false
+        },
+        "automatic_allowed": true
+      }
+    ],
+    "next_offset": 4,
+    "related_methods": [
+      {
+        "role": "gaming",
+        "id": "g_core",
+        "title": "Core Loop Design",
+        "parent": "design",
+        "score": 1,
+        "tool": "gaming_replay"
+      },
+      {
+        "role": "gaming",
+        "id": "g_encounter",
+        "title": "Encounter Design",
+        "parent": "level",
+        "score": 1,
+        "tool": "gaming_balance"
+      },
+      {
+        "role": "gaming",
+        "id": "g_level",
+        "title": "Level Layout und Blockout",
+        "parent": "level",
+        "score": 1,
+        "tool": "gaming_pathfinding"
+      }
+    ],
+    "tip": "Inspect inputSchema before execution. Use exact tool names, not generated claims."
+  },
+  "project_plan": {
+    "layers": [
+      [
+        "provider",
+        "bank",
+        "isolation"
+      ],
+      [
+        "batch",
+        "edge"
+      ],
+      [
+        "exam"
+      ]
+    ],
+    "critical_duration": 8,
+    "finish": {
+      "provider": 2,
+      "bank": 4,
+      "isolation": 2,
+      "batch": 7,
+      "edge": 6,
+      "exam": 8
+    }
+  }
+}

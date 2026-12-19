@@ -85,7 +85,7 @@ test('configured plans: candidates, final failure, correction, persistent memory
 });
 test('specialty tools through IPC and Cloudflare contract',async t=>{
  const w=openIpc('gaming');try{assert.ok((await w.call('gaming_specialty',{specialty:'g_nav'})).methods.includes('A Star'));}finally{w.close()}
- const tmp=await mkdtemp(join(tmpdir(),'fox-mastery-edge-'));t.after(()=>rm(tmp,{recursive:true,force:true}));for(const x of ['gaming.mjs','gaming-curriculum.mjs','schema.mjs','gaming-extra.mjs','disciplines.mjs','marketing-specialist.mjs','technology.mjs','film.mjs','series.mjs','specializations.mjs','mastery.mjs','deep-tools.mjs'])await copyFile('src/'+x,join(tmp,x));await copyFile('cloudflare/worker.mjs',join(tmp,'worker.mjs'));
+ const tmp=await mkdtemp(join(tmpdir(),'fox-mastery-edge-'));t.after(()=>rm(tmp,{recursive:true,force:true}));for(const x of ['gaming.mjs','gaming-curriculum.mjs','schema.mjs','gaming-extra.mjs','disciplines.mjs','marketing-specialist.mjs','technology.mjs','film.mjs','series.mjs','specializations.mjs','mastery.mjs','deep-tools.mjs'])await copyFile('src/'+x,join(tmp,x));await copyFile('cloudflare/worker.mjs',join(tmp,'worker.mjs'));await copyFile('cloudflare/mcp-http.mjs',join(tmp,'mcp-http.mjs'));await copyFile('src/capability-bank.mjs',join(tmp,'capability-bank.mjs'));
  const wkr=(await import('file://'+join(tmp,'worker.mjs'))).default,env={FOX_GAMING_TOKEN:'x'.repeat(32)},headers={'Authorization':'Bearer '+env.FOX_GAMING_TOKEN,'Content-Type':'application/json'};
  const r=await wkr.fetch(new Request('https://fox.test/run',{method:'POST',headers,body:JSON.stringify({role:'gaming',tool:'gaming_specialty',args:{specialty:'g_nav'}})}),env);assert.equal(r.status,200);assert.equal((await r.json()).result.id,'g_nav');
 });

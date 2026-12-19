@@ -4,7 +4,7 @@ import {createServer} from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
 import {openIpc} from './ipc-client.mjs';
-import {modelFromEnv} from './model-client.mjs';
+import {modelFromEnv,modelConfigured} from './model-client.mjs';
 import {toolChat} from './tool-chat.mjs';
 
 const root = new URL('../ui/', import.meta.url);
@@ -15,8 +15,8 @@ const assets = new Map(await Promise.all([
 ].map(async ([path,file,type]) => [path, {data:await readFile(new URL(file,root)), type}])));
 const limit = 32 * 1024;
 
-export async function startLeitstand(port=4173,{model=process.env.FOX_MODEL_NAME?modelFromEnv():null}={}){
-  const workers = new Map([['fox',openIpc('fox')],['marketing',openIpc('marketing')],['gaming',openIpc('gaming')],['technology',openIpc('technology')],['film',openIpc('film')],['series',openIpc('series')]]);
+export async function startLeitstand(port=4173,{model=modelConfigured()?modelFromEnv():null}={}){
+  const workers = new Map([['fox',openIpc('fox')],['marketing',openIpc('marketing')],['gaming',openIpc('gaming')],['technology',openIpc('technology')],['film',openIpc('film')],['series',openIpc('series')],['bank',openIpc('bank')]]);
   let busy=0,chatBusy=false;
   const server=createServer({requestTimeout:5000,headersTimeout:3000}, async (req,res)=>{
     const send=(code,data,type='application/json; charset=utf-8')=>res.writeHead(code,{
@@ -48,7 +48,7 @@ export async function startLeitstand(port=4173,{model=process.env.FOX_MODEL_NAME
       for await(const chunk of req)data.push(chunk);
       const body=JSON.parse(Buffer.concat(data).toString('utf8'));
       if(req.url==='/api/chat'){
-        if(!model)return error(503,'Kein Modell konfiguriert. FOX_MODEL_NAME und FOX_MODEL_URL setzen.');
+        if(!model)return error(503,'Kein Modell konfiguriert. Modellanbieter und Schlüsselreferenz konfigurieren.');
         if(chatBusy)return error(429,'Chat läuft bereits.');
         if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['role','messages'].includes(k))||!workers.has(body.role))return error(400,'Ungültige Chat-Anfrage.');
         chatBusy=true;

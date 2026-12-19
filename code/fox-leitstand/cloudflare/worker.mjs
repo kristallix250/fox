@@ -8,7 +8,11 @@ import {series} from './series.mjs';
 import {check,Invalid} from './schema.mjs';
 import {gamingDeep,marketingDeep,technologyDeep,filmDeep,seriesDeep} from './deep-tools.mjs';
 import {masteryTools} from './mastery.mjs';
-const domains=Object.freeze({gaming:{...gaming,...gamingExtra,...gamingDeep,...masteryTools('gaming')},marketing:{...marketingSpecialist,...marketingDeep,...masteryTools('marketing')},technology:{...technology,...technologyDeep,...masteryTools('technology')},film:{...film,...filmDeep,...masteryTools('film')},series:{...series,...seriesDeep,...masteryTools('series')}});
+import {remoteMcp} from './mcp-http.mjs';
+import {bankTools} from './capability-bank.mjs';
+const specialists=Object.freeze({gaming:{...gaming,...gamingExtra,...gamingDeep,...masteryTools('gaming')},marketing:{...marketingSpecialist,...marketingDeep,...masteryTools('marketing')},technology:{...technology,...technologyDeep,...masteryTools('technology')},film:{...film,...filmDeep,...masteryTools('film')},series:{...series,...seriesDeep,...masteryTools('series')}});
+const edgeRegistry=role=>({list:()=>Object.entries(specialists[role]??{}).map(([name,t])=>({name,description:t.description,inputSchema:t.inputSchema})),call:(name,args)=>{const t=specialists[role]?.[name];if(!t||!Object.hasOwn(specialists[role],name))throw new Invalid('Unknown specialist tool.');return t.run(check(t.inputSchema,args));}});
+const domains=Object.freeze({...specialists,bank:bankTools(edgeRegistry,Object.keys(specialists))});
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 async function auth(req,token){
  if(typeof token!=='string'||token.length<32)return false;
@@ -25,8 +29,9 @@ async function boundedJSON(req){
 }
 export default {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname;
- if(req.method==='GET'&&path==='/health')return json({service:'FOX Studio',status:'online',domains:Object.keys(domains),tools_configured:!!env.FOX_GAMING_TOKEN&&env.FOX_GAMING_TOKEN.length>=32});
+ if(req.method==='GET'&&path==='/health')return json({service:'FOX Studio',status:'online',domains:Object.keys(specialists),bank_available:true,mcp_protocol:'2025-11-25',tools_configured:!!env.FOX_GAMING_TOKEN&&env.FOX_GAMING_TOKEN.length>=32});
  if(!await auth(req,env.FOX_GAMING_TOKEN))return json({error:'Unauthorized'},401);
+ if(path==='/mcp')return remoteMcp(req,domains,boundedJSON);
  if(req.method==='GET'&&path==='/tools'){
   const role=url.searchParams.get('role')??'gaming';if(!Object.hasOwn(domains,role))return json({error:'Unknown role'},400);
   return json({role,tools:Object.entries(domains[role]).map(([name,t])=>({name,description:t.description,inputSchema:t.inputSchema}))});

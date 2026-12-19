@@ -1,0 +1,71 @@
+{
+  "source": "actual local FOX IPC process / fox_architecture_plan",
+  "duration_unit": "relative work units, not elapsed time",
+  "tasks": [
+    {
+      "id": "mcp-edge",
+      "duration": 3,
+      "depends_on": []
+    },
+    {
+      "id": "model-provider",
+      "duration": 2,
+      "depends_on": [
+        "mcp-edge"
+      ]
+    },
+    {
+      "id": "wasm-isolation",
+      "duration": 4,
+      "depends_on": []
+    },
+    {
+      "id": "gaming-learning",
+      "duration": 4,
+      "depends_on": []
+    },
+    {
+      "id": "integration",
+      "duration": 2,
+      "depends_on": [
+        "model-provider",
+        "wasm-isolation",
+        "gaming-learning"
+      ]
+    },
+    {
+      "id": "final-exam",
+      "duration": 2,
+      "depends_on": [
+        "integration"
+      ]
+    }
+  ],
+  "plan": {
+    "layers": [
+      [
+        "mcp-edge",
+        "wasm-isolation",
+        "gaming-learning"
+      ],
+      [
+        "model-provider"
+      ],
+      [
+        "integration"
+      ],
+      [
+        "final-exam"
+      ]
+    ],
+    "critical_duration": 9,
+    "finish": {
+      "mcp-edge": 3,
+      "wasm-isolation": 4,
+      "gaming-learning": 4,
+      "model-provider": 5,
+      "integration": 7,
+      "final-exam": 9
+    }
+  }
+}

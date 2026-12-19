@@ -3,7 +3,7 @@
 import {createRegistry} from './runtime.mjs';
 import {openIpc} from './ipc-client.mjs';
 import {check} from './schema.mjs';
-import {modelFromEnv} from './model-client.mjs';
+import {modelFromEnv,modelConfigured} from './model-client.mjs';
 import {mkdir,readFile,writeFile,rename,open,unlink} from 'node:fs/promises';
 import {createHash,randomUUID} from 'node:crypto';
 import {join,resolve} from 'node:path';
@@ -101,5 +101,5 @@ export async function executeWorkflow({contract,directory,model=null}){
  }finally{for(const w of workers.values())w.close();await lock.close();await unlink(lockPath);}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- try{const [file,directory]=process.argv.slice(2);if(!file||!directory)throw Error('node src/workflow.mjs CONTRACT.json DIRECTORY');const bytes=await readFile(file);if(bytes.length>400000)throw Error('Contract too large.');const r=await executeWorkflow({contract:JSON.parse(bytes.toString('utf8')),directory,model:process.env.FOX_MODEL_NAME?modelFromEnv():null});console.log(JSON.stringify({run_id:r.run_id,decision:r.decision,attempts:r.attempts.map(a=>a.exam.decision)}));if(r.decision!=='PASS')process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}
+ try{const [file,directory]=process.argv.slice(2);if(!file||!directory)throw Error('node src/workflow.mjs CONTRACT.json DIRECTORY');const bytes=await readFile(file);if(bytes.length>400000)throw Error('Contract too large.');const r=await executeWorkflow({contract:JSON.parse(bytes.toString('utf8')),directory,model:modelConfigured()?modelFromEnv():null});console.log(JSON.stringify({run_id:r.run_id,decision:r.decision,attempts:r.attempts.map(a=>a.exam.decision)}));if(r.decision!=='PASS')process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}
 }

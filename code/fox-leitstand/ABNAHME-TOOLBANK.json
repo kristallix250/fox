@@ -1,0 +1,126 @@
+{
+  "version": "0.8.0",
+  "software_exam": {
+    "decision": "PASS",
+    "tests": 78,
+    "passed": 78,
+    "failed": 0
+  },
+  "actual_toolbank": {
+    "specialist_tools": 168,
+    "bank_meta_tools": 6,
+    "domains": [
+      {
+        "role": "fox",
+        "tools": 7
+      },
+      {
+        "role": "gaming",
+        "tools": 42
+      },
+      {
+        "role": "marketing",
+        "tools": 32
+      },
+      {
+        "role": "technology",
+        "tools": 32
+      },
+      {
+        "role": "film",
+        "tools": 28
+      },
+      {
+        "role": "series",
+        "tools": 27
+      }
+    ],
+    "kits": 5
+  },
+  "multipliers": [
+    {
+      "stage": "100",
+      "decision": "PASS",
+      "actual_calls": 100,
+      "passed": 100,
+      "evidence_sha256": "93d2b9e5c819e8bc72ad0a780903756b7a834850785977d0c34a13693c5a8725",
+      "by_role": {
+        "gaming": 20,
+        "marketing": 20,
+        "technology": 20,
+        "film": 20,
+        "series": 20
+      }
+    },
+    {
+      "stage": "1000",
+      "decision": "PASS",
+      "actual_calls": 1000,
+      "passed": 1000,
+      "evidence_sha256": "44d5efc74c660b6a6d85bca7cca9290f4dc7815c33927af78d6254ec00c05745",
+      "by_role": {
+        "gaming": 200,
+        "marketing": 200,
+        "technology": 200,
+        "film": 200,
+        "series": 200
+      }
+    },
+    {
+      "stage": "10000",
+      "decision": "PASS",
+      "actual_calls": 10000,
+      "passed": 10000,
+      "evidence_sha256": "e1f021f6320375f18b1265dd7e7ff4552b3436611b9822f10bbf4e8ef2f96b3e",
+      "by_role": {
+        "gaming": 2000,
+        "marketing": 2000,
+        "technology": 2000,
+        "film": 2000,
+        "series": 2000
+      }
+    }
+  ],
+  "pi": {
+    "mode": "bounded dynamic composition via tool bank and workflow contract",
+    "max_per_approved_batch": 10000,
+    "infinite_execution": false
+  },
+  "gaming_policy": {
+    "decision": "PASS",
+    "training_levels": 108,
+    "training_transitions": 1142,
+    "heldout_levels": 48,
+    "baseline_success_rate": 0.5208333333333334,
+    "trained_success_rate": 1,
+    "training": {
+      "epochs": 20,
+      "loss": 0.16088698612454808,
+      "weight_sha256": "08625e3b4828aad5ecbc49f35802d06c2c78ab477a722c8404546dd218f3bb9e"
+    },
+    "scope": "Original synthetic grid navigation only. No LLM training; exact solver remains available for verification."
+  },
+  "groq": {
+    "provider_adapter": "implemented",
+    "native_function_calling": "contract-tested with scripted provider responses and real IPC",
+    "live_key_present": false,
+    "live_inference": "not run"
+  },
+  "sandbox": {
+    "wasm_child_numeric_calculation": "PASS",
+    "import_and_memory_rejection": "PASS",
+    "infinite_loop_timeout": "PASS",
+    "os_sandbox": false
+  },
+  "cloudflare": {
+    "worker": "fox-gaming-studio",
+    "deployment": "verified via account API",
+    "version_id": "c8def3c6-3f65-4ea0-9082-fa0abe801e51",
+    "public_subdomain": false,
+    "public_preview": false,
+    "auth_token_configured": false,
+    "remote_live_request_tested": false
+  },
+  "market_leadership_claim": false,
+  "mastery_claim": false
+}

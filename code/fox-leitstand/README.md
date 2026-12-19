@@ -68,3 +68,9 @@ Gaming, Marketing, Technologie, Film und Serien, jeweils mit eigenem Rollenprofi
 
 ## FOX 0.6 – Team-Workflows und gemeinsame Produktion
 [FOX-WORKFLOW-RELEASE.md](FOX-WORKFLOW-RELEASE.md) dokumentiert die datenabhängige fachübergreifende Auftragssteuerung und den Original-Produktionsauftrag FOX Meridian (sechs Sektoren, Replay-Service, Marketingentwürfe, echter animierter 3D-Clip und Serienbibel).
+
+## FOX 0.7 – Groq und Runtime
+[FOX-GROQ-RUNTIME.md](FOX-GROQ-RUNTIME.md): Anbindung mit sicherer Schlüsselreferenz, native Groq-Funktionsaufrufe über FOX IPC, begrenzte WASM-Ausführung, tatsächliche Navigation-Policy-Gewichtsanpassung und authentifizierter HTTP-MCP-Transport.
+
+## FOX 0.8 – Werkzeugbank und Multiplikator
+[FOX-TOOLBANK.md](FOX-TOOLBANK.md): ein gemeinsamer MCP-/IPC-Einstieg für registrierte Fachwerkzeuge, Suchfunktion, fachübergreifende Kits, sichere Ausführung, finite Multiplikatorprofile und kombinierte Abnahme.

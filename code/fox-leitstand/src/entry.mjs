@@ -4,7 +4,7 @@ import {once} from "node:events";
 import {TextDecoder} from "node:util";
 import {createIpc,createMcp,LINE_MAX} from "./runtime.mjs";
 const [role,transport,...rest]=process.argv.slice(2);
-if(rest.length||!["fox","marketing","gaming","technology","film","series"].includes(role)||!["mcp","ipc"].includes(transport)){
+if(rest.length||!["fox","marketing","gaming","technology","film","series","bank"].includes(role)||!["mcp","ipc"].includes(transport)){
  console.error("Aufruf: node src/entry.mjs fox|marketing|gaming|technology|film|series mcp|ipc");process.exit(2);
 }
 if(transport==="ipc"){
