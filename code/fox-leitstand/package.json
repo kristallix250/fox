@@ -1,6 +1,6 @@
 {
   "name": "fox-schnittstellen",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -33,7 +33,8 @@
     "learn:autonomous": "node src/autonomy.mjs",
     "verify:architects": "node scripts/verify-architects-release.mjs",
     "architects:key": "node scripts/architects-key.mjs",
-    "keymaster": "node scripts/fox-keymaster.mjs"
+    "keymaster": "node scripts/fox-keymaster.mjs",
+    "fox:terminal": "node scripts/fox-terminal.mjs"
   },
   "license": "AGPL-3.0-or-later"
 }

@@ -1,0 +1,49 @@
+{
+  "operator": {
+    "name": "",
+    "street": "",
+    "postal_code": "",
+    "city": "",
+    "country": "Deutschland"
+  },
+  "business": {
+    "kind": "registered_company",
+    "legal_name": "",
+    "legal_form": "",
+    "representative": "",
+    "register": "",
+    "register_number": "",
+    "tax_id_status": "",
+    "tax_id": "",
+    "supervision_status": "",
+    "supervision": ""
+  },
+  "contact": {
+    "email": "",
+    "routing": "pending",
+    "routing_evidence": "",
+    "preferred_address_label": "Fox-Architects-AI"
+  },
+  "privacy": {
+    "controller_contact": "",
+    "rights_contact": "",
+    "supervisory_authority": "",
+    "dpo_status": "",
+    "cookies_and_storage": "",
+    "transfers": "",
+    "automated_decisions": "",
+    "provision_requirements": "",
+    "processing": []
+  },
+  "approval": {
+    "legal_review": false,
+    "review_reference": "",
+    "owner_release": false,
+    "owner_hold": true
+  },
+  "milestone": {
+    "first_receipt_status": "not_recorded",
+    "first_receipt_evidence_ref": "",
+    "first_receipt_date": ""
+  }
+}

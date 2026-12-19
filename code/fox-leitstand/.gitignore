@@ -4,3 +4,7 @@ node_modules/
 *.pem
 *.key
 __pycache__/
+*.private.json
+fox-masterkey.bin
+fox-credentials.bin
+.fox-system/

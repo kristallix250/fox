@@ -1,0 +1,311 @@
+{
+  "version": "0.12.0",
+  "decision": "PASS_LOCAL_SCOPE",
+  "project_signature": "Fox Architects",
+  "base_commit": "c6f5257d461236da2eb0ccb182f365856e098bc5",
+  "test_suite": {
+    "tests": 97,
+    "pass": 97,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "design": {
+    "initial_variant": "studio",
+    "checks": {
+      "contrast_min": 7.73,
+      "semantic_sections": 4,
+      "external_dependencies": 0,
+      "scripts": 0,
+      "publication": "BLOCKED_LOCAL_PREVIEW"
+    },
+    "calibrated_variant": "precision",
+    "calibration": {
+      "decision": "PROPOSE_PROMOTION",
+      "recommended_variant": "precision",
+      "checked": [
+        {
+          "variant": "precision",
+          "eligible": true,
+          "reason": "CANDIDATE_IMPROVEMENT",
+          "metrics": {
+            "variant": "precision",
+            "workload": "local-fixture-1",
+            "source": "synthetic calibration demonstration (not market data)",
+            "observed_at": "2026-12-19T00:00:00Z",
+            "samples": 50,
+            "task_success": 75,
+            "market_fit": 66,
+            "vitality": 60,
+            "p95_ms": 90
+          }
+        },
+        {
+          "variant": "focus",
+          "eligible": false,
+          "reason": "REGRESSION_OR_TRADEOFF",
+          "metrics": {
+            "variant": "focus",
+            "workload": "local-fixture-1",
+            "source": "synthetic calibration demonstration (not market data)",
+            "observed_at": "2026-12-19T00:00:00Z",
+            "samples": 50,
+            "task_success": 60,
+            "market_fit": 65,
+            "vitality": 60,
+            "p95_ms": 50
+          }
+        }
+      ],
+      "source": "caller-supplied comparison, not independently authenticated",
+      "release_authorized": false
+    },
+    "scope": "Synthetic supplied observations; actual compiler and local build; not live market proof.",
+    "visual_browser": "BLOCKED: /usr/lib/chromium/chromium missing"
+  },
+  "terminal": {
+    "language_adapters": 24,
+    "available_toolchains": 4,
+    "probe_results": [
+      {
+        "language": "javascript",
+        "command": "node",
+        "status": "AVAILABLE",
+        "code": 0,
+        "version": "v24.24.0 ",
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "typescript",
+        "command": "tsc",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "python",
+        "command": "python3",
+        "status": "AVAILABLE",
+        "code": 0,
+        "version": "Python 3.12.16 ",
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "c",
+        "command": "clang",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "cpp",
+        "command": "clang++",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "rust",
+        "command": "rustc",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "go",
+        "command": "go",
+        "status": "FAILED",
+        "code": 1,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "java",
+        "command": "javac",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "kotlin",
+        "command": "kotlinc",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "csharp",
+        "command": "dotnet",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "ruby",
+        "command": "ruby",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "php",
+        "command": "php",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "perl",
+        "command": "perl",
+        "status": "AVAILABLE",
+        "code": 0,
+        "version": " This is perl 5, version 40, subversion 1 (v5.40.1) built for x86_64-linux-gnu-thread-multi (with 70 registered patches, see perl -V for more detail) Copyright 1987-2025, Larry Wal",
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "lua",
+        "command": "lua",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "swift",
+        "command": "swift",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "dart",
+        "command": "dart",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "zig",
+        "command": "zig",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "haskell",
+        "command": "ghc",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "r",
+        "command": "Rscript",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "bash",
+        "command": "bash",
+        "status": "AVAILABLE",
+        "code": 0,
+        "version": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-gnu) Copyright (C) 2022 Free Software Foundation, Inc. License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.",
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "elixir",
+        "command": "elixir",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "julia",
+        "command": "julia",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "deno",
+        "command": "deno",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      },
+      {
+        "language": "nim",
+        "command": "nim",
+        "status": "UNAVAILABLE",
+        "code": null,
+        "version": null,
+        "scope": "Fixed version probe, not arbitrary source execution."
+      }
+    ],
+    "fixed_program_demos": [
+      {
+        "language": "bash",
+        "status": "PASS",
+        "code": 0,
+        "output": "FOX Architects",
+        "scope": "Only fixed original built-in source; not an arbitrary-code sandbox."
+      },
+      {
+        "language": "javascript",
+        "status": "PASS",
+        "code": 0,
+        "output": "FOX Architects",
+        "scope": "Only fixed original built-in source; not an arbitrary-code sandbox."
+      },
+      {
+        "language": "perl",
+        "status": "PASS",
+        "code": 0,
+        "output": "FOX Architects",
+        "scope": "Only fixed original built-in source; not an arbitrary-code sandbox."
+      },
+      {
+        "language": "python",
+        "status": "PASS",
+        "code": 0,
+        "output": "FOX Architects",
+        "scope": "Only fixed original built-in source; not an arbitrary-code sandbox."
+      }
+    ]
+  },
+  "journal": {
+    "decision": "PASS",
+    "entries": 7,
+    "head": "4488069dd2595eee08e7bc7e40d645b34ce0badc91679a00cdf1f9a23d5a1ab7",
+    "files_verified": true,
+    "scope": "Local tamper-evident records; local clock is not an external timestamp authority."
+  },
+  "legal": {
+    "publication": "BLOCKED",
+    "private_operator_profile_in_repository": false,
+    "cloudflare_dns_visible_zones": 0,
+    "contact_routing": "NOT_CONFIGURED",
+    "status": "Templates and structural gate only; not legal certification.",
+    "independent_owner_hold": "Tested: personal hold can be released without clearing missing legal conditions. Owner-recorded first receipt is a review milestone, not permission to publish."
+  },
+  "limitations": "Existing FOX core, previous application UIs and Cloudflare Worker unchanged. Local preview and versioned architecture; no autonomous external deployment, no arbitrary-language sandbox, no real market feed or owner production-signature."
+}

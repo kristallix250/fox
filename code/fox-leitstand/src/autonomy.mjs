@@ -2,6 +2,7 @@
 // Independent improvement loop around the production chain; immutable exams, finite owner-approved budget.
 import {runLearningEnsemble,promoteEnsembleReport} from './learning-ensemble.mjs';
 import {TRANSCENDENCE_ID,compareCycles} from './transcendence.mjs';
+import {SystemLedger} from './system-ledger.mjs';
 import {validateAgentContract} from './agent-learning.mjs';
 import {learningPoolFromEnv} from './model-client.mjs';
 import {mkdir,readFile,writeFile,rename,open,unlink} from 'node:fs/promises';
@@ -41,7 +42,7 @@ export async function runAutonomousLearning({manifest,directory,clients,maxReque
    if(!allPassed&&remaining===0){stop_reason='request_budget_exhausted';break;}
   }
   const report={run_id:id,project:manifest.project,manifest_hash:version,goal:TRANSCENDENCE_ID,decision,stop_reason,max_requests:maxRequests,model_calls:maxRequests-remaining,actual_tool_calls:cycles.reduce((s,c)=>s+c.primary_chain.actual_tool_calls,0),cycles,scope:'Two interlocking causal chains; passing only requires the fixed tasks and fresh verified-memory regression. No model-weight update, open-ended self-modification, automatic spend or market superiority claim.'};
-  await save(join(dir,'final-report.json'),report);return report;
+  await save(join(dir,'final-report.json'),report);if(process.env.FOX_SYSTEM_LEDGER){const ledger=new SystemLedger(process.env.FOX_SYSTEM_LEDGER),entry=await ledger.checkpoint({scope:'metacause',label:'FOX autonomous learning '+id,files:{'report.json':JSON.stringify(report,null,2)}});report.system_checkpoint=entry.hash;}return report;
  }finally{await lock.close();await unlink(lockPath);}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

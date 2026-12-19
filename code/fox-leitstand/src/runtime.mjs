@@ -15,6 +15,8 @@ import {bankTools} from "./capability-bank.mjs";
 import {competenceTools} from "./competence-bank.mjs";
 import {commandTools} from "./command-engine.mjs";
 import {transcendenceTools} from "./transcendence.mjs";
+import {designTools} from "./adaptive-design.mjs";
+import {systemArchitectureTools} from "./system-architecture.mjs";
 let bankTable;
 const roles=Object.freeze({fox:Object.freeze(fox),marketing:Object.freeze({...marketing,...marketingSpecialist,...marketingDeep,...masteryTools("marketing")}),gaming:Object.freeze({...gaming,...gamingExtra,...gamingDeep,...masteryTools("gaming")}),technology:Object.freeze({...technology,...technologyDeep,...masteryTools("technology")}),film:Object.freeze({...film,...filmDeep,...masteryTools("film")}),series:Object.freeze({...series,...seriesDeep,...masteryTools("series")})});
 export const LINE_MAX=128*1024;
@@ -25,7 +27,7 @@ const protocols=new Set(["2025-11-25","2025-06-18","2025-03-26"]);
 const annotations=Object.freeze({readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false});
 export function createRegistry(role){
  if(role!=="bank"&&!own(roles,role))throw new Error("Unbekannte Rolle.");
- const table=role==="bank"?(bankTable??=Object.freeze({...bankTools(createRegistry),...competenceTools(createRegistry),...commandTools(createRegistry),...transcendenceTools(createRegistry)})):roles[role];
+ const table=role==="bank"?(bankTable??=Object.freeze({...bankTools(createRegistry),...competenceTools(createRegistry),...commandTools(createRegistry),...transcendenceTools(createRegistry),...designTools(),...systemArchitectureTools()})):roles[role];
  return Object.freeze({
   list:()=>Object.entries(table).map(([name,t])=>({name,description:t.description,inputSchema:t.inputSchema,annotations})),
   call(name,args){

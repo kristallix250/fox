@@ -1,0 +1,7 @@
+{
+  "baseline": {"variant":"studio","workload":"local-fixture-1","source":"synthetic calibration demonstration (not market data)","observed_at":"2026-12-19T00:00:00Z","samples":50,"task_success":70,"market_fit":65,"vitality":60,"p95_ms":100},
+  "candidates": [
+    {"variant":"precision","workload":"local-fixture-1","source":"synthetic calibration demonstration (not market data)","observed_at":"2026-12-19T00:00:00Z","samples":50,"task_success":75,"market_fit":66,"vitality":60,"p95_ms":90},
+    {"variant":"focus","workload":"local-fixture-1","source":"synthetic calibration demonstration (not market data)","observed_at":"2026-12-19T00:00:00Z","samples":50,"task_success":60,"market_fit":65,"vitality":60,"p95_ms":50}
+  ]
+}

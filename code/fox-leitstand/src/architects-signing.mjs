@@ -112,3 +112,23 @@ export async function proveMasterIdentity(directory,pin,expectedFingerprint=null
   return {fingerprint,directory:dir};
  }finally{pk.fill(0);}
 }
+
+// Dedicated context for system-checkpoint identity signatures; never sign via MCP.
+const CHECKPOINT_CONTEXT=Buffer.from('FOX-ARCHITECTS:CHECKPOINT:V1\0');
+function checkpointBytes(entry){
+ const {hash:claimed,...payload}=entry??{};if(!isHex(claimed)||hash(Buffer.from(JSON.stringify(payload)))!==claimed)throw Error('Invalid checkpoint integrity.');
+ return Buffer.concat([CHECKPOINT_CONTEXT,Buffer.from(JSON.stringify(entry))]);
+}
+export async function signCheckpoint({directory,pin,entry}){
+ const dir=await privateDir(directory),pub=await boundedRead(join(dir,PUBLIC),{max:1024}),pk=unseal(await boundedRead(join(dir,PRIVATE),{max:2048,privateFile:true}),pin);
+ try{const key=createPrivateKey({key:pk,format:'der',type:'pkcs8'}),actual=createPublicKey(key).export({format:'der',type:'spki'});
+  if(key.asymmetricKeyType!=='ed25519'||actual.length!==pub.length||!timingSafeEqual(actual,pub))throw Error('Owner key mismatch.');
+  const bytes=checkpointBytes(entry),signature=sign(null,bytes,key);if(!verify(null,bytes,createPublicKey(key),signature))throw Error('Checkpoint signing check failed.');
+  return {checkpoint_hash:entry.hash,algorithm:'Ed25519',fingerprint:hash(pub),signature_base64:signature.toString('base64'),signed_at:new Date().toISOString(),scope:'Local owner identity signature over exact checkpoint bytes; signed_at is local metadata, not trusted timestamp.'};}
+ finally{pk.fill(0);}
+}
+export async function verifyCheckpointSignature({entry,record,publicKeyPath,expectedFingerprint}){
+ const pub=await boundedRead(resolve(publicKeyPath),{max:1024});if(!isHex(expectedFingerprint)||hash(pub)!==expectedFingerprint||record.fingerprint!==expectedFingerprint||record.checkpoint_hash!==entry.hash||record.algorithm!=='Ed25519')throw Error('Checkpoint identity mismatch.');
+ const sig=Buffer.from(record.signature_base64,'base64'),key=createPublicKey({key:pub,format:'der',type:'spki'});
+ if(key.asymmetricKeyType!=='ed25519'||sig.length!==64||!verify(null,checkpointBytes(entry),key,sig))throw Error('Checkpoint signature invalid.');return {decision:'PASS',checkpoint_hash:entry.hash,fingerprint:expectedFingerprint};
+}

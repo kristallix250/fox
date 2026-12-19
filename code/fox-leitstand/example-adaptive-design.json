@@ -1,0 +1,12 @@
+{
+  "title": "FOX Systems",
+  "subtitle": "Werkzeugbank, Fachkompetenzen und nachvollziehbare Entwicklung.",
+  "language": "de",
+  "signals": {"market_value": 65, "competition": 55, "vitality": 70, "source": "synthetic local demonstration only", "observed_at": "2026-12-19T00:00:00Z"},
+  "sections": [
+    {"id": "tools", "title": "Werkzeuge", "description": "Reale Funktionen mit dokumentierten Eingabeschemas.", "metric": "MCP · IPC", "action": "Details"},
+    {"id": "learning", "title": "Kompetenzbank", "description": "Fachwissen, Voraussetzungen und Prüfketten.", "action": "Details"},
+    {"id": "design", "title": "Design", "description": "Originale Komponenten, überprüfbare Varianten und lokale Vorschau.", "action": "Details"},
+    {"id": "security", "title": "Key Master", "description": "Autorisierter Zugriff ohne Schlüsselwerte in Modellprompts.", "action": "Details"}
+  ]
+}
