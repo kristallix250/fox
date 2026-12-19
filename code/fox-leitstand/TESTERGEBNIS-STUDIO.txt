@@ -1,0 +1,52 @@
+✔ Gaming: P95 und Budgetverletzungen korrekt (3.454623ms)
+✔ Design: Kontrast Schwarz/Weiß 21, identische Farben 1 (0.779099ms)
+✔ Anime: Framegenaue Grenzen ohne Rundungsverlust (0.535639ms)
+✔ Architektur: Reihenfolge, kritischer Pfad, Zyklus und fehlende Referenz (0.948258ms)
+✔ Sicherheit: Fremdfelder, Rollenwechsel, Shell- und Gehirnrechte abgelehnt (0.435812ms)
+✔ Enzo/LEO-Umschlag wird numerisch ausgewertet; fremdes Projekt und Tupeltyp scheitern (0.452076ms)
+✔ Fox-Marketing übernimmt nur beleggleiche Claims, Manipulation scheitert (1.250724ms)
+✔ Marketing-Rechner: kein Break-even ohne Beiträge (0.256257ms)
+✔ Content-Kalender: Schaltjahr, ungültiges Datum und Entwurfsstatus (1.341708ms)
+✔ gaming hierarchy, phases and competency levels (3.256462ms)
+✔ gaming IPC and MCP isolated role (280.426839ms)
+✔ marketing hierarchy, phases and competency levels (0.855702ms)
+✔ marketing IPC and MCP isolated role (156.382226ms)
+✔ technology hierarchy, phases and competency levels (0.503422ms)
+✔ technology IPC and MCP isolated role (132.40218ms)
+✔ film hierarchy, phases and competency levels (0.374082ms)
+✔ film IPC and MCP isolated role (122.581463ms)
+✔ series hierarchy, phases and competency levels (0.411707ms)
+✔ series IPC and MCP isolated role (135.42869ms)
+✔ gaming extra analyses and original playable code (2.069831ms)
+✔ marketing calculations, attribution, experiment and safe URL (1.633097ms)
+✔ technology engineering tools and contract (1.720957ms)
+✔ film production math and editorial formats (8.956635ms)
+✔ series continuity, arc planning and delivery gate (2.063843ms)
+✔ five-domain process collaboration, writes and executes original code without overwrite (277.235569ms)
+✔ cloud gateway local authentication, domain dispatch and cross-role rejection (25.451298ms)
+✔ hierarchy, all 18 phases, unique roles and valid dependencies (2.436352ms)
+✔ production plan / gates do not assert completion or release (1.208932ms)
+✔ economy, probability and balance calculations (0.490403ms)
+✔ pathfinding and projectile calculations (1.306616ms)
+✔ profiling, memory, assets, audio, animation, networking (0.94295ms)
+✔ QA matrix, critical bugs, retention and DAG (1.333997ms)
+✔ IPC gaming role executes tools and prevents cross-role calls (155.792114ms)
+✔ MCP real stdio negotiation and gaming tools (100.634821ms)
+✔ studio: actual subprocess collaboration, generated game executed, no overwrite (221.02358ms)
+✔ sandbox adapter fails closed without explicit approval and pinned image (0.500018ms)
+✔ Cloudflare Worker local contract: unauthorized, bounded and valid tools (25.365767ms)
+▶ Loopback-Leitstand liefert UI, listet echte Werkzeuge und führt Fox → Fox-Marketing aus
+  ✔ Startseite und JS werden mit restriktiver CSP ausgeliefert (165.739693ms)
+  ✔ Frametimes → verknüpfter Entwurf; unbelegte Aussage bleibt draußen (23.719901ms)
+  ✔ Fremdursprung, fremder Host, unbekanntes Werkzeug und große Eingabe werden abgelehnt (14.340984ms)
+✔ Loopback-Leitstand liefert UI, listet echte Werkzeuge und führt Fox → Fox-Marketing aus (244.882936ms)
+✔ Zwei reale IPC-Prozesse bilden die nachweisbasierte Übergabe (143.254583ms)
+✔ MCP-Prozess verwirft übergroße Zeile und verarbeitet danach einen Ping (145.53499ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1363.692555

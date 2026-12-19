@@ -55,3 +55,7 @@ DASH 2.0 und NEXUS ONE 0.2.0 sind im früheren privaten Drive-Paket erhalten. Ih
 
 ## FOX Gaming Studio
 Die zusätzliche Gaming-Rolle erweitert denselben Leitstand, MCP und IPC. Details, Befehle und Grenzen: [GAMING.md](GAMING.md).
+
+## FOX Studio: fünf Fachbereiche
+Gaming, Marketing, Technologie, Film und Serien, jeweils mit eigenem Rollenprofil, Curriculum, Werkzeugen, MCP/IPC-Schnittstelle und gemeinsamer Artefaktpipeline.
+[FOX-STUDIO.md](FOX-STUDIO.md)

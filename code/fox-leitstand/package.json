@@ -1,6 +1,6 @@
 {
   "name": "fox-schnittstellen",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,6 +12,10 @@
     "marketing:mcp": "node src/entry.mjs marketing mcp",
     "demo": "node src/demo.mjs",
     "leitstand": "node src/leitstand.mjs",
-    "gaming:mcp": "node src/entry.mjs gaming mcp"
+    "gaming:mcp": "node src/entry.mjs gaming mcp",
+    "technology:mcp": "node src/entry.mjs technology mcp",
+    "film:mcp": "node src/entry.mjs film mcp",
+    "series:mcp": "node src/entry.mjs series mcp",
+    "studio:five": "node src/five-studio.mjs"
   }
 }

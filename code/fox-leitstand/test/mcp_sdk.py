@@ -19,7 +19,7 @@ async def main():
         async with ClientSession(mr, mw) as marketing:
             init = await marketing.initialize()
             assert init.serverInfo.name == "marketing-local-tools"
-            assert len((await marketing.list_tools()).tools) == 3
+            assert len((await marketing.list_tools()).tools) == 18
             draft = await marketing.call_tool("marketing_campaign_brief", {
                 "product": "Spiel", "audience": "Testgruppe", "goal": "Feedback",
                 "readiness": {k: response[k] for k in ("payload", "sha256")},
