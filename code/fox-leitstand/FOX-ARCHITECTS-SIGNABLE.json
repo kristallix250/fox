@@ -1,8 +1,8 @@
 {
-  "release": "FOX ADAPTIVE SYSTEM ARCHITECTURE — Fox Architects",
-  "version": "0.12.0",
+  "release": "FOX Continuity & Performance — Fox Architects",
+  "version": "0.13.0",
   "date": "2026-12-19",
-  "base_commit": "c6f5257d461236da2eb0ccb182f365856e098bc5",
+  "base_commit": "0e47f9592622a4b735691ad319e812a338777718",
   "copyright": "Copyright (c) 2026 SÆPHRiX",
   "license": "AGPL-3.0-or-later",
   "project_signature": "Fox Architects",
@@ -21,6 +21,10 @@
     {
       "path": "ABNAHME-AGENT.json",
       "sha256": "831b55b86b2e3028dc9dddd5e35a784aab908482c25260a1d54d013be98ed954"
+    },
+    {
+      "path": "ABNAHME-CONTINUITY.json",
+      "sha256": "ec943d980ecef6a7b85e11be8671819120f7cb69a272b09ab07af1453f2abb62"
     },
     {
       "path": "ABNAHME-KEYMASTER.json",
@@ -73,6 +77,10 @@
     {
       "path": "FOX-BANK-INVENTAR.json",
       "sha256": "dcd18bca2aa2f311aafb1da3837ad3f7e4618bc1d3e311789f858406e2a5d76f"
+    },
+    {
+      "path": "FOX-CONTINUOUS-PERFORMANCE.md",
+      "sha256": "09578245dba584fa9a3562cac6a06c1d879d19177d4e5b83683418d5854d26bc"
     },
     {
       "path": "FOX-GROQ-RUNTIME.md",
@@ -128,7 +136,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b4e2b3914088b7ba8995e084c8b937dcc3d32474be06845dd1dffe6294c93ef4"
+      "sha256": "57d38a034319d713dfcdc9e18711da60f35a92f38ce3e7f065e135819e3e60de"
     },
     {
       "path": "TESTERGEBNIS-GAMING.txt",
@@ -228,7 +236,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "8623b155b4027c10b7738414570a3563b780bef41131b063be03c7800f50ec7c"
+      "sha256": "8308bd0fa70c590ce38dcffb47e533b18f96c5f8dbd3ca10d0376040cb839107"
     },
     {
       "path": "production/scene.py",
@@ -241,6 +249,10 @@
     {
       "path": "releases/0.11.0-signable.json",
       "sha256": "8103be46e9fb660711607c3fb24a4908e8aa5e4f6479aa5a9002c6435b72f03c"
+    },
+    {
+      "path": "releases/0.12.0-signable.json",
+      "sha256": "283a0e1f14a5a7ecc711ef04f94c7c1c8223c4f2beea182563a7a41b6275f7fe"
     },
     {
       "path": "sandbox/fixtures.mjs",
@@ -268,7 +280,7 @@
     },
     {
       "path": "scripts/fox-terminal.mjs",
-      "sha256": "698f1c91ecb49d6974292af0ceccace8062b70f3b560975fc7912ac39862ae2c"
+      "sha256": "d9739177375df37ac844c99dc5c3d08dc71d5228ef4af263f06c2e5068351b64"
     },
     {
       "path": "scripts/metacause-proof.mjs",
@@ -460,11 +472,15 @@
     },
     {
       "path": "src/system-architecture.mjs",
-      "sha256": "f7b5fbf1d698bdfea8dba65e3684b0a46acf1620fffdd8decd5f8f586fa6da69"
+      "sha256": "e92177402e563573c25c12e3cfe4ed6c9c8df7f5fbcf794d6aac1289da4b9270"
     },
     {
       "path": "src/system-ledger.mjs",
-      "sha256": "d69283730a6e363ca25459f82e60eae5dce86c45fc942ec0c828df4e7b7e84db"
+      "sha256": "7e3f0124160b709bea87322b8547f93d2133295d1e3a857b33ec921d2d4662c3"
+    },
+    {
+      "path": "src/system-monitor.mjs",
+      "sha256": "09925c55524b371878c19dcbded7d8271c7e04ee4663bd83bcc0f114c1790fdf"
     },
     {
       "path": "src/technology.mjs",
@@ -533,6 +549,10 @@
     {
       "path": "test/provider-sandbox-edge.test.mjs",
       "sha256": "b2bb9800e6850ccb454e88b935ba98234f78b0fa60c151e5f9f8a4e24c9c2aaa"
+    },
+    {
+      "path": "test/system-monitor.test.mjs",
+      "sha256": "a9fb5ecdae20402b044d5e20a3cb9c584e5c6d1521cfb128d5d9769fd260c7e6"
     },
     {
       "path": "test/transcendence.test.mjs",

@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const SOURCE=await realpath(fileURLToPath(new URL('../',import.meta.url)));
 const REPO=basename(SOURCE)==='fox-leitstand'&&basename(dirname(SOURCE))==='code'?dirname(dirname(SOURCE)):SOURCE;
 function forbidPublicPath(dir){const rel=relative(REPO,dir);if(rel===''||rel!=='..'&&!rel.startsWith('../')&&!isAbsolute(rel)||/^\/(?:sdcard|storage\/emulated|storage\/self\/primary|mnt\/sdcard)(?:\/|$)/.test(dir))throw Error('Use an owner-only ledger outside the repository and Android shared storage.');}
-const scopes=['system','design','terminal','production','metacause','toolbank','keymaster','legal','cloudflare'];
+const scopes=['system','design','terminal','production','metacause','toolbank','keymaster','legal','cloudflare','performance'];
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const hashJson=x=>digest(JSON.stringify(x));
 const validPath=p=>typeof p==='string'&&p.length<=200&&/^([a-zA-Z0-9._-]+\/)*[a-zA-Z0-9._-]+$/.test(p)&&p.split('/').every(k=>!['.','..','__proto__','constructor','prototype'].includes(k));
@@ -44,5 +44,6 @@ export class SystemLedger{
   for(const [path,data] of Object.entries(files)){const p=join(target,path);await mkdir(dirname(p),{recursive:true,mode:0o700});await writeFile(p,data,{mode:0o600,flag:'wx'});}
   return this.checkpoint({scope:entry.scope,files,label:'Restored verified checkpoint '+hash.slice(0,12),kind:'restore',restored_from:hash});
  }
+ async latest(scope){if(!scopes.includes(scope))throw Error('Unknown scope.');const root=await safeRoot(this.directory),j=await readLedger(root);checkChain(j);const entry=j.findLast(e=>e.scope===scope);if(!entry)return null;return {entry,files:await readSnapshot(root,entry.hash,entry)};}
  async entry(hash){const root=await safeRoot(this.directory),j=await readLedger(root);checkChain(j);const e=j.find(x=>x.hash===hash);if(!e)throw Error('Checkpoint not found.');await readSnapshot(root,hash,e);return e;}
 }

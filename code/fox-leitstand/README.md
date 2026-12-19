@@ -1,5 +1,7 @@
 # Fox-Plattform × Fox-Marketing – lokale Plattform-Werkzeuge
 
+**Aktueller Entwicklungsstand 0.13.0:** [FOX Continuity & Performance](FOX-CONTINUOUS-PERFORMANCE.md) – verifizierter, messbarer Regressionsmonitor und Checkpoint-Fortführung. Alle älteren Stände bleiben historisch nachgewiesen.
+
 **Aktueller Entwicklungsstand 0.12.0:** [FOX Architects – Adaptive System Architecture](FOX-ADAPTIVE-ARCHITECTURE.md) mit Designer-Tools, eigenem Terminal, Checkpoint-/Signaturarchitektur und Rechtsseiten-Vorlagen. Vorige Versionsstände bleiben in der Git-Historie erhalten.
 
 **Aktueller Entwicklungsstand 0.11.0:** [FOX KEY MASTER – lokale Eigentümeridentität, verschlüsselter Anbieter-Tresor und echte Releasesignatur](FOX-KEYMASTER.md). Frühere Stände bleiben historisch nachgewiesen.

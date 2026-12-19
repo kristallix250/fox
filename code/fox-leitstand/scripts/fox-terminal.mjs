@@ -7,6 +7,7 @@ import {terminalAdapters,probeLanguage,scaffoldLanguage,runBuiltinDemo} from '..
 import {compileDesign,calibrateDesign} from '../src/adaptive-design.mjs';
 import {renderLegal,readPrivateLegalProfile,legalReadiness} from '../src/legal-profile.mjs';
 import {SystemLedger} from '../src/system-ledger.mjs';
+import {runSystemMonitor} from '../src/system-monitor.mjs';
 import {openIpc} from '../src/ipc-client.mjs';
 import {checkSignableManifest,signCheckpoint,verifyCheckpointSignature} from '../src/architects-signing.mjs';
 import {promptSecret} from './private-prompt.mjs';
@@ -26,7 +27,7 @@ async function build(spec,out,calibration=null){
 }
 async function exec(args){
  const [cmd,...a]=args;
- if(!cmd||cmd==='help')return {commands:['languages','probe <language>','probe-all','demo <language>','scaffold <language> <new-directory>','design <spec.json> <new-directory>','calibrate <evidence.json> <spec.json> <new-directory> --approve-preview','legal','journal','checkpoint-release','restore <checkpoint-hash> <new-directory>','sign-checkpoint <hash>','verify-checkpoint <hash> <signature.json> <public-key.der> <trusted-fingerprint>','run <FOX short command>','quit'],scope:'No arbitrary shell evaluation; manual installation and external action require explicit owner approval.'};
+ if(!cmd||cmd==='help')return {commands:['languages','probe <language>','probe-all','demo <language>','scaffold <language> <new-directory>','design <spec.json> <new-directory>','calibrate <evidence.json> <spec.json> <new-directory> --approve-preview','legal','journal','monitor <runs> <cycles> <interval-seconds> --approve','checkpoint-release','restore <checkpoint-hash> <new-directory>','sign-checkpoint <hash>','verify-checkpoint <hash> <signature.json> <public-key.der> <trusted-fingerprint>','run <FOX short command>','quit'],scope:'No arbitrary shell evaluation; manual installation and external action require explicit owner approval.'};
  if(cmd==='languages'&&!a.length)return terminalAdapters();
  if(cmd==='probe'&&a.length===1){const result=await probeLanguage(a[0]);const entry=await ledger.checkpoint({scope:'terminal',label:'Toolchain version probe '+a[0],files:{'probe.json':JSON.stringify(result,null,2)}});return {...result,checkpoint:entry.hash};}
  if(cmd==='probe-all'&&!a.length){const ads=terminalAdapters(),rows=[];for(let i=0;i<ads.length;i+=4)rows.push(...await Promise.all(ads.slice(i,i+4).map(a=>probeLanguage(a.language))));const e=await ledger.checkpoint({scope:'terminal',label:'Local toolchain inventory',files:{'toolchains.json':JSON.stringify(rows,null,2)}});return {available:rows.filter(r=>r.status==='AVAILABLE').length,adapters:rows.length,rows,checkpoint:e.hash};}
@@ -36,6 +37,7 @@ async function exec(args){
  if(cmd==='calibrate'&&a.length===4&&a[3]==='--approve-preview'){const comparison=calibrateDesign(await json(a[0]));return build(await json(a[1]),a[2],comparison);}
  if(cmd==='legal'&&!a.length)return legalReadiness(await readPrivateLegalProfile(process.env.FOX_LEGAL_PROFILE??null));
  if(cmd==='journal'&&!a.length)return ledger.verify();
+ if(cmd==='monitor'&&a.length===4&&a[3]==='--approve'){const r=await runSystemMonitor({ledgerDirectory:ledgerDir,manifestPath:join(root,'FOX-ARCHITECTS-SIGNABLE.json'),runs:Number(a[0]),maxCycles:Number(a[1]),intervalMs:Number(a[2])*1000,approved:true});return {...r,reports:r.reports.map(({observations,...summary})=>summary)};}
  if(cmd==='checkpoint-release'&&!a.length){const path=join(root,'FOX-ARCHITECTS-SIGNABLE.json'),r=await checkSignableManifest(path),files=Object.fromEntries(await Promise.all(r.m.files.map(async f=>[f.path,await readFile(join(root,f.path))])));files['FOX-ARCHITECTS-SIGNABLE.json']=r.bytes;return ledger.checkpoint({scope:'system',label:'Full checked FOX release '+r.m.version,files});}
  if(cmd==='restore'&&a.length===2)return ledger.restore(a[0],a[1]);
  if(cmd==='sign-checkpoint'&&a.length===1){const entry=await ledger.entry(a[0]),pin=await promptSecret('Owner unlock code: '),record=await signCheckpoint({directory:keyDir,pin,entry}),path=join(resolve(ledgerDir),'signatures');await mkdir(path,{mode:0o700,recursive:true});const file=join(path,a[0]+'.json');await writeFile(file,JSON.stringify(record,null,2)+'\n',{mode:0o600,flag:'wx'});return {checkpoint_hash:a[0],signed:true,public_fingerprint:record.fingerprint,signature_file:file};}

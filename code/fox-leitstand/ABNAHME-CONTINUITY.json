@@ -1,0 +1,151 @@
+{
+  "version": "0.13.0",
+  "decision": "PASS_LOCAL_TEST_SCOPE",
+  "base_commit": "0e47f9592622a4b735691ad319e812a338777718",
+  "test_suite": {
+    "tests": 99,
+    "pass": 99,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "scope": "Bounded local system monitor; no live provider calls, legal release or permanent background service.",
+  "benchmark_status": "PASS",
+  "benchmark_candidate": {
+    "decision": "PASS",
+    "cycles": 2,
+    "warmup_ipc_requests": 8,
+    "measured_ipc_requests": 160,
+    "model_calls": 0,
+    "initial_integrity": "PASS",
+    "final_integrity": "PASS",
+    "stop_reason": "approved_budget_completed",
+    "reports": [
+      {
+        "cycle": 1,
+        "quality": "PASS",
+        "workload_hash": "1328f10441f3bdd07c31e7da68044e46e36c3c072506e6f7d0be1d229de2d1a0",
+        "manifest_sha256": "1c2f00e594e541c43490699d2ded5a874fdc7346abbbdb5cb446afc366726e2b",
+        "runs": 10,
+        "metrics": {
+          "p50_ms": 0.312,
+          "p95_ms": 0.74,
+          "elapsed_ms": 20.492,
+          "ipc_requests": 80,
+          "model_calls": 0,
+          "nested_route_tool_calls": 20,
+          "cases": [
+            {
+              "case": "route",
+              "passed": 10,
+              "p95_ms": 3.568
+            },
+            {
+              "case": "marketing",
+              "passed": 10,
+              "p95_ms": 0.523
+            },
+            {
+              "case": "technology",
+              "passed": 10,
+              "p95_ms": 0.586
+            },
+            {
+              "case": "film",
+              "passed": 10,
+              "p95_ms": 0.669
+            },
+            {
+              "case": "series",
+              "passed": 10,
+              "p95_ms": 0.695
+            },
+            {
+              "case": "design",
+              "passed": 10,
+              "p95_ms": 0.472
+            },
+            {
+              "case": "knowledge",
+              "passed": 10,
+              "p95_ms": 1.278
+            },
+            {
+              "case": "architecture",
+              "passed": 10,
+              "p95_ms": 0.385
+            }
+          ]
+        },
+        "comparison": "BASELINE_RECORDED",
+        "previous_p95_ms": null,
+        "scope": "Measured local warm IPC only, no absolute speed or market claim. Threshold is advisory and does not change FOX gates.",
+        "checkpoint": "50952ba3be87e6f233845f590b787f3804dede51eb351cec89a4bf46c552c81e"
+      },
+      {
+        "cycle": 2,
+        "quality": "PASS",
+        "workload_hash": "1328f10441f3bdd07c31e7da68044e46e36c3c072506e6f7d0be1d229de2d1a0",
+        "manifest_sha256": "1c2f00e594e541c43490699d2ded5a874fdc7346abbbdb5cb446afc366726e2b",
+        "runs": 10,
+        "metrics": {
+          "p50_ms": 0.187,
+          "p95_ms": 0.439,
+          "elapsed_ms": 8.248,
+          "ipc_requests": 80,
+          "model_calls": 0,
+          "nested_route_tool_calls": 20,
+          "cases": [
+            {
+              "case": "route",
+              "passed": 10,
+              "p95_ms": 0.583
+            },
+            {
+              "case": "marketing",
+              "passed": 10,
+              "p95_ms": 0.418
+            },
+            {
+              "case": "technology",
+              "passed": 10,
+              "p95_ms": 0.439
+            },
+            {
+              "case": "film",
+              "passed": 10,
+              "p95_ms": 0.761
+            },
+            {
+              "case": "series",
+              "passed": 10,
+              "p95_ms": 0.53
+            },
+            {
+              "case": "design",
+              "passed": 10,
+              "p95_ms": 0.416
+            },
+            {
+              "case": "knowledge",
+              "passed": 10,
+              "p95_ms": 0.355
+            },
+            {
+              "case": "architecture",
+              "passed": 10,
+              "p95_ms": 0.091
+            }
+          ]
+        },
+        "comparison": "NO_MATERIAL_LATENCY_REGRESSION",
+        "previous_p95_ms": 0.74,
+        "scope": "Measured local warm IPC only, no absolute speed or market claim. Threshold is advisory and does not change FOX gates.",
+        "checkpoint": "3235bd435ccbf87bdc26aef37c98c66e12279ea3a3227a770c3b42494ce795c5"
+      }
+    ],
+    "scope": "Bounded local monitoring with saved checkpoints; no unbounded background service."
+  },
+  "benchmark_note": "Candidate manifest fingerprint predates insertion of this evidence record; it covers the same executable source. Actual final manifest is verified separately."
+}
