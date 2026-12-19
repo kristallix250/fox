@@ -65,3 +65,6 @@ Gaming, Marketing, Technologie, Film und Serien, jeweils mit eigenem Rollenprofi
 
 ## FOX Agent und Produktionslaufzeit
 [FOX-AGENT-PRODUCTION.md](FOX-AGENT-PRODUCTION.md) beschreibt den zusätzlichen modellgestützten Lernzyklus mit unveränderlichen Abnahmekriterien, den lokalen Chat mit tatsächlichen IPC-Werkzeugaufrufen und die getestete Blender-/FFmpeg-Produktionspipeline. Der maschinenlesbare Nachweis steht in [ABNAHME-AGENT.json](ABNAHME-AGENT.json). Ein echtes Sprachmodell muss der Betreiber ausdrücklich konfigurieren; kein Anbieter wird automatisch gebucht.
+
+## FOX 0.6 – Team-Workflows und gemeinsame Produktion
+[FOX-WORKFLOW-RELEASE.md](FOX-WORKFLOW-RELEASE.md) dokumentiert die datenabhängige fachübergreifende Auftragssteuerung und den Original-Produktionsauftrag FOX Meridian (sechs Sektoren, Replay-Service, Marketingentwürfe, echter animierter 3D-Clip und Serienbibel).

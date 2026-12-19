@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="FOX Meridian – sechs eigenständige Signalrätsel."><title>FOX Meridian</title><link rel="stylesheet" href="/style.css"><script type="module" src="/game.mjs"></script></head><body>
+<main><header><div><p class="brand">FOX</p><h1>Meridian</h1></div><div class="status" id="progress">Wird geladen</div></header>
+<section class="game" aria-label="Spielfeld"><div class="scene"><canvas id="board" width="960" height="500" aria-label="Isometrische Spielfeldansicht"></canvas><div class="topline"><span id="sector"></span><span id="signals"></span></div></div>
+<div class="under"><div><h2 id="name">Signalverbindung</h2><p id="feedback" aria-live="polite">Alle Signale sammeln, dann das goldene Tor erreichen.</p></div><div class="metrics"><div><span>Züge</span><strong id="steps">0</strong></div><div><span>Par</span><strong id="par">–</strong></div><div><span>Fehler</span><strong id="collisions">0</strong></div></div></div>
+</section>
+<section class="controls"><div><p>Bewegung</p><div class="dpad"><button data-move="up" aria-label="Nach oben">↑</button><button data-move="left" aria-label="Nach links">←</button><button data-move="down" aria-label="Nach unten">↓</button><button data-move="right" aria-label="Nach rechts">→</button></div><p class="note">Pfeiltasten oder WASD</p></div><div class="actions"><button id="restart">Neu starten</button><button id="next" disabled>Nächster Sektor</button><p class="note" id="verification" role="status"></p></div></section>
+<details><summary>Textansicht des Spielfelds</summary><pre id="accessible" aria-live="polite"></pre><p>A = Figur, # = Hindernis, S = ungesammeltes Signal, G = Tor, . = freie Zelle.</p></details>
+</main></body></html>

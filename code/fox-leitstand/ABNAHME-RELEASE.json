@@ -1,0 +1,374 @@
+{
+  "version": "0.6.0",
+  "software_exam": {
+    "decision": "PASS",
+    "tests": 65,
+    "passed": 65,
+    "failed": 0
+  },
+  "workflow_exam": {
+    "first_attempt": "FAIL",
+    "repair": "PASS",
+    "repeat_from_memory": "PASS",
+    "dependency_evidence": "PASS",
+    "model_transport": "scripted test double; no live inference"
+  },
+  "release_exam": {
+    "decision": "PASS",
+    "checks": [
+      {
+        "name": "six-solvable-sectors",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "sector-1",
+            "moves": 6,
+            "par": 6,
+            "won": true
+          },
+          {
+            "id": "sector-2",
+            "moves": 6,
+            "par": 6,
+            "won": true
+          },
+          {
+            "id": "sector-3",
+            "moves": 10,
+            "par": 10,
+            "won": true
+          },
+          {
+            "id": "sector-4",
+            "moves": 10,
+            "par": 10,
+            "won": true
+          },
+          {
+            "id": "sector-5",
+            "moves": 18,
+            "par": 18,
+            "won": true
+          },
+          {
+            "id": "sector-6",
+            "moves": 10,
+            "par": 10,
+            "won": true
+          }
+        ]
+      },
+      {
+        "name": "signal-collection-required",
+        "passed": true,
+        "evidence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "name": "actual-http-replays",
+        "passed": true,
+        "evidence": [
+          {
+            "status": 200,
+            "level": "sector-1",
+            "x": 3,
+            "y": 3,
+            "mask": 1,
+            "moves": 6,
+            "collisions": 0,
+            "won": true,
+            "consumed": 6,
+            "rating": "gold",
+            "source": "server replay"
+          },
+          {
+            "status": 200,
+            "level": "sector-2",
+            "x": 3,
+            "y": 3,
+            "mask": 1,
+            "moves": 6,
+            "collisions": 0,
+            "won": true,
+            "consumed": 6,
+            "rating": "gold",
+            "source": "server replay"
+          },
+          {
+            "status": 200,
+            "level": "sector-3",
+            "x": 4,
+            "y": 4,
+            "mask": 3,
+            "moves": 10,
+            "collisions": 0,
+            "won": true,
+            "consumed": 10,
+            "rating": "gold",
+            "source": "server replay"
+          },
+          {
+            "status": 200,
+            "level": "sector-4",
+            "x": 4,
+            "y": 4,
+            "mask": 3,
+            "moves": 10,
+            "collisions": 0,
+            "won": true,
+            "consumed": 10,
+            "rating": "gold",
+            "source": "server replay"
+          },
+          {
+            "status": 200,
+            "level": "sector-5",
+            "x": 5,
+            "y": 5,
+            "mask": 7,
+            "moves": 18,
+            "collisions": 0,
+            "won": true,
+            "consumed": 18,
+            "rating": "gold",
+            "source": "server replay"
+          },
+          {
+            "status": 200,
+            "level": "sector-6",
+            "x": 5,
+            "y": 5,
+            "mask": 7,
+            "moves": 10,
+            "collisions": 0,
+            "won": true,
+            "consumed": 10,
+            "rating": "gold",
+            "source": "server replay"
+          }
+        ]
+      },
+      {
+        "name": "untrusted-http-rejected",
+        "passed": true,
+        "evidence": {
+          "forged": 400,
+          "outsider": 403,
+          "invalid": 400
+        }
+      },
+      {
+        "name": "local-service-health",
+        "passed": true,
+        "evidence": {
+          "requests": 24,
+          "elapsed_ms": 34.37,
+          "scope": "Localhost functional smoke run, not cross-device or production benchmark."
+        }
+      },
+      {
+        "name": "packaged-ui-delivered",
+        "passed": true,
+        "evidence": {
+          "http_status": 200,
+          "scope": "HTTP + source; browser rendering not verified."
+        }
+      },
+      {
+        "name": "actual-video-and-animation",
+        "passed": true,
+        "evidence": {
+          "source_frames": 48,
+          "unique_source_frames": 48,
+          "decoded_frames": 48,
+          "unique_decoded_frames": 38,
+          "codec": "h264",
+          "width": 480,
+          "height": 270,
+          "duration": 2,
+          "glb_animations": 2,
+          "blend_bytes": 822036,
+          "video_sha256": "4a92aee529b5b701fd24c201233791c862232fbc8abc088005e9a9d287fbdb84"
+        }
+      },
+      {
+        "name": "frame-accurate-shotlist",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "establish",
+            "frames": 12
+          },
+          {
+            "id": "traverse",
+            "frames": 26
+          },
+          {
+            "id": "arrival",
+            "frames": 10
+          }
+        ]
+      },
+      {
+        "name": "six-episode-canon",
+        "passed": true,
+        "evidence": {
+          "episodes": 6,
+          "knowledge": {
+            "issues": [],
+            "consistent": true,
+            "knowledge": {
+              "scout": [
+                "fragment-1",
+                "fragment-2",
+                "fragment-3",
+                "fragment-4",
+                "fragment-5",
+                "fragment-6"
+              ]
+            },
+            "note": "Verwendung wird vor Lernen innerhalb desselben Events geprüft."
+          },
+          "recaps": [
+            {
+              "episode": 2,
+              "sources": [
+                {
+                  "episode": 1,
+                  "order": 1
+                }
+              ]
+            },
+            {
+              "episode": 3,
+              "sources": [
+                {
+                  "episode": 1,
+                  "order": 1
+                },
+                {
+                  "episode": 2,
+                  "order": 1
+                }
+              ]
+            },
+            {
+              "episode": 4,
+              "sources": [
+                {
+                  "episode": 1,
+                  "order": 1
+                },
+                {
+                  "episode": 2,
+                  "order": 1
+                },
+                {
+                  "episode": 3,
+                  "order": 1
+                }
+              ]
+            },
+            {
+              "episode": 5,
+              "sources": [
+                {
+                  "episode": 1,
+                  "order": 1
+                },
+                {
+                  "episode": 2,
+                  "order": 1
+                },
+                {
+                  "episode": 3,
+                  "order": 1
+                },
+                {
+                  "episode": 4,
+                  "order": 1
+                }
+              ]
+            },
+            {
+              "episode": 6,
+              "sources": [
+                {
+                  "episode": 1,
+                  "order": 1
+                },
+                {
+                  "episode": 2,
+                  "order": 1
+                },
+                {
+                  "episode": 3,
+                  "order": 1
+                },
+                {
+                  "episode": 4,
+                  "order": 1
+                },
+                {
+                  "episode": 5,
+                  "order": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "marketing-unmeasured-claims-held",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "sectors",
+            "text": "Six playable sectors",
+            "gate": "six-solvable-sectors",
+            "accepted": true
+          },
+          {
+            "id": "replay",
+            "text": "Moves can be checked by the local replay service",
+            "gate": "actual-http-replays",
+            "accepted": true
+          },
+          {
+            "id": "trailer",
+            "text": "Original animated 3D preview",
+            "gate": "actual-video-and-animation",
+            "accepted": true
+          },
+          {
+            "id": "performance",
+            "text": "Guaranteed performance across devices",
+            "gate": "unmeasured-performance",
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "name": "artifact-integrity",
+        "passed": true,
+        "evidence": {
+          "files": 19
+        }
+      }
+    ]
+  },
+  "production_runtime": {
+    "blender": "4.3.2",
+    "ffmpeg": "7.1.6",
+    "browser_rendering": "not verified; no working local Chromium executable",
+    "sandbox": "bwrap unavailable for execution in this environment (network namespace permission denied); Docker unavailable",
+    "cloudflare": "existing private worker unchanged"
+  },
+  "mastery_claim": false
+}

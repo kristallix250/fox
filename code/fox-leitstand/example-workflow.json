@@ -1,0 +1,340 @@
+{
+  "project": "FOX-Workflow-Exam",
+  "max_repairs": 2,
+  "tasks": [
+    {
+      "id": "game",
+      "role": "gaming",
+      "tool": "gaming_replay",
+      "objective": "Find a legal four-move route around the fixed obstacle.",
+      "fixed": {
+        "width": 3,
+        "height": 3,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "goal": {
+          "x": 2,
+          "y": 0
+        },
+        "blocked": [
+          {
+            "x": 1,
+            "y": 0
+          }
+        ]
+      },
+      "mutable": [
+        "actions"
+      ],
+      "candidates": [
+        {
+          "actions": [
+            "right",
+            "right"
+          ]
+        },
+        {
+          "actions": [
+            "down",
+            "right",
+            "right",
+            "up"
+          ]
+        }
+      ],
+      "depends_on": [],
+      "checks": [
+        {
+          "path": [
+            "won"
+          ],
+          "op": "eq",
+          "expected": true
+        },
+        {
+          "path": [
+            "moves"
+          ],
+          "op": "eq",
+          "expected": 4
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "role": "fox",
+      "tool": "fox_readiness_export",
+      "objective": "Bind the replay win flag to the draft handover; do not claim independent certification.",
+      "fixed": {
+        "project": "FOX-Workflow-Exam",
+        "areas": [
+          {
+            "area": "gaming",
+            "verified": {
+              "$ref": [
+                "game",
+                "won"
+              ]
+            },
+            "evidence": "local-replay"
+          },
+          {
+            "area": "sicherheit",
+            "verified": false,
+            "evidence": "not-audited"
+          }
+        ]
+      },
+      "mutable": [],
+      "candidates": [],
+      "depends_on": [],
+      "checks": [
+        {
+          "path": [
+            "payload",
+            "areas",
+            0,
+            "verified"
+          ],
+          "op": "eq",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "role": "marketing",
+      "tool": "marketing_campaign_brief",
+      "objective": "Only the route result can support a factual draft claim.",
+      "fixed": {
+        "product": "FOX Meridian prototype",
+        "audience": "Internal playtesters",
+        "goal": "Collect feedback without publishing",
+        "claims": [
+          {
+            "id": "route",
+            "area": "gaming",
+            "text": "The example replay reached its goal.",
+            "source": "local-replay"
+          },
+          {
+            "id": "security",
+            "area": "sicherheit",
+            "text": "Completely secure.",
+            "source": "not-audited"
+          }
+        ],
+        "readiness": {
+          "payload": {
+            "$ref": [
+              "proof",
+              "payload"
+            ]
+          },
+          "sha256": {
+            "$ref": [
+              "proof",
+              "sha256"
+            ]
+          }
+        }
+      },
+      "mutable": [],
+      "candidates": [],
+      "depends_on": [],
+      "checks": [
+        {
+          "path": [
+            "claims_from_supplied_evidence"
+          ],
+          "op": "length_eq",
+          "expected": 1
+        },
+        {
+          "path": [
+            "held"
+          ],
+          "op": "length_eq",
+          "expected": 1
+        },
+        {
+          "path": [
+            "published"
+          ],
+          "op": "eq",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "technology",
+      "role": "technology",
+      "tool": "technology_api_contract",
+      "objective": "Draft a local replay API under the actual project identifier.",
+      "fixed": {
+        "title": {
+          "$ref": [
+            "marketing",
+            "project"
+          ]
+        },
+        "version": "0.6.0",
+        "endpoints": [
+          {
+            "path": "/api/replay",
+            "method": "post",
+            "summary": "Validate local replay",
+            "authenticated": false
+          }
+        ]
+      },
+      "mutable": [],
+      "candidates": [],
+      "depends_on": [],
+      "checks": [
+        {
+          "path": [
+            "info",
+            "title"
+          ],
+          "op": "eq",
+          "expected": {
+            "$ref": [
+              "marketing",
+              "project"
+            ]
+          }
+        },
+        {
+          "path": [
+            "paths",
+            "/api/replay",
+            "post"
+          ],
+          "op": "exists"
+        }
+      ]
+    },
+    {
+      "id": "film",
+      "role": "film",
+      "tool": "film_shot_timeline",
+      "objective": "Use measured game move count to time the traversal shot.",
+      "fixed": {
+        "fps": "24",
+        "shots": [
+          {
+            "id": "opening",
+            "scene": "sector",
+            "size": "wide",
+            "frames": 16
+          },
+          {
+            "id": "travel",
+            "scene": "sector",
+            "size": "medium",
+            "frames": {
+              "$ref": [
+                "game",
+                "moves"
+              ],
+              "scale": 4
+            }
+          },
+          {
+            "id": "arrival",
+            "scene": "sector",
+            "size": "close",
+            "frames": 16
+          }
+        ]
+      },
+      "mutable": [],
+      "candidates": [],
+      "depends_on": [
+        "technology"
+      ],
+      "checks": [
+        {
+          "path": [
+            "total_frames"
+          ],
+          "op": "eq",
+          "expected": 48
+        },
+        {
+          "path": [
+            "shots",
+            1,
+            "frames"
+          ],
+          "op": "eq",
+          "expected": {
+            "$ref": [
+              "game",
+              "moves"
+            ],
+            "scale": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "series",
+      "role": "series",
+      "tool": "series_knowledge_continuity",
+      "objective": "Ensure the original story does not use a signal before learning it.",
+      "fixed": {
+        "initial": [
+          {
+            "character": "scout",
+            "facts": []
+          }
+        ],
+        "events": [
+          {
+            "episode": 1,
+            "order": 1,
+            "character": "scout",
+            "learns": [
+              "signal"
+            ],
+            "uses": []
+          },
+          {
+            "episode": 2,
+            "order": 1,
+            "character": "scout",
+            "learns": [],
+            "uses": [
+              "signal"
+            ]
+          }
+        ]
+      },
+      "mutable": [],
+      "candidates": [],
+      "depends_on": [
+        "film"
+      ],
+      "checks": [
+        {
+          "path": [
+            "consistent"
+          ],
+          "op": "eq",
+          "expected": true
+        },
+        {
+          "path": [
+            "issues"
+          ],
+          "op": "length_eq",
+          "expected": 0
+        }
+      ]
+    }
+  ]
+}
