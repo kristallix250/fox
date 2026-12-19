@@ -1,5 +1,7 @@
 # Fox-Plattform × Fox-Marketing – lokale Plattform-Werkzeuge
 
+**Aktueller Entwicklungsstand 0.10.0:** [FOX TRANSCENDENCE – Entwicklungsziel, Lizenz und Projektzeichnung Fox Architects](FOX-TRANSCENDENCE.md). Der Stand 0.9.0 und seine Nachweise bleiben erhalten. Die nachfolgenden historischen Abschnitte beschreiben frühere Plattformstände.
+
 Eigenständiges, neu geschriebenes Schnittstellen-Repository. **Gehirne sind nicht Teil dieses Repos.** Es wurden keine vorhandenen Gehirne, Prompts, Wissensspeicher, Modellgewichte oder privaten Laufzeitdateien geöffnet, kopiert oder verändert. Das Projekt implementiert keine KI-Inferenz. Vorhandene Stände werden nur als Fundstellen aufgeführt.
 
 ## Start

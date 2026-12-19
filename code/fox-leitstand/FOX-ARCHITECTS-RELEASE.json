@@ -1,0 +1,58 @@
+{
+  "release": "FOX TRANSCENDENCE",
+  "version": "0.10.0",
+  "date": "2026-12-19",
+  "base_commit": "96f319e07f90aa9a02fab37846f7d48c5e07c3c6",
+  "copyright": "Copyright (c) 2026 SÆPHRiX",
+  "license": "AGPL-3.0-or-later",
+  "license_reference": "../../LICENSE",
+  "notice_reference": "../../NOTICE",
+  "project_signature": "Fox Architects",
+  "signature_type": "project attribution; SHA-256 integrity only; not a digital signature",
+  "files": [
+    {
+      "path": "src/transcendence.mjs",
+      "sha256": "0585bba96905f10f0a576e860d38cf26495dfbfc952df40b235a5fc119639734"
+    },
+    {
+      "path": "src/autonomy.mjs",
+      "sha256": "ef2bd3a02bd896d7537bb30c07dc3eb4e3064886badeb241cd39ae242594d30d"
+    },
+    {
+      "path": "src/runtime.mjs",
+      "sha256": "31cec55c6e1267a0abcf49fd2716f9d2d83e8f661b5254ac3e61f0224af4af82"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2593254eec8e8f4b6c7e037f41c3074a182bbdf0b87bb4b19bd4ad6077747a1f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9628d90a79f4b53a55859e12f7332538cd6f829f0b26a319e0fd0dcd79cd9b07"
+    },
+    {
+      "path": "FOX-TRANSCENDENCE.md",
+      "sha256": "0d72d1531a9e390099c3c9c2968de6aac0cc4a15a9b451c12331828702fa1159"
+    },
+    {
+      "path": "ABNAHME-TRANSCENDENCE.json",
+      "sha256": "05f4704824e0aa7282d06c21b9d9018b4de4c624ac7eeaf0b8add1c9af179427"
+    },
+    {
+      "path": "test/transcendence.test.mjs",
+      "sha256": "cd9f7944b8f80bc1c1698b8436f88062fc6fee20b4f207d8ceb3017d8db5fff2"
+    },
+    {
+      "path": "test/metacause.test.mjs",
+      "sha256": "cbc708cb710e5e10c7ed6e0b98c96aab8cd54961161aca7743487573d26d5faa"
+    },
+    {
+      "path": "scripts/metacause-proof.mjs",
+      "sha256": "ace8ffbc5a45e0bf97aa0504c7c20c8f5361e3ccc831c062eb0cd2b9e1fcca71"
+    },
+    {
+      "path": "scripts/verify-architects-release.mjs",
+      "sha256": "b10a5010376dfb33c63efb0e45ae4afb1cc030d9fe22b89fb8bf5e8538eba813"
+    }
+  ]
+}

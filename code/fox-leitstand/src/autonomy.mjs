@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Independent improvement loop around the production chain; immutable exams, finite owner-approved budget.
 import {runLearningEnsemble,promoteEnsembleReport} from './learning-ensemble.mjs';
+import {TRANSCENDENCE_ID,compareCycles} from './transcendence.mjs';
 import {validateAgentContract} from './agent-learning.mjs';
 import {learningPoolFromEnv} from './model-client.mjs';
 import {mkdir,readFile,writeFile,rename,open,unlink} from 'node:fs/promises';
@@ -34,11 +35,12 @@ export async function runAutonomousLearning({manifest,directory,clients,maxReque
    const verifiedReuse=Boolean(previous?.all_passed&&allPassed&&cost===0&&primary.every(p=>p.winners.every(w=>w.source==='verified-memory')));
    const improvement={chain:'FOX-METACAUSE',observed_evidence:primary.map(p=>({project:p.project,run_id:p.run_id,report_hash:p.report_hash,contract_hash:p.contract_hash})),quality_gate:allPassed?'PASS':'FAIL',promotions,regressed,model_requests_saved_vs_previous:fewerModelCalls,feedback:allPassed?'Verified strategies available for independent replay on the next cycle.':'Failed strategies are not promoted; retry fixed contracts within budget.',verified_memory_replay:verifiedReuse,allowed_actions:['learn approved candidates','retain passing strategies','replay frozen assertions'],forbidden_actions:['modify acceptance criteria','change FOX core','spend outside request budget','self-deploy']};
    const row={cycle:n,primary_chain:{name:'FOX-PRODUCTION',all_passed:allPassed,model_calls:cost,actual_tool_calls:calls,projects:primary},improvement_chain:improvement,remaining_requests:remaining};
+   row.transcendence_observation=cycles.length?compareCycles(cycles.at(-1),row):{goal:TRANSCENDENCE_ID,comparison:'BASELINE_RECORDED',scope:'Fresh baseline; no progress claim yet.'};
    cycles.push(row);await save(join(dir,'cycle-'+n+'.json'),row);previous=row.primary_chain;
    if(verifiedReuse){decision='PASS';stop_reason='verified_regression_and_zero_model_reuse';break;}
    if(!allPassed&&remaining===0){stop_reason='request_budget_exhausted';break;}
   }
-  const report={run_id:id,project:manifest.project,manifest_hash:version,decision,stop_reason,max_requests:maxRequests,model_calls:maxRequests-remaining,actual_tool_calls:cycles.reduce((s,c)=>s+c.primary_chain.actual_tool_calls,0),cycles,scope:'Two interlocking causal chains; passing only requires the fixed tasks and fresh verified-memory regression. No model-weight update, open-ended self-modification, automatic spend or market superiority claim.'};
+  const report={run_id:id,project:manifest.project,manifest_hash:version,goal:TRANSCENDENCE_ID,decision,stop_reason,max_requests:maxRequests,model_calls:maxRequests-remaining,actual_tool_calls:cycles.reduce((s,c)=>s+c.primary_chain.actual_tool_calls,0),cycles,scope:'Two interlocking causal chains; passing only requires the fixed tasks and fresh verified-memory regression. No model-weight update, open-ended self-modification, automatic spend or market superiority claim.'};
   await save(join(dir,'final-report.json'),report);return report;
  }finally{await lock.close();await unlink(lockPath);}
 }
