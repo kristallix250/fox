@@ -1,0 +1,27 @@
+{
+  "version": "0.11.0",
+  "decision": "PASS",
+  "project_signature": "Fox Architects",
+  "base_commit": "71fec055cb05ec7e34674b4d067fe27f3b01d958",
+  "tests": {
+    "tests": 92,
+    "pass": 92,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "new_acceptance": [
+    "Actual independent CSPRNG Ed25519 keys",
+    "Binary encrypted private key and authenticated encrypted credential vault",
+    "Short PIN rejection and incorrect PIN denied",
+    "Owner-specific local proof and separately trusted fingerprint",
+    "Release and EULA tamper rejection; 64-byte real detached signature",
+    "Explicit Groq and Gemini credential import; additional environment key ignored",
+    "Endpoint-bound provider requests with controlled transport",
+    "Cloudflare account-token issuance with exact account-bound Workers AI Read policy using simulated HTTP response",
+    "Issuer credential denied to model adapter",
+    "Local credential removal and no printed secrets"
+  ],
+  "scope": "Live provider issuance was not attempted; controlled transport uses fake credentials only. Test signing keys were temporary and removed. The actual owner key remains to be generated on the owner device. Existing Cloudflare deployment unchanged. EULA is a draft."
+}

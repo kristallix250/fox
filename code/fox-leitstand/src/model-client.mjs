@@ -88,10 +88,12 @@ export function createProviderRouter(clients){
   let last;for(const c of clients){try{return await c.json(system,data);}catch(e){last=e;if(!(e instanceof ProviderError&&e.transient))throw e;}}throw last;
  }});
 }
-function fromProfile(p,env,fetchImpl){
+function fromProfile(p,env,fetchImpl,keymaster=null){
  if(!plain(p)||Object.keys(p).some(k=>!['provider','model','url','account','token_env','token_file_env','timeout_ms','max_tokens'].includes(k)))throw Error('Invalid provider profile.');
  const key=p.token_env,file=p.token_file_env;if(key!==undefined&&!/^[A-Z][A-Z0-9_]{0,80}$/.test(key)||file!==undefined&&!/^[A-Z][A-Z0-9_]{0,80}$/.test(file))throw Error('Invalid secret reference.');
- const token=secret(env,key??'FOX_PROFILE_UNUSED_TOKEN',file??'FOX_PROFILE_UNUSED_FILE'),opts={name:p.model,token,timeout:p.timeout_ms??30000,maxTokens:p.max_tokens??4096,fetchImpl};
+ const endpoints={groq:'https://api.groq.com',gemini:'https://generativelanguage.googleapis.com',cloudflare:'https://api.cloudflare.com','openai-compatible':p.url??'http://127.0.0.1:11434/v1/chat/completions'};
+ const defaultRefs={groq:'GROQ_API_KEY',gemini:'GEMINI_API_KEY',cloudflare:'CLOUDFLARE_API_TOKEN','openai-compatible':'FOX_MODEL_TOKEN'};
+ const token=keymaster?keymaster.resolve(p.provider,key??defaultRefs[p.provider],endpoints[p.provider]):secret(env,key??'FOX_PROFILE_UNUSED_TOKEN',file??'FOX_PROFILE_UNUSED_FILE'),opts={name:p.model,token,timeout:p.timeout_ms??30000,maxTokens:p.max_tokens??4096,fetchImpl};
  if(p.provider==='groq')return createGroqClient(opts);
  if(p.provider==='gemini')return createGeminiClient(opts);
  if(p.provider==='cloudflare')return createCloudflareClient({...opts,account:p.account});
@@ -99,23 +101,23 @@ function fromProfile(p,env,fetchImpl){
  throw Error('Unknown provider profile.');
 }
 export function modelConfigured(env=process.env){return Boolean(env.FOX_MODEL_PROFILE||env.FOX_MODEL_PROVIDER||env.FOX_MODEL_NAME||env.GROQ_API_KEY||env.GROQ_API_KEY_FILE);}
-export function modelFromEnv(env=process.env,{fetchImpl=fetch}={}){
- if(env.FOX_MODEL_PROFILE){const path=resolve(env.FOX_MODEL_PROFILE),s=lstatSync(path);if(!s.isFile()||s.size>32000)throw Error('Invalid model profile file.');const p=JSON.parse(readFileSync(path,'utf8'));if(!plain(p)||Object.keys(p).some(k=>!['providers','allow_cross_provider_fallback'].includes(k))||!Array.isArray(p.providers)||p.providers.length<1||p.providers.length>4)throw Error('Invalid model routing configuration.');if(p.providers.length>1&&p.allow_cross_provider_fallback!==true)throw Error('Explicit cross-provider data sharing approval is required.');const clients=p.providers.map(x=>fromProfile(x,env,fetchImpl));return clients.length>1?createProviderRouter(clients):clients[0];}
- const provider=env.FOX_MODEL_PROVIDER??(env.GROQ_API_KEY||env.GROQ_API_KEY_FILE?'groq':'openai-compatible'),opts={name:env.FOX_MODEL_NAME,timeout:env.FOX_MODEL_TIMEOUT?Number(env.FOX_MODEL_TIMEOUT):30000,maxTokens:env.FOX_MODEL_MAX_TOKENS?Number(env.FOX_MODEL_MAX_TOKENS):4096,fetchImpl};
- if(provider==='groq')return createGroqClient({...opts,token:secret(env,'GROQ_API_KEY','GROQ_API_KEY_FILE')});
- if(provider==='gemini')return createGeminiClient({...opts,token:secret(env,'GEMINI_API_KEY','GEMINI_API_KEY_FILE')});
- if(provider==='cloudflare')return createCloudflareClient({...opts,account:env.FOX_CF_ACCOUNT_ID,token:secret(env,'CLOUDFLARE_API_TOKEN','CLOUDFLARE_API_TOKEN_FILE')});
- if(provider==='openai-compatible')return createModelClient({...opts,url:env.FOX_MODEL_URL,token:secret(env,'FOX_MODEL_TOKEN','FOX_MODEL_TOKEN_FILE')});
+export function modelFromEnv(env=process.env,{fetchImpl=fetch,keymaster=null}={}){
+ if(env.FOX_MODEL_PROFILE){const path=resolve(env.FOX_MODEL_PROFILE),s=lstatSync(path);if(!s.isFile()||s.size>32000)throw Error('Invalid model profile file.');const p=JSON.parse(readFileSync(path,'utf8'));if(!plain(p)||Object.keys(p).some(k=>!['providers','allow_cross_provider_fallback'].includes(k))||!Array.isArray(p.providers)||p.providers.length<1||p.providers.length>4)throw Error('Invalid model routing configuration.');if(p.providers.length>1&&p.allow_cross_provider_fallback!==true)throw Error('Explicit cross-provider data sharing approval is required.');const clients=p.providers.map(x=>fromProfile(x,env,fetchImpl,keymaster));return clients.length>1?createProviderRouter(clients):clients[0];}
+ const provider=env.FOX_MODEL_PROVIDER??(keymaster||env.GROQ_API_KEY||env.GROQ_API_KEY_FILE?'groq':'openai-compatible'),opts={name:env.FOX_MODEL_NAME,timeout:env.FOX_MODEL_TIMEOUT?Number(env.FOX_MODEL_TIMEOUT):30000,maxTokens:env.FOX_MODEL_MAX_TOKENS?Number(env.FOX_MODEL_MAX_TOKENS):4096,fetchImpl};
+ if(provider==='groq')return createGroqClient({...opts,token:keymaster?keymaster.resolve(provider,'GROQ_API_KEY','https://api.groq.com'):secret(env,'GROQ_API_KEY','GROQ_API_KEY_FILE')});
+ if(provider==='gemini')return createGeminiClient({...opts,token:keymaster?keymaster.resolve(provider,'GEMINI_API_KEY','https://generativelanguage.googleapis.com'):secret(env,'GEMINI_API_KEY','GEMINI_API_KEY_FILE')});
+ if(provider==='cloudflare')return createCloudflareClient({...opts,account:env.FOX_CF_ACCOUNT_ID,token:keymaster?keymaster.resolve(provider,'CLOUDFLARE_API_TOKEN','https://api.cloudflare.com'):secret(env,'CLOUDFLARE_API_TOKEN','CLOUDFLARE_API_TOKEN_FILE')});
+ if(provider==='openai-compatible')return createModelClient({...opts,url:env.FOX_MODEL_URL,token:keymaster?keymaster.resolve(provider,'FOX_MODEL_TOKEN',env.FOX_MODEL_URL??'http://127.0.0.1:11434/v1/chat/completions'):secret(env,'FOX_MODEL_TOKEN','FOX_MODEL_TOKEN_FILE')});
  throw Error('Unknown FOX_MODEL_PROVIDER.');
 }
 
 // Separate approval for parallel learning: no automatic scanning of credentials.
-export function learningPoolFromEnv(env=process.env,{fetchImpl=fetch}={}){
+export function learningPoolFromEnv(env=process.env,{fetchImpl=fetch,keymaster=null}={}){
  const path=env.FOX_LEARNING_PROFILE;if(!path)throw Error('Set FOX_LEARNING_PROFILE to an explicitly approved non-secret provider configuration.');
  const s=lstatSync(resolve(path));if(!s.isFile()||s.size>32000)throw Error('Invalid learning profile file.');
  const p=JSON.parse(readFileSync(resolve(path),'utf8'));
  if(!plain(p)||Object.keys(p).some(k=>!['providers','allow_parallel_learning','max_requests','max_parallel'].includes(k))||p.allow_parallel_learning!==true||!Array.isArray(p.providers)||p.providers.length<1||p.providers.length>4||!Number.isSafeInteger(p.max_requests)||p.max_requests<1||p.max_requests>200||!Number.isSafeInteger(p.max_parallel)||p.max_parallel<1||p.max_parallel>4)throw Error('Explicit parallel learning approval and finite request limits required.');
- const clients=p.providers.map(x=>fromProfile(x,env,fetchImpl));
+ const clients=p.providers.map(x=>fromProfile(x,env,fetchImpl,keymaster));
  if(new Set(clients.map(c=>c.identity)).size!==clients.length)throw Error('Duplicate learning provider/model.');
  return {clients,maxRequests:p.max_requests,maxParallel:p.max_parallel,approved:true};
 }
