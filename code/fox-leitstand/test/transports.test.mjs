@@ -8,7 +8,7 @@ import {openIpc} from "../src/ipc-client.mjs";
 test("Zwei reale IPC-Prozesse bilden die nachweisbasierte Übergabe",async()=>{
  const x=openIpc("fox"), m=openIpc("marketing");
  try{
-  assert.equal((await x.list()).tools.length,7);assert.equal((await m.list()).tools.length,18);
+  assert.equal((await x.list()).tools.length,7);assert.equal((await m.list()).tools.length,32);
   const a=await x.call("fox_readiness_export",{project:"Spiel",areas:[{area:"gaming",verified:true,evidence:"run-1"}]});
   const out=await m.call("marketing_campaign_brief",{product:"Spiel",audience:"Tester",goal:"Feedback",claims:[],readiness:{payload:a.payload,sha256:a.sha256}});
   assert.equal(out.status,"draft");

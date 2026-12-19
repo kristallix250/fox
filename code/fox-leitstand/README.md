@@ -59,3 +59,6 @@ Die zusätzliche Gaming-Rolle erweitert denselben Leitstand, MCP und IPC. Detail
 ## FOX Studio: fünf Fachbereiche
 Gaming, Marketing, Technologie, Film und Serien, jeweils mit eigenem Rollenprofil, Curriculum, Werkzeugen, MCP/IPC-Schnittstelle und gemeinsamer Artefaktpipeline.
 [FOX-STUDIO.md](FOX-STUDIO.md)
+
+## FOX Mastery – detaillierte Methoden und fortlaufende Korrektur
+[FOX-MASTERY.md](FOX-MASTERY.md) dokumentiert die tiefere Spezialistenstruktur, individuellen Methodennachweise, ausführbare Fachwerkzeuge sowie den Lernzyklus mit einer Abschlussprüfung pro vollständigem Versuch, Reparatur und dauerhaftem Strategiegedächtnis.

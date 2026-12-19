@@ -1,0 +1,23 @@
+{
+  "project": "FOX-Phase-Practice",
+  "max_repairs": 3,
+  "tasks": [
+    {
+      "id": "game-route",
+      "role": "gaming",
+      "tool": "gaming_replay",
+      "candidates": [
+        {"width": 3, "height": 3, "start": {"x":0,"y":0}, "goal": {"x":2,"y":0}, "blocked": [{"x":1,"y":0}], "actions":["right","right"]},
+        {"width": 3, "height": 3, "start": {"x":0,"y":0}, "goal": {"x":2,"y":0}, "blocked": [{"x":1,"y":0}], "actions":["down","right","right","up"]}
+      ],
+      "assertions": [{"path":["won"],"op":"eq","expected":true},{"path":["moves"],"op":"eq","expected":4}]
+    },
+    {
+      "id": "tech-capacity",
+      "role": "technology",
+      "tool": "technology_failover_capacity",
+      "candidates": [{"peak_rps":240,"worker_rps":100,"utilization":0.5,"domains":3,"lost_domains":1}],
+      "assertions": [{"path":["surviving_capacity"],"op":"gte","expected":240}]
+    }
+  ]
+}

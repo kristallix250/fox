@@ -98,7 +98,7 @@ test('five-domain process collaboration, writes and executes original code witho
  await assert.rejects(buildFive(params),/EEXIST/);
 });
 test('cloud gateway local authentication, domain dispatch and cross-role rejection',async t=>{
- const tmp=await mkdtemp(join(tmpdir(),'fox-five-edge-'));t.after(()=>rm(tmp,{recursive:true,force:true}));for(const x of ['gaming.mjs','gaming-curriculum.mjs','schema.mjs','gaming-extra.mjs','disciplines.mjs','marketing-specialist.mjs','technology.mjs','film.mjs','series.mjs'])await copyFile('src/'+x,join(tmp,x));await copyFile('cloudflare/worker.mjs',join(tmp,'worker.mjs'));
+ const tmp=await mkdtemp(join(tmpdir(),'fox-five-edge-'));t.after(()=>rm(tmp,{recursive:true,force:true}));for(const x of ['gaming.mjs','gaming-curriculum.mjs','schema.mjs','gaming-extra.mjs','disciplines.mjs','marketing-specialist.mjs','technology.mjs','film.mjs','series.mjs','specializations.mjs','mastery.mjs','deep-tools.mjs'])await copyFile('src/'+x,join(tmp,x));await copyFile('cloudflare/worker.mjs',join(tmp,'worker.mjs'));
  const w=(await import('file://'+join(tmp,'worker.mjs'))).default,env={FOX_GAMING_TOKEN:'x'.repeat(32)},headers={'Authorization':'Bearer '+env.FOX_GAMING_TOKEN,'Content-Type':'application/json'};
  const health=await (await w.fetch(new Request('https://fox.test/health'),{})).json();assert.deepEqual(health.domains,domainOrder);
  for(const role of domainOrder){const res=await w.fetch(new Request('https://fox.test/tools?role='+role,{headers}),env);assert.equal(res.status,200);assert.ok((await res.json()).tools.length>=15);}

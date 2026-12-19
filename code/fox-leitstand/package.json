@@ -1,6 +1,6 @@
 {
   "name": "fox-schnittstellen",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,6 +16,8 @@
     "technology:mcp": "node src/entry.mjs technology mcp",
     "film:mcp": "node src/entry.mjs film mcp",
     "series:mcp": "node src/entry.mjs series mcp",
-    "studio:five": "node src/five-studio.mjs"
+    "studio:five": "node src/five-studio.mjs",
+    "learn:demo": "node src/learning-phase.mjs",
+    "learn:plan": "node src/configurable-learning.mjs"
   }
 }

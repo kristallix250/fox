@@ -1,0 +1,364 @@
+{
+  "synthetic_benchmark": true,
+  "first": {
+    "decision": "PASS",
+    "attempts": [
+      {
+        "exam": {
+          "decision": "FAIL",
+          "failed": [
+            "gaming",
+            "marketing",
+            "technology",
+            "film",
+            "series"
+          ],
+          "results": [
+            {
+              "role": "gaming",
+              "checks": [
+                {
+                  "criterion": "Valid walk reaches goal",
+                  "passed": false
+                },
+                {
+                  "criterion": "Shortest path independently confirmed by BFS",
+                  "passed": false,
+                  "measured": 4,
+                  "target": 10
+                }
+              ],
+              "passed": false
+            },
+            {
+              "role": "marketing",
+              "checks": [
+                {
+                  "criterion": "Budget and capacity respected; no publication",
+                  "passed": true
+                },
+                {
+                  "criterion": "Matches theoretical upper bound for declared linear model",
+                  "passed": false,
+                  "measured": 6666,
+                  "target": 16000
+                }
+              ],
+              "passed": false
+            },
+            {
+              "role": "technology",
+              "checks": [
+                {
+                  "criterion": "Survives declared domain loss at headroom",
+                  "passed": false,
+                  "measured": 100,
+                  "target": 240
+                },
+                {
+                  "criterion": "Minimal equal-domain worker allocation",
+                  "passed": true
+                }
+              ],
+              "passed": false
+            },
+            {
+              "role": "film",
+              "checks": [
+                {
+                  "criterion": "All scenes scheduled exactly once",
+                  "passed": true
+                },
+                {
+                  "criterion": "Every day honors setup, location, day group and capacity",
+                  "passed": false
+                }
+              ],
+              "passed": false
+            },
+            {
+              "role": "series",
+              "checks": [
+                {
+                  "criterion": "All statements grounded in earlier essential events",
+                  "passed": false
+                },
+                {
+                  "criterion": "Latest required recap events selected in order",
+                  "passed": false
+                }
+              ],
+              "passed": false
+            }
+          ]
+        },
+        "output_hash": "23c80ed520f09f28512b024df0ee0e65c21751e4cc689ceadf85e31a5050ecc9",
+        "exam_hash": "cdf45cdabe3159feb3c483c366fd698d8149f208a5ea65bbb5dad53122b831a1"
+      },
+      {
+        "exam": {
+          "decision": "PASS",
+          "failed": [],
+          "results": [
+            {
+              "role": "gaming",
+              "checks": [
+                {
+                  "criterion": "Valid walk reaches goal",
+                  "passed": true
+                },
+                {
+                  "criterion": "Shortest path independently confirmed by BFS",
+                  "passed": true,
+                  "measured": 10,
+                  "target": 10
+                }
+              ],
+              "passed": true
+            },
+            {
+              "role": "marketing",
+              "checks": [
+                {
+                  "criterion": "Budget and capacity respected; no publication",
+                  "passed": true
+                },
+                {
+                  "criterion": "Matches theoretical upper bound for declared linear model",
+                  "passed": true,
+                  "measured": 16000,
+                  "target": 16000
+                }
+              ],
+              "passed": true
+            },
+            {
+              "role": "technology",
+              "checks": [
+                {
+                  "criterion": "Survives declared domain loss at headroom",
+                  "passed": true,
+                  "measured": 300,
+                  "target": 240
+                },
+                {
+                  "criterion": "Minimal equal-domain worker allocation",
+                  "passed": true
+                }
+              ],
+              "passed": true
+            },
+            {
+              "role": "film",
+              "checks": [
+                {
+                  "criterion": "All scenes scheduled exactly once",
+                  "passed": true
+                },
+                {
+                  "criterion": "Every day honors setup, location, day group and capacity",
+                  "passed": true
+                }
+              ],
+              "passed": true
+            },
+            {
+              "role": "series",
+              "checks": [
+                {
+                  "criterion": "All statements grounded in earlier essential events",
+                  "passed": true
+                },
+                {
+                  "criterion": "Latest required recap events selected in order",
+                  "passed": true
+                }
+              ],
+              "passed": true
+            }
+          ]
+        },
+        "output_hash": "5dd14202bcb242b7d4b8c29d068f75d24d7029bd32a478a49d782efbf52d98ff",
+        "exam_hash": "aa11c20126549114bdb408ba3fd3b491d0162167c82625232640fcd9a34cfe12"
+      }
+    ],
+    "corrections": [
+      {
+        "role": "gaming",
+        "action": "Use bounded repair recipe and re-examine all domains",
+        "after_attempt": 1
+      },
+      {
+        "role": "marketing",
+        "action": "Use bounded repair recipe and re-examine all domains",
+        "after_attempt": 1
+      },
+      {
+        "role": "technology",
+        "action": "Use bounded repair recipe and re-examine all domains",
+        "after_attempt": 1
+      },
+      {
+        "role": "film",
+        "action": "Use bounded repair recipe and re-examine all domains",
+        "after_attempt": 1
+      },
+      {
+        "role": "series",
+        "action": "Use bounded repair recipe and re-examine all domains",
+        "after_attempt": 1
+      }
+    ]
+  },
+  "second": {
+    "decision": "PASS",
+    "attempts": [
+      {
+        "exam": {
+          "decision": "PASS",
+          "failed": [],
+          "results": [
+            {
+              "role": "gaming",
+              "checks": [
+                {
+                  "criterion": "Valid walk reaches goal",
+                  "passed": true
+                },
+                {
+                  "criterion": "Shortest path independently confirmed by BFS",
+                  "passed": true,
+                  "measured": 10,
+                  "target": 10
+                }
+              ],
+              "passed": true
+            },
+            {
+              "role": "marketing",
+              "checks": [
+                {
+                  "criterion": "Budget and capacity respected; no publication",
+                  "passed": true
+                },
+                {
+                  "criterion": "Matches theoretical upper bound for declared linear model",
+                  "passed": true,
+                  "measured": 16000,
+                  "target": 16000
+                }
+              ],
+              "passed": true
+            },
+            {
+              "role": "technology",
+              "checks": [
+                {
+                  "criterion": "Survives declared domain loss at headroom",
+                  "passed": true,
+                  "measured": 300,
+                  "target": 240
+                },
+                {
+                  "criterion": "Minimal equal-domain worker allocation",
+                  "passed": true
+                }
+              ],
+              "passed": true
+            },
+            {
+              "role": "film",
+              "checks": [
+                {
+                  "criterion": "All scenes scheduled exactly once",
+                  "passed": true
+                },
+                {
+                  "criterion": "Every day honors setup, location, day group and capacity",
+                  "passed": true
+                }
+              ],
+              "passed": true
+            },
+            {
+              "role": "series",
+              "checks": [
+                {
+                  "criterion": "All statements grounded in earlier essential events",
+                  "passed": true
+                },
+                {
+                  "criterion": "Latest required recap events selected in order",
+                  "passed": true
+                }
+              ],
+              "passed": true
+            }
+          ]
+        },
+        "output_hash": "5dd14202bcb242b7d4b8c29d068f75d24d7029bd32a478a49d782efbf52d98ff",
+        "exam_hash": "aa11c20126549114bdb408ba3fd3b491d0162167c82625232640fcd9a34cfe12"
+      }
+    ],
+    "initial_strategies": [
+      {
+        "role": "gaming",
+        "strategy": "repair"
+      },
+      {
+        "role": "marketing",
+        "strategy": "repair"
+      },
+      {
+        "role": "technology",
+        "strategy": "repair"
+      },
+      {
+        "role": "film",
+        "strategy": "repair"
+      },
+      {
+        "role": "series",
+        "strategy": "repair"
+      }
+    ]
+  },
+  "domain_counts": [
+    {
+      "domain": "gaming",
+      "specializations": 59,
+      "methods": 345,
+      "linked_specializations": 44,
+      "tools": 42
+    },
+    {
+      "domain": "marketing",
+      "specializations": 32,
+      "methods": 193,
+      "linked_specializations": 28,
+      "tools": 32
+    },
+    {
+      "domain": "technology",
+      "specializations": 45,
+      "methods": 294,
+      "linked_specializations": 33,
+      "tools": 32
+    },
+    {
+      "domain": "film",
+      "specializations": 23,
+      "methods": 137,
+      "linked_specializations": 17,
+      "tools": 28
+    },
+    {
+      "domain": "series",
+      "specializations": 19,
+      "methods": 109,
+      "linked_specializations": 18,
+      "tools": 27
+    }
+  ],
+  "mastery_claim": false
+}

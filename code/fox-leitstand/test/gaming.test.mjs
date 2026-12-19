@@ -73,7 +73,7 @@ test('sandbox adapter fails closed without explicit approval and pinned image',a
  await assert.rejects(runSandbox({dir:'.',image:'node:latest',approved:true}),/Image-ID/);
 });
 test('Cloudflare Worker local contract: unauthorized, bounded and valid tools',async t=>{
- const tmp=await mkdtemp(join(tmpdir(),'fox-worker-'));t.after(()=>rm(tmp,{recursive:true,force:true}));for(const x of ['gaming.mjs','gaming-curriculum.mjs','schema.mjs','gaming-extra.mjs','disciplines.mjs','marketing-specialist.mjs','technology.mjs','film.mjs','series.mjs'])await copyFile('src/'+x,join(tmp,x));await copyFile('cloudflare/worker.mjs',join(tmp,'worker.mjs'));
+ const tmp=await mkdtemp(join(tmpdir(),'fox-worker-'));t.after(()=>rm(tmp,{recursive:true,force:true}));for(const x of ['gaming.mjs','gaming-curriculum.mjs','schema.mjs','gaming-extra.mjs','disciplines.mjs','marketing-specialist.mjs','technology.mjs','film.mjs','series.mjs','specializations.mjs','mastery.mjs','deep-tools.mjs'])await copyFile('src/'+x,join(tmp,x));await copyFile('cloudflare/worker.mjs',join(tmp,'worker.mjs'));
  const w=(await import('file://'+join(tmp,'worker.mjs'))).default,env={FOX_GAMING_TOKEN:'x'.repeat(32)},headers={'Authorization':'Bearer '+env.FOX_GAMING_TOKEN,'Content-Type':'application/json'};
  assert.equal((await w.fetch(new Request('https://fox.test/health'),{})).status,200);
  assert.equal((await w.fetch(new Request('https://fox.test/tools'),env)).status,401);

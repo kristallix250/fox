@@ -6,7 +6,9 @@ import {technology} from './technology.mjs';
 import {film} from './film.mjs';
 import {series} from './series.mjs';
 import {check,Invalid} from './schema.mjs';
-const domains=Object.freeze({gaming:{...gaming,...gamingExtra},marketing:marketingSpecialist,technology,film,series});
+import {gamingDeep,marketingDeep,technologyDeep,filmDeep,seriesDeep} from './deep-tools.mjs';
+import {masteryTools} from './mastery.mjs';
+const domains=Object.freeze({gaming:{...gaming,...gamingExtra,...gamingDeep,...masteryTools('gaming')},marketing:{...marketingSpecialist,...marketingDeep,...masteryTools('marketing')},technology:{...technology,...technologyDeep,...masteryTools('technology')},film:{...film,...filmDeep,...masteryTools('film')},series:{...series,...seriesDeep,...masteryTools('series')}});
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 async function auth(req,token){
  if(typeof token!=='string'||token.length<32)return false;
