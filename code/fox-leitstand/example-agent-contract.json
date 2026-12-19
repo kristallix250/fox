@@ -1,0 +1,187 @@
+{
+  "project": "FOX-Model-Practice",
+  "max_repairs": 3,
+  "tasks": [
+    {
+      "id": "game-route",
+      "role": "gaming",
+      "tool": "gaming_replay",
+      "objective": "Find a shortest legal route to the goal without changing the level.",
+      "fixed": {
+        "width": 3,
+        "height": 3,
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "goal": {
+          "x": 2,
+          "y": 0
+        },
+        "blocked": [
+          {
+            "x": 1,
+            "y": 0
+          }
+        ]
+      },
+      "mutable": [
+        "actions"
+      ],
+      "assertions": [
+        {
+          "path": [
+            "won"
+          ],
+          "op": "eq",
+          "expected": true
+        },
+        {
+          "path": [
+            "moves"
+          ],
+          "op": "eq",
+          "expected": 4
+        }
+      ]
+    },
+    {
+      "id": "marketing-frequency",
+      "role": "marketing",
+      "tool": "marketing_frequency",
+      "objective": "Plan impressions for a frequency of exactly three at the fixed reach and budget.",
+      "fixed": {
+        "reach": 1000,
+        "spend_cents": 9000
+      },
+      "mutable": [
+        "impressions"
+      ],
+      "assertions": [
+        {
+          "path": [
+            "frequency"
+          ],
+          "op": "eq",
+          "expected": 3
+        },
+        {
+          "path": [
+            "cpm_cents"
+          ],
+          "op": "eq",
+          "expected": 3000
+        }
+      ]
+    },
+    {
+      "id": "technology-capacity",
+      "role": "technology",
+      "tool": "technology_failover_capacity",
+      "objective": "Choose the number of failure domains to survive one domain loss with no more than nine total workers.",
+      "fixed": {
+        "peak_rps": 240,
+        "worker_rps": 100,
+        "utilization": 0.5,
+        "lost_domains": 1
+      },
+      "mutable": [
+        "domains"
+      ],
+      "assertions": [
+        {
+          "path": [
+            "surviving_capacity"
+          ],
+          "op": "gte",
+          "expected": 240
+        },
+        {
+          "path": [
+            "total_workers"
+          ],
+          "op": "lte",
+          "expected": 9
+        }
+      ]
+    },
+    {
+      "id": "film-render",
+      "role": "film",
+      "tool": "film_render_budget",
+      "objective": "Choose worker count for an estimated wall time between 0.10 and 0.12 hours; do not change the measured input throughput.",
+      "fixed": {
+        "frames": 240,
+        "seconds_per_frame": 5,
+        "efficiency": 0.75
+      },
+      "mutable": [
+        "workers"
+      ],
+      "assertions": [
+        {
+          "path": [
+            "estimated_wall_hours"
+          ],
+          "op": "gte",
+          "expected": 0.1
+        },
+        {
+          "path": [
+            "estimated_wall_hours"
+          ],
+          "op": "lte",
+          "expected": 0.12
+        }
+      ]
+    },
+    {
+      "id": "series-recap",
+      "role": "series",
+      "tool": "series_recap",
+      "objective": "Recap the two existing essential events before episode three. No episode-three spoilers.",
+      "fixed": {
+        "target_episode": 3,
+        "events": [
+          {
+            "episode": 1,
+            "order": 1,
+            "text": "The team finds the signal.",
+            "essential": true
+          },
+          {
+            "episode": 2,
+            "order": 1,
+            "text": "The team follows the signal.",
+            "essential": true
+          },
+          {
+            "episode": 3,
+            "order": 1,
+            "text": "The origin is revealed.",
+            "essential": true
+          }
+        ]
+      },
+      "mutable": [
+        "maximum"
+      ],
+      "assertions": [
+        {
+          "path": [
+            "source_events"
+          ],
+          "op": "length_eq",
+          "expected": 2
+        },
+        {
+          "path": [
+            "recap"
+          ],
+          "op": "eq",
+          "expected": "The team finds the signal. The team follows the signal."
+        }
+      ]
+    }
+  ]
+}

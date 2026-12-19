@@ -1,0 +1,154 @@
+{
+  "version": "0.5.0",
+  "software_exam": {
+    "decision": "PASS",
+    "tests": 60,
+    "passed": 60,
+    "failed": 0
+  },
+  "model_transport_exam": {
+    "provider": "scripted local HTTP test double; not real LLM inference",
+    "domains": [
+      "gaming",
+      "marketing",
+      "technology",
+      "film",
+      "series"
+    ],
+    "first_attempt": "FAIL",
+    "repair_attempt": "PASS",
+    "repeat_from_memory": "PASS",
+    "fixed_input_tampering": "REJECTED",
+    "untrusted_endpoint": "REJECTED",
+    "chat_ipc_evidence": "PASS"
+  },
+  "production_initial_failure": "Blender build missing OpenImageDenoise support",
+  "correction": "Disabled unsupported denoiser; increased sample count and adjusted camera framing; repeated full examination.",
+  "production_tools": {
+    "blender": "4.3.2",
+    "ffmpeg": "7.1.6"
+  },
+  "production_final_exam": {
+    "decision": "PASS",
+    "route": {
+      "position": {
+        "x": 3,
+        "y": 3
+      },
+      "moves": 6,
+      "won": true,
+      "log": [
+        {
+          "action": "down",
+          "x": 0,
+          "y": 1,
+          "moved": true,
+          "won": false
+        },
+        {
+          "action": "down",
+          "x": 0,
+          "y": 2,
+          "moved": true,
+          "won": false
+        },
+        {
+          "action": "right",
+          "x": 1,
+          "y": 2,
+          "moved": true,
+          "won": false
+        },
+        {
+          "action": "down",
+          "x": 1,
+          "y": 3,
+          "moved": true,
+          "won": false
+        },
+        {
+          "action": "right",
+          "x": 2,
+          "y": 3,
+          "moved": true,
+          "won": false
+        },
+        {
+          "action": "right",
+          "x": 3,
+          "y": 3,
+          "moved": true,
+          "won": true
+        }
+      ]
+    },
+    "artifacts": {
+      "level.json": {
+        "bytes": 345,
+        "sha256": "676ee4b8af3ffb8f4141a561063c63c5cb1f9a177b0afe1d9e4a2376a0bdef92"
+      },
+      "level.blend": {
+        "bytes": 806744,
+        "sha256": "485b32852e3ea979b1149ee93f80741fd38c28db7b61d90673470568c7d01d38"
+      },
+      "level.glb": {
+        "bytes": 200896,
+        "sha256": "03e7de97db70de819f43547cdf50bab8fbf89dc9c156f396e6ae52922f00f575"
+      },
+      "level.png": {
+        "bytes": 246585,
+        "sha256": "afae17f48d37109c929e1c39790aaab4196f5908dc012c67f989cd6d3fade9a0"
+      },
+      "preview.mp4": {
+        "bytes": 46189,
+        "sha256": "0c3c57742b1a207bf0ef92750f3ef50f66e81485f20b3a061d351aa8bfa589f8"
+      }
+    },
+    "checks": [
+      {
+        "name": "all grid tiles exported",
+        "passed": true
+      },
+      {
+        "name": "all obstacles exported",
+        "passed": true
+      },
+      {
+        "name": "spawn and goal exported",
+        "passed": true
+      },
+      {
+        "name": "nonempty geometry",
+        "passed": true
+      },
+      {
+        "name": "render PNG 640x360",
+        "passed": true
+      },
+      {
+        "name": "H.264 640x360, 72 frames, 3 seconds",
+        "passed": true
+      }
+    ],
+    "scope": "Original modular level asset, preview render and video. Not a complete game engine or animated film.",
+    "geometry": {
+      "nodes": 39,
+      "meshes": 39,
+      "triangles": 4212
+    },
+    "video": {
+      "codec": "h264",
+      "width": 640,
+      "height": 360,
+      "frames": 72,
+      "duration": 3
+    }
+  },
+  "cloudflare": {
+    "worker": "fox-gaming-studio",
+    "existing_deployment_retained": true,
+    "public_subdomain_enabled": false,
+    "model_binding": false
+  },
+  "mastery_claim": false
+}

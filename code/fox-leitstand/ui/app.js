@@ -52,3 +52,23 @@ el('toolform').onsubmit=async e=>{
   try{el('result').textContent=fmt(await call(t.role,t.name,JSON.parse(el('args').value)));}
   catch(e){el('result').textContent='Fehler: '+e.message;}finally{b.disabled=false;}
 };
+
+// Session history stays in the browser; explicit request sends recent messages to the configured model.
+const history=[],chatLog=el('chat-history'),chatSend=el('chat-send');let modelReady=false;
+function chatLine(role,text,evidence=[]){
+  const article=document.createElement('article');article.className='chat-line '+role;
+  const title=document.createElement('strong');title.textContent=role==='user'?'Du':'FOX';
+  const content=document.createElement('p');content.textContent=text;article.append(title,content);
+  if(evidence.length){const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('pre');s.textContent='Werkzeugnachweise ('+evidence.length+')';p.textContent=fmt(evidence);d.append(s,p);article.append(d);}
+  chatLog.append(article);chatLog.scrollTop=chatLog.scrollHeight;
+}
+try{modelReady=(await request('/api/chat/status')).enabled;el('chat-status').textContent=modelReady?'Konfiguriertes Modell · Nachrichten werden an den eingestellten Modellanbieter gesendet.':'Kein Modell konfiguriert. Modell lokal oder über einen ausdrücklich gewählten Anbieter anschließen.';chatSend.disabled=!modelReady;}
+catch{el('chat-status').textContent='Chatstatus nicht erreichbar.';}
+el('chat-clear').onclick=()=>{history.length=0;chatLog.textContent='';};
+el('chat-form').onsubmit=async e=>{
+  e.preventDefault();const text=el('chat-input').value.trim();if(!text||!modelReady)return;
+  history.push({role:'user',text});chatLine('user',text);chatSend.disabled=true;el('chat-clear').disabled=true;el('chat-input').value='';
+  try{let recent=history.slice(-12);while(JSON.stringify(recent).length>26000&&recent.length>1)recent.shift();const result=await request('/api/chat',{role:el('chat-role').value,messages:recent});chatLine('assistant',result.answer,result.evidence);history.push({role:'assistant',text:result.answer.slice(0,4000)});}
+  catch(e){chatLine('assistant','Auftrag nicht abgeschlossen: '+e.message);history.pop();}
+  finally{chatSend.disabled=false;el('chat-clear').disabled=false;}
+};

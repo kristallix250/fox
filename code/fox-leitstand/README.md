@@ -62,3 +62,6 @@ Gaming, Marketing, Technologie, Film und Serien, jeweils mit eigenem Rollenprofi
 
 ## FOX Mastery – detaillierte Methoden und fortlaufende Korrektur
 [FOX-MASTERY.md](FOX-MASTERY.md) dokumentiert die tiefere Spezialistenstruktur, individuellen Methodennachweise, ausführbare Fachwerkzeuge sowie den Lernzyklus mit einer Abschlussprüfung pro vollständigem Versuch, Reparatur und dauerhaftem Strategiegedächtnis.
+
+## FOX Agent und Produktionslaufzeit
+[FOX-AGENT-PRODUCTION.md](FOX-AGENT-PRODUCTION.md) beschreibt den zusätzlichen modellgestützten Lernzyklus mit unveränderlichen Abnahmekriterien, den lokalen Chat mit tatsächlichen IPC-Werkzeugaufrufen und die getestete Blender-/FFmpeg-Produktionspipeline. Der maschinenlesbare Nachweis steht in [ABNAHME-AGENT.json](ABNAHME-AGENT.json). Ein echtes Sprachmodell muss der Betreiber ausdrücklich konfigurieren; kein Anbieter wird automatisch gebucht.

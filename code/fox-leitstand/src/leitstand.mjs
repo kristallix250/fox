@@ -4,6 +4,8 @@ import {createServer} from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {readFile} from 'node:fs/promises';
 import {openIpc} from './ipc-client.mjs';
+import {modelFromEnv} from './model-client.mjs';
+import {toolChat} from './tool-chat.mjs';
 
 const root = new URL('../ui/', import.meta.url);
 const assets = new Map(await Promise.all([
@@ -13,9 +15,9 @@ const assets = new Map(await Promise.all([
 ].map(async ([path,file,type]) => [path, {data:await readFile(new URL(file,root)), type}])));
 const limit = 32 * 1024;
 
-export async function startLeitstand(port=4173){
+export async function startLeitstand(port=4173,{model=process.env.FOX_MODEL_NAME?modelFromEnv():null}={}){
   const workers = new Map([['fox',openIpc('fox')],['marketing',openIpc('marketing')],['gaming',openIpc('gaming')],['technology',openIpc('technology')],['film',openIpc('film')],['series',openIpc('series')]]);
-  let busy=0;
+  let busy=0,chatBusy=false;
   const server=createServer({requestTimeout:5000,headersTimeout:3000}, async (req,res)=>{
     const send=(code,data,type='application/json; charset=utf-8')=>res.writeHead(code,{
       'Content-Type':type, 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
@@ -28,11 +30,12 @@ export async function startLeitstand(port=4173){
     if(req.method==='GET'){
       const asset=assets.get(req.url);
       if(asset)return send(200,asset.data,asset.type);
+      if(req.url==='/api/chat/status')return send(200,{enabled:Boolean(model)});
       if(req.url!=='/api/tools')return error(404,'Pfad nicht verfügbar.');
       try{return send(200,await Promise.all([...workers.values()].map(x=>x.list())));}
       catch{return error(503,'Werkzeuge nicht erreichbar.');}
     }
-    if(req.method!=='POST' || req.url!=='/api/run')return error(404,'Pfad nicht verfügbar.');
+    if(req.method!=='POST' || !['/api/run','/api/chat'].includes(req.url))return error(404,'Pfad nicht verfügbar.');
     if(req.headers.origin!=='http://'+host)return error(403,'Ursprung nicht zugelassen.');
     if(req.headers['content-type']!=='application/json')return error(415,'JSON erforderlich.');
     // Browser sends a known length. Reject unbounded or chunked requests.
@@ -44,11 +47,19 @@ export async function startLeitstand(port=4173){
       const data=[];
       for await(const chunk of req)data.push(chunk);
       const body=JSON.parse(Buffer.concat(data).toString('utf8'));
+      if(req.url==='/api/chat'){
+        if(!model)return error(503,'Kein Modell konfiguriert. FOX_MODEL_NAME und FOX_MODEL_URL setzen.');
+        if(chatBusy)return error(429,'Chat läuft bereits.');
+        if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['role','messages'].includes(k))||!workers.has(body.role))return error(400,'Ungültige Chat-Anfrage.');
+        chatBusy=true;
+        try{return send(200,await toolChat({model,role:body.role,messages:body.messages,worker:workers.get(body.role)}));}
+        finally{chatBusy=false;}
+      }
       if(!body || typeof body!=='object' || Array.isArray(body) || typeof body.tool!=='string' || Object.keys(body).some(k=>!['role','tool','args'].includes(k)))return error(400,'Ungültiger Auftrag.');
       const worker=workers.get(body.role);
       if(!worker)return error(400,'Unbekannte Rolle.');
       return send(200,{result:await worker.call(body.tool,body.args)});
-    }catch(e){if(!res.destroyed&&!res.headersSent)error(400,e instanceof SyntaxError?'JSON ist ungültig.':e.message);}
+    }catch(e){if(!res.destroyed&&!res.headersSent)error(400,e instanceof SyntaxError?'JSON ist ungültig.':req.url==='/api/chat'?'Modell oder Werkzeug konnte den Auftrag nicht abschließen.':e.message);}
     finally{busy--;}
   });
   const close=()=>{ for(const w of workers.values())w.close(); return new Promise(resolve=>server.close(resolve)); };

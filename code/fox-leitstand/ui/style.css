@@ -8,3 +8,5 @@ main{width:min(69rem,100%);margin:auto;padding:clamp(.85rem,4vw,3rem)}header{pad
 textarea,pre{font: .9rem/1.5 ui-monospace,monospace}textarea{resize:vertical}pre{white-space:pre-wrap;overflow-wrap:anywhere}button{background:var(--accent);color:#08241a;padding:.7rem 1rem;border:1px solid var(--accent);border-radius:.5rem;font:inherit;font-weight:750;cursor:pointer}button.secondary{color:var(--accent);background:transparent}button:disabled{opacity:.55;cursor:wait}dt{font-weight:750}dd{margin:0 0 .65rem}li{overflow-wrap:anywhere}
 :focus-visible{outline:2px solid #ffc791;outline-offset:3px}
 @media(max-width:40rem){.columns{grid-template-columns:minmax(0,1fr);gap:0}}
+
+#chat-history{display:grid;gap:.75rem;max-height:34rem;overflow:auto;scrollbar-color:var(--line) transparent}.chat-line{padding:1rem;border-radius:.75rem;background:var(--base);border:1px solid var(--line);overflow-wrap:anywhere}.chat-line.user{margin-left:clamp(0rem,7vw,5rem);border-color:#397e72}.chat-line.assistant{margin-right:clamp(0rem,7vw,5rem)}.chat-line p{white-space:pre-wrap;max-width:none;margin:.4rem 0;color:var(--ink)}.chat-line strong{color:var(--accent)}

@@ -5,6 +5,12 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fox × Fox-Marketing | Leitstand</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
 <body><main>
 <header><p class="eyebrow">NACHTSTROM / LOKALER LEITSTAND</p><h1>Fox <span>×</span> Fox-Marketing</h1><p>Projektbelege prüfen, Werkzeuge ausführen und Marketingentwürfe ableiten.</p><p id="connection" role="status">Lokale Prozesse werden geprüft …</p></header>
+<section class="panel"><h2>FOX Chat</h2>
+<p id="chat-status" role="status">Modellverbindung wird geprüft …</p>
+<div id="chat-history" role="log" aria-live="polite"></div>
+<form id="chat-form"><label>Fachbereich<select id="chat-role"><option value="gaming">Gaming</option><option value="marketing">Marketing</option><option value="technology">Technologie &amp; Programmierung</option><option value="film">Film</option><option value="series">Serien</option><option value="fox">FOX</option></select></label>
+<label>Nachricht<textarea id="chat-input" rows="3" maxlength="4000" required placeholder="Was soll FOX planen, berechnen oder prüfen?"></textarea></label>
+<button id="chat-send" disabled>Senden</button> <button type="button" class="secondary" id="chat-clear">Neuer Chat</button></form></section>
 <section class="panel"><div class="eyebrow">01 / FOX → Fox-Marketing</div><h2>Projektübergabe</h2>
 <p>Fox verpackt deine Angaben mit einer Prüfsumme. Fox-Marketing übernimmt in den Entwurf nur Aussagen mit passender, von dir bestätigter Belegreferenz. Das ist keine unabhängige Prüfung und veröffentlicht nichts.</p>
 <button type="button" class="secondary" id="example">Testfall einsetzen</button>
