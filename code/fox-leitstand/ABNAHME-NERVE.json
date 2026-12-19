@@ -1,0 +1,265 @@
+{
+  "version": "0.14.0",
+  "decision": "PASS_LOCAL_TEST_SCOPE",
+  "base_commit": "a859327f5e68dacf134c26591d07c60cd6c63cdf",
+  "signature_label": "Fox Architects",
+  "test_suite": {
+    "tests": 105,
+    "pass": 105,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "cache_benchmark": {
+    "decision": "PASS",
+    "synthetic_events": 256,
+    "paired_checks": 50,
+    "full": {
+      "p50_ms": 6.026,
+      "p95_ms": 7.937
+    },
+    "accelerated": {
+      "p50_ms": 0.803,
+      "p95_ms": 1.471
+    },
+    "p95_ratio": 5.396,
+    "scope": "Warm local recall, identical synthetic encrypted state; full state bytes still read and hashed every time. Not cold boot, network, real user or model latency."
+  },
+  "performance": {
+    "decision": "PASS",
+    "cycles": 2,
+    "warmup_ipc_requests": 8,
+    "measured_ipc_requests": 160,
+    "model_calls": 0,
+    "initial_integrity": "PASS",
+    "final_integrity": "PASS",
+    "stop_reason": "approved_budget_completed",
+    "reports": [
+      {
+        "cycle": 1,
+        "quality": "PASS",
+        "workload_hash": "1328f10441f3bdd07c31e7da68044e46e36c3c072506e6f7d0be1d229de2d1a0",
+        "manifest_sha256": "a95c95116da1b61f69abd362e4b81fbef7cbe03b342468f9878a32e971c35e90",
+        "runs": 10,
+        "metrics": {
+          "p50_ms": 0.329,
+          "p95_ms": 0.774,
+          "elapsed_ms": 17.574,
+          "ipc_requests": 80,
+          "model_calls": 0,
+          "nested_route_tool_calls": 20,
+          "cases": [
+            {
+              "case": "route",
+              "passed": 10,
+              "p95_ms": 0.953
+            },
+            {
+              "case": "marketing",
+              "passed": 10,
+              "p95_ms": 0.528
+            },
+            {
+              "case": "technology",
+              "passed": 10,
+              "p95_ms": 0.594
+            },
+            {
+              "case": "film",
+              "passed": 10,
+              "p95_ms": 0.611
+            },
+            {
+              "case": "series",
+              "passed": 10,
+              "p95_ms": 0.774
+            },
+            {
+              "case": "design",
+              "passed": 10,
+              "p95_ms": 0.712
+            },
+            {
+              "case": "knowledge",
+              "passed": 10,
+              "p95_ms": 0.866
+            },
+            {
+              "case": "architecture",
+              "passed": 10,
+              "p95_ms": 1.773
+            }
+          ]
+        },
+        "comparison": "BASELINE_RECORDED",
+        "previous_p95_ms": null,
+        "scope": "Measured local warm IPC only, no absolute speed or market claim. Threshold is advisory and does not change FOX gates.",
+        "checkpoint": "d0f4444d2fdab91fd6c5d27273a507ff56d6124da9a4fd00932a3800dc9db3c7"
+      },
+      {
+        "cycle": 2,
+        "quality": "PASS",
+        "workload_hash": "1328f10441f3bdd07c31e7da68044e46e36c3c072506e6f7d0be1d229de2d1a0",
+        "manifest_sha256": "a95c95116da1b61f69abd362e4b81fbef7cbe03b342468f9878a32e971c35e90",
+        "runs": 10,
+        "metrics": {
+          "p50_ms": 0.198,
+          "p95_ms": 0.669,
+          "elapsed_ms": 11.123,
+          "ipc_requests": 80,
+          "model_calls": 0,
+          "nested_route_tool_calls": 20,
+          "cases": [
+            {
+              "case": "route",
+              "passed": 10,
+              "p95_ms": 0.669
+            },
+            {
+              "case": "marketing",
+              "passed": 10,
+              "p95_ms": 0.544
+            },
+            {
+              "case": "technology",
+              "passed": 10,
+              "p95_ms": 0.638
+            },
+            {
+              "case": "film",
+              "passed": 10,
+              "p95_ms": 1.923
+            },
+            {
+              "case": "series",
+              "passed": 10,
+              "p95_ms": 0.794
+            },
+            {
+              "case": "design",
+              "passed": 10,
+              "p95_ms": 0.333
+            },
+            {
+              "case": "knowledge",
+              "passed": 10,
+              "p95_ms": 1.398
+            },
+            {
+              "case": "architecture",
+              "passed": 10,
+              "p95_ms": 0.395
+            }
+          ]
+        },
+        "comparison": "NO_MATERIAL_LATENCY_REGRESSION",
+        "previous_p95_ms": 0.774,
+        "scope": "Measured local warm IPC only, no absolute speed or market claim. Threshold is advisory and does not change FOX gates.",
+        "checkpoint": "ba18cbc3053ae90182676e567ccb72c16ad05ebe915bbc98595902002284e8a2"
+      }
+    ],
+    "bottlenecks": {
+      "decision": "PASS",
+      "budget_ms": 10,
+      "p95_ms": 0.669,
+      "ranking": [
+        {
+          "case": "film",
+          "passed": 10,
+          "p95_ms": 1.923,
+          "over_budget": false,
+          "recommendation": "Separate preview, render and delivery workloads."
+        },
+        {
+          "case": "knowledge",
+          "passed": 10,
+          "p95_ms": 1.398,
+          "over_budget": false,
+          "recommendation": "Reuse indexed graph and exact content-bound verified cache."
+        },
+        {
+          "case": "series",
+          "passed": 10,
+          "p95_ms": 0.794,
+          "over_budget": false,
+          "recommendation": "Keep ordered continuity checks local."
+        },
+        {
+          "case": "route",
+          "passed": 10,
+          "p95_ms": 0.669,
+          "over_budget": false,
+          "recommendation": "Keep direct bounded deterministic command; profile path/replay separately."
+        },
+        {
+          "case": "technology",
+          "passed": 10,
+          "p95_ms": 0.638,
+          "over_budget": false,
+          "recommendation": "Measure serialization/IPC and external I/O separately."
+        },
+        {
+          "case": "marketing",
+          "passed": 10,
+          "p95_ms": 0.544,
+          "over_budget": false,
+          "recommendation": "Use local deterministic KPI computations; avoid unnecessary model calls."
+        },
+        {
+          "case": "architecture",
+          "passed": 10,
+          "p95_ms": 0.395,
+          "over_budget": false,
+          "recommendation": "Avoid rebuilding static metadata within a worker."
+        },
+        {
+          "case": "design",
+          "passed": 10,
+          "p95_ms": 0.333,
+          "over_budget": false,
+          "recommendation": "Measure generated payload and rendering on representative devices."
+        }
+      ],
+      "scope": "Measured local warm IPC; cold starts, network, device and real concurrency are separate. No claim of permanent bottleneck elimination."
+    }
+  },
+  "market": {
+    "decision": "REVIEW",
+    "actual_tool_calls": 4,
+    "checks": [
+      {
+        "id": "non_fixture_evidence",
+        "pass": false
+      },
+      {
+        "id": "conversion",
+        "pass": true
+      },
+      {
+        "id": "economy",
+        "pass": true
+      },
+      {
+        "id": "experiment",
+        "pass": true
+      },
+      {
+        "id": "original_design",
+        "pass": true
+      },
+      {
+        "id": "usability",
+        "pass": true
+      }
+    ],
+    "published": false
+  },
+  "providers": {
+    "xai": "TESTED_MOCK_RESPONSES_AND_KEYMASTER_ORIGIN",
+    "grok_live": "NOT_RUN_NO_AUTHORIZED_XAI_KEY_AVAILABLE_IN_CURRENT_ENVIRONMENT",
+    "actual_external_model_calls": 0
+  },
+  "release_gate": "BLOCKED_PENDING_REAL_PROVIDER_MARKET_EVIDENCE_AND_EXISTING_OWNER_LEGAL_SIGNATURE_GATES",
+  "scope": "Local regression and synthetic performance only. No public deployment, real sales, actual keys, full private user memory or absolute safety guarantees."
+}

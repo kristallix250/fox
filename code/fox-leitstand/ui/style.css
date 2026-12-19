@@ -10,3 +10,5 @@ textarea,pre{font: .9rem/1.5 ui-monospace,monospace}textarea{resize:vertical}pre
 @media(max-width:40rem){.columns{grid-template-columns:minmax(0,1fr);gap:0}}
 
 #chat-history{display:grid;gap:.75rem;max-height:34rem;overflow:auto;scrollbar-color:var(--line) transparent}.chat-line{padding:1rem;border-radius:.75rem;background:var(--base);border:1px solid var(--line);overflow-wrap:anywhere}.chat-line.user{margin-left:clamp(0rem,7vw,5rem);border-color:#397e72}.chat-line.assistant{margin-right:clamp(0rem,7vw,5rem)}.chat-line p{white-space:pre-wrap;max-width:none;margin:.4rem 0;color:var(--ink)}.chat-line strong{color:var(--accent)}
+
+#nerve-panel[hidden],#nerve-reason[hidden]{display:none} #nerve-panel input[type=checkbox]{width:auto;margin-right:.65rem;vertical-align:middle} #nerve-results label{display:block;overflow-wrap:anywhere;padding:.6rem 0} #nerve-panel form{margin-top:1rem} #nerve-output{white-space:pre-wrap;overflow-wrap:anywhere}

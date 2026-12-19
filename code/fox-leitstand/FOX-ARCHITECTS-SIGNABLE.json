@@ -1,12 +1,12 @@
 {
-  "release": "FOX Continuity & Performance — Fox Architects",
-  "version": "0.13.0",
+  "release": "FOX Nerve & Eminence — Fox Architects",
+  "version": "0.14.0",
   "date": "2026-12-19",
-  "base_commit": "0e47f9592622a4b735691ad319e812a338777718",
+  "base_commit": "a859327f5e68dacf134c26591d07c60cd6c63cdf",
   "copyright": "Copyright (c) 2026 SÆPHRiX",
   "license": "AGPL-3.0-or-later",
   "project_signature": "Fox Architects",
-  "scope": "All tracked code/fox-leitstand release files except this self-referential manifest and detached owner signature. Private operator configuration and secrets excluded.",
+  "scope": "All tracked code/fox-leitstand release files except this self-referential manifest and detached owner signature. Private operator configuration, private memories and secrets excluded.",
   "eula": "FOX-ARCHITECTS-EULA.md",
   "digital_signature": "Ed25519 detached signature to be produced by owner locally; no private key included.",
   "files": [
@@ -33,6 +33,10 @@
     {
       "path": "ABNAHME-METACAUSE.json",
       "sha256": "313ae5a8046abc5308eda0dfb28a08087f34b514d0c9180faf302e080b2309ae"
+    },
+    {
+      "path": "ABNAHME-NERVE.json",
+      "sha256": "c09ee0cf278e20881a101677d4a4371aec7bbd274a916111e752334d337d88fb"
     },
     {
       "path": "ABNAHME-RELEASE.json",
@@ -88,11 +92,15 @@
     },
     {
       "path": "FOX-KEYMASTER.md",
-      "sha256": "e94d94824db1a7b5d8d79b20a76006c45620dc909c21071401c3cea9a366c37c"
+      "sha256": "55a5c855c509bf7c5aed45e1d50d5f531f5a423d809f847f03b48662b05045c9"
     },
     {
       "path": "FOX-MASTERY.md",
       "sha256": "10188154bc9833b1357b74e4b9e4777b0495facd20c15c4df02575f31c2be1c9"
+    },
+    {
+      "path": "FOX-NERVOUS-SYSTEM.md",
+      "sha256": "684f6e66e74ce698f8b4b83a32197a118ea4d95e92bf75a4d6daf3c1f8692376"
     },
     {
       "path": "FOX-NUTZUNGSRICHTLINIE.md",
@@ -136,7 +144,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "57d38a034319d713dfcdc9e18711da60f35a92f38ce3e7f065e135819e3e60de"
+      "sha256": "44da6235f674dee9c509f7982889d9b24864dbe75cc1fac5e6ad66fd76c9029f"
     },
     {
       "path": "TESTERGEBNIS-GAMING.txt",
@@ -199,6 +207,14 @@
       "sha256": "c31f18e9a18cc8116212b660278dea50017db4198772a2745e456337b504d6af"
     },
     {
+      "path": "example-grok-learning-profile.json",
+      "sha256": "26eaf91cc8c50e2424bdebf02ca433adb54ef2529353672185f12a8a60baf121"
+    },
+    {
+      "path": "example-grok-model-profile.json",
+      "sha256": "84cc5a92fe2b5e0ecefa8eae792e3048f56ef67d2d33896684d78d89e2333c23"
+    },
+    {
       "path": "example-learning-plan.json",
       "sha256": "95826cb46d7043fde4b99fa721800e562db28f2cab46f16c81511f4be7471ee1"
     },
@@ -211,8 +227,20 @@
       "sha256": "207c3695ac4e72fbc64c59c88d04d0a28c1161e566740be388676d7d02f0eb47"
     },
     {
+      "path": "example-market-review.json",
+      "sha256": "24d70083c3f92fd02ec0ddb9dd28f6e4b0e60489de8a8a545a95d3ee05e3ca25"
+    },
+    {
       "path": "example-model-profile.json",
       "sha256": "f93be59b954a45625f0d71a2d3098abec1658c736605afabeca2e9b1ea61836c"
+    },
+    {
+      "path": "example-nerve-knowledge.json",
+      "sha256": "2e02c61e9226f95dc5ab782d94b679788a2481e4ec080612f2a8aab70bef297d"
+    },
+    {
+      "path": "example-release-review.json",
+      "sha256": "f8b48c3cdc2a22548fa17e5c786fc48b74147e6ac8f393128075c78078500570"
     },
     {
       "path": "example-strategy-contract.json",
@@ -236,7 +264,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "8308bd0fa70c590ce38dcffb47e533b18f96c5f8dbd3ca10d0376040cb839107"
+      "sha256": "574a413e7be8edbb47f5f0ab13b0166d48636811ab31fe3adeb90f4e318dc200"
     },
     {
       "path": "production/scene.py",
@@ -253,6 +281,10 @@
     {
       "path": "releases/0.12.0-signable.json",
       "sha256": "283a0e1f14a5a7ecc711ef04f94c7c1c8223c4f2beea182563a7a41b6275f7fe"
+    },
+    {
+      "path": "releases/0.13.0-signable.json",
+      "sha256": "ee34889ac7eb1a49af4cb0f6917de7d1a0347293c858af09cf365fb391fa1eee"
     },
     {
       "path": "sandbox/fixtures.mjs",
@@ -276,7 +308,11 @@
     },
     {
       "path": "scripts/fox-keymaster.mjs",
-      "sha256": "74490f254946ce2162fe97471ad177143dc0dc57a091eaf047754e06769e1bf3"
+      "sha256": "cbe212a04cafc42e7f1997a4abbb9b52d9b68a862d1c1a48b05b93c7957fabf0"
+    },
+    {
+      "path": "scripts/fox-nerve.mjs",
+      "sha256": "16609f477d2d8f69bdd14b41676ade6b545b2ecdf828510be68715cd95e60396"
     },
     {
       "path": "scripts/fox-terminal.mjs",
@@ -285,6 +321,10 @@
     {
       "path": "scripts/metacause-proof.mjs",
       "sha256": "ace8ffbc5a45e0bf97aa0504c7c20c8f5361e3ccc831c062eb0cd2b9e1fcca71"
+    },
+    {
+      "path": "scripts/nerve-cache-benchmark.mjs",
+      "sha256": "f8a2918d2387cf6588aca39038c26977ead82cd9a607b499f008e278027c7a5a"
     },
     {
       "path": "scripts/private-prompt.mjs",
@@ -304,7 +344,7 @@
     },
     {
       "path": "src/architects-signing.mjs",
-      "sha256": "51fa2f45bfabe2c5d26f55bb53a223dede40ba7845a3282abe1b5bd789025caf"
+      "sha256": "d07a3cf8986595db324c84a161f317462e172e9a98a7feefd845564d8f280849"
     },
     {
       "path": "src/autonomy.mjs",
@@ -345,6 +385,10 @@
     {
       "path": "src/disciplines.mjs",
       "sha256": "3cb25055da552208355545fc34f920d603e31f7287e8b2471db77059932f2a1e"
+    },
+    {
+      "path": "src/eminence.mjs",
+      "sha256": "0daaac0710a0c52c130068f1a86870bb915c4425cddd3913bb151243b0bc73b7"
     },
     {
       "path": "src/entry.mjs",
@@ -404,11 +448,11 @@
     },
     {
       "path": "src/keymaster.mjs",
-      "sha256": "b0d223e9414140cec49499d219f27f94be162a7feb658447054db06192360754"
+      "sha256": "364e987497779c755e5b52aa893cd47e05ef10e1704fe31f988315b7c0cbe38f"
     },
     {
       "path": "src/learning-ensemble.mjs",
-      "sha256": "d41952d5086f9a9f9e2b116616ded4b6e9b6bde9ec20268bcca207990928ffc3"
+      "sha256": "42827ff056c6d3aa28ba515093e895e69a51f1ef0c689d7a453f903b47ed44ef"
     },
     {
       "path": "src/learning-phase.mjs",
@@ -420,7 +464,7 @@
     },
     {
       "path": "src/leitstand.mjs",
-      "sha256": "0ef538deb521ba8096c8bf792b31de4aca72d81043adfc7805ada7a97fb41c77"
+      "sha256": "0813b94479a0e3d357fab6ab5abdd32cb9e8da4fa87345d544c974330510bdc7"
     },
     {
       "path": "src/marketing-specialist.mjs",
@@ -436,11 +480,15 @@
     },
     {
       "path": "src/model-client.mjs",
-      "sha256": "2bbd8b95607d0388f30ac4cddac2ff7ebf8a65303d0041347125a3c1fc00bcc6"
+      "sha256": "a18f870b382c9d698f04263e40125f19397e589a876ffaaa333efec604d02bfe"
     },
     {
       "path": "src/native-tool-chat.mjs",
       "sha256": "b226590052f4242490b38d38f90f52d43d147eb22f0a2dfa3603affc537a8a00"
+    },
+    {
+      "path": "src/nervous-system.mjs",
+      "sha256": "44b29a31dfab94538e40b1d5c60b1a7088115dd96775af4b170add79fdf1662c"
     },
     {
       "path": "src/production-runtime.mjs",
@@ -452,7 +500,7 @@
     },
     {
       "path": "src/runtime.mjs",
-      "sha256": "e41f8bcad404cb483fb81fcce93b38b066dd69ced7e1dabee5b36009d09f61e9"
+      "sha256": "f0af0265dc42b7ef17a4edf8be78810e07c169caa7562dab712708350ae41058"
     },
     {
       "path": "src/schema.mjs",
@@ -519,6 +567,10 @@
       "sha256": "ec454a94f83e612cbed26cf9deafabe546862156eb8d44938ffa6d37844ef284"
     },
     {
+      "path": "test/eminence.test.mjs",
+      "sha256": "da710d82d635ff49a83ad78b158405d566240d9cf581785beae8bca2b5def939"
+    },
+    {
       "path": "test/five-studio.test.mjs",
       "sha256": "2878c2eb0213a7d46918292c68ceaa800c9ed0d3ea5f2c31e565584f6b5ea446"
     },
@@ -547,6 +599,10 @@
       "sha256": "cbc708cb710e5e10c7ed6e0b98c96aab8cd54961161aca7743487573d26d5faa"
     },
     {
+      "path": "test/nervous-system.test.mjs",
+      "sha256": "a0ab25069ff5182087e0e0eda927136a151167906664dd4a457cb7739db3b823"
+    },
+    {
       "path": "test/provider-sandbox-edge.test.mjs",
       "sha256": "b2bb9800e6850ccb454e88b935ba98234f78b0fa60c151e5f9f8a4e24c9c2aaa"
     },
@@ -568,15 +624,15 @@
     },
     {
       "path": "ui/app.js",
-      "sha256": "fa35f0ed215962c16eb71fbb6ed43ce18d5d6d858c0ea1de5f4780b15faa4eb6"
+      "sha256": "7aac835590ee01fa8f97beefd7f71f93778bf566aaa5f9450abf1fe89dabced3"
     },
     {
       "path": "ui/index.html",
-      "sha256": "fcb860b6a5b368d62102cde0056f01c89a232c5107833d3cd1521638c78e1415"
+      "sha256": "21373361636d08a817e29fa37ee9f60dd948bac34f2b378321db2f3848b923d1"
     },
     {
       "path": "ui/style.css",
-      "sha256": "eba03a9e55cb65c8112bcff31796ecd09bcd4e03600fb0043c46eafe610945fd"
+      "sha256": "f46b2371a5bb0587a29f80fbf54e5369342a131bf981f2102b0ab393c158e176"
     }
   ]
 }

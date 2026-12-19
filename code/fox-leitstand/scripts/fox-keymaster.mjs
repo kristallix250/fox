@@ -12,7 +12,7 @@ const dir=resolve(process.env.FOX_KEYMASTER_DIR??join(homedir(),'.config','fox-a
 const [cmd,...args]=process.argv.slice(2);
 const emit=x=>console.log(JSON.stringify(x,null,2));
 async function getPin(){return promptSecret('Private owner unlock code: ');}
-function usage(){emit({commands:['providers','init <owner-label>','import <groq|gemini|cloudflare|openai-compatible> ... --approve','add <provider> <reference> [https-origin] --approve','remove <reference> --approve','issue-cloudflare <account-id> <hours:1-72> --approve','list','chat','ensemble <contract.json> <workspace>','autonomous <manifest.json> <workspace>'],vault_location:dir,note:'Only the local terminal prompts for keys and PIN. No key values in command arguments. Store a separate permitted Cloudflare issuer under CLOUDFLARE_ISSUER_TOKEN to use issue-cloudflare.'});}
+function usage(){emit({commands:['providers','init <owner-label>','import <groq|xai|gemini|cloudflare|openai-compatible> ... --approve','add <provider> <reference> [https-origin] --approve','remove <reference> --approve','issue-cloudflare <account-id> <hours:1-72> --approve','list','chat','ensemble <contract.json> <workspace>','autonomous <manifest.json> <workspace>'],vault_location:dir,note:'Only the local terminal prompts for keys and PIN. No key values in command arguments. Store a separate permitted Cloudflare issuer under CLOUDFLARE_ISSUER_TOKEN to use issue-cloudflare.'});}
 try{
  if(!cmd||cmd==='--help'){usage();}
  else if(cmd==='providers'&&!args.length)emit(providerOnboarding());

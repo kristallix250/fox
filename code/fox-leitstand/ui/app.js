@@ -72,3 +72,39 @@ el('chat-form').onsubmit=async e=>{
   catch(e){chatLine('assistant','Auftrag nicht abgeschlossen: '+e.message);history.pop();}
   finally{chatSend.disabled=false;el('chat-clear').disabled=false;}
 };
+
+// Owner-local memory: the access token stays in this page, not browser storage or chat.
+const nerveOut=el('nerve-output'),nerveResults=el('nerve-results');
+async function nerveCall(action,data){
+ const r=await fetch('/api/memory/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-FOX-Memory-Token':el('nerve-token').value},body:JSON.stringify(data)});
+ const p=await r.json();if(!r.ok)throw Error(p.error);return p;
+}
+async function nerveAction(event,fn){event?.preventDefault();const button=event?.submitter??event?.currentTarget;if(button)button.disabled=true;nerveOut.textContent='Wird verarbeitet …';try{const result=await fn();nerveOut.textContent=fmt(result);}catch(e){nerveOut.textContent=e.message;}finally{if(button)button.disabled=false;}}
+try{
+ const status=await request('/api/memory/status');
+ if(status.enabled){el('nerve-panel').hidden=false;el('nerve-status').textContent='Nur mit separatem Sitzungsschlüssel; keine automatische Übertragung an Modelle.';if(status.provider&&status.provider!=='explicit-fallback'){el('nerve-reason').hidden=false;el('nerve-provider').textContent='Empfänger: '+status.provider+' (externe Verarbeitung möglich).';}}
+}catch{}
+el('nerve-recall').onsubmit=e=>nerveAction(e,async()=>{
+ const entries=await nerveCall('recall',{query:el('nerve-query').value});nerveResults.replaceChildren();
+ for(const entry of entries){const block=document.createElement('label'),check=document.createElement('input'),body=document.createElement('span');check.type='checkbox';check.value=entry.id;check.className='nerve-selected';body.textContent=entry.scope+' – '+entry.text+' (Quelle: '+entry.source+'; ID: '+entry.id+')';block.append(check,body);nerveResults.append(block);}
+ return {matches:entries.length};
+});
+el('nerve-verify').onclick=e=>nerveAction(e,()=>nerveCall('verify',{}));
+el('nerve-save').onsubmit=e=>nerveAction(e,async()=>{
+ const scope=el('nerve-scope').value,kind=el('nerve-kind').value,text=el('nerve-text').value,approved=el('nerve-consent').checked;
+ const data=scope==='short_term'?{text,approved}:{scope,kind,text,source:el('nerve-source').value,approved,...(['correction','forget'].includes(kind)?{target:el('nerve-target').value}:{})};
+ if(scope==='short_term'&&kind!=='fact')throw Error('Kurzzeit-Erinnerungen sind nur Sitzungsnotizen.');
+ const r=await nerveCall(scope==='short_term'?'short':'save',data);el('nerve-text').value='';el('nerve-consent').checked=false;nerveResults.replaceChildren();return r;
+});
+el('nerve-clear-short').onclick=e=>nerveAction(e,async()=>{const r=await nerveCall('clear-short',{approved:true});nerveResults.replaceChildren();return r;});
+el('nerve-reason').onsubmit=e=>nerveAction(e,async()=>{
+ const ids=[...nerveResults.querySelectorAll('.nerve-selected:checked')].map(x=>x.value),approved=el('nerve-external').checked;el('nerve-external').checked=false;
+ const r=await nerveCall('reason',{question:el('nerve-question').value,ids,approved,externalApproved:approved});return r;
+});
+el('nerve-chain').onsubmit=e=>nerveAction(e,async()=>{
+ const approved=el('nerve-chain-consent').checked;el('nerve-chain-consent').checked=false;return nerveCall('chain',{command:el('nerve-command').value,query:el('nerve-chain-query').value,approved});
+});
+
+el('nerve-lock').onclick=e=>nerveAction(e,async()=>{
+ const r=await nerveCall('lock',{approved:true});el('nerve-token').value='';el('nerve-question').value='';el('nerve-text').value='';el('nerve-query').value='';nerveResults.replaceChildren();el('nerve-status').textContent='Privater Gedächtniszugang gesperrt. Zum erneuten Öffnen FOX im Terminal neu starten.';for(const form of el('nerve-panel').querySelectorAll('form'))for(const control of form.elements)control.disabled=true;return r;
+});

@@ -11,6 +11,22 @@
 <form id="chat-form"><label>Fachbereich<select id="chat-role"><option value="bank">FOX-Werkzeugbank</option><option value="gaming">Gaming</option><option value="marketing">Marketing</option><option value="technology">Technologie &amp; Programmierung</option><option value="film">Film</option><option value="series">Serien</option><option value="fox">FOX</option></select></label>
 <label>Nachricht<textarea id="chat-input" rows="3" maxlength="4000" required placeholder="Was soll FOX planen, berechnen oder prüfen?"></textarea></label>
 <button id="chat-send" disabled>Senden</button> <button type="button" class="secondary" id="chat-clear">Neuer Chat</button></form></section>
+<section class="panel" id="nerve-panel" hidden><h2>FOX Nervensystem</h2>
+<p id="nerve-status" role="status">Privates Gedächtnis – keine automatische Erfassung.</p>
+<button type="button" class="secondary" id="nerve-lock">Gedächtniszugang sperren</button>
+<label>Lokaler Sitzungsschlüssel<input type="password" id="nerve-token" autocomplete="off" maxlength="64"></label>
+<form id="nerve-recall"><label>Gedächtnis durchsuchen<input id="nerve-query" maxlength="400"></label><button>Erinnerungen finden</button> <button type="button" class="secondary" id="nerve-verify">Integrität prüfen</button></form>
+<div id="nerve-results" role="log" aria-live="polite"></div>
+<form id="nerve-save"><div class="columns"><label>Gedächtnisbereich<select id="nerve-scope"><option value="knowledge">Wissen</option><option value="long_term">Langzeit</option><option value="short_term">Kurzzeit (RAM, 10 Min.)</option><option value="ui">UI</option><option value="automation">Automation</option><option value="play">Übung</option><option value="security">Sicherheit</option></select></label>
+<label>Eintragstyp<select id="nerve-kind"><option value="fact">Notiz / Fakt</option><option value="preference">Präferenz</option><option value="lesson">Lernerkenntnis</option><option value="correction">Korrektur</option><option value="forget">Nicht mehr verwenden</option></select></label></div>
+<label>Notiz<textarea id="nerve-text" maxlength="1600" rows="3" required></textarea></label>
+<label>Quelle<input id="nerve-source" maxlength="120" value="Nutzerangabe"></label>
+<label>Bei Korrektur / Nicht mehr verwenden: bisherige ID<input id="nerve-target" maxlength="64"></label>
+<label><input type="checkbox" id="nerve-consent" required> Ich will diesen Eintrag lokal speichern. Bei Nicht-mehr-verwenden bleibt die verschlüsselte Historie erhalten.</label><button>Speichern</button> <button type="button" class="secondary" id="nerve-clear-short">Kurzzeit leeren</button></form>
+<form id="nerve-reason" hidden><h3>Mit ausgewähltem Wissen schlussfolgern</h3><label>Fragestellung<textarea id="nerve-question" maxlength="2000" rows="3" required></textarea></label><p id="nerve-provider"></p><label><input id="nerve-external" type="checkbox" required> Nur die oben markierten Notizen und diese Frage an den angegebenen Modellanbieter übertragen.</label><button>Vorschlag erstellen</button></form>
+<form id="nerve-chain"><h3>Geprüfte lokale Kette</h3><label>Strukturierter FOX-Befehl<textarea id="nerve-command" rows="3" maxlength="24000" required placeholder=':route {"role":"gaming",...}'></textarea></label><label>Suchbegriffe für lokale Wissensverknüpfung<input id="nerve-chain-query" maxlength="400"></label><label><input type="checkbox" id="nerve-chain-consent" required> Lokale Kette ausführen und Ergebnisprüfsumme verknüpfen.</label><button>Kette ausführen</button></form>
+<pre id="nerve-output" aria-live="polite"></pre>
+</section>
 <section class="panel"><div class="eyebrow">01 / FOX → Fox-Marketing</div><h2>Projektübergabe</h2>
 <p>Fox verpackt deine Angaben mit einer Prüfsumme. Fox-Marketing übernimmt in den Entwurf nur Aussagen mit passender, von dir bestätigter Belegreferenz. Das ist keine unabhängige Prüfung und veröffentlicht nichts.</p>
 <button type="button" class="secondary" id="example">Testfall einsetzen</button>

@@ -1,0 +1,10 @@
+{
+  "source": "SYNTHETIC test data only - replace with dated, comparable owner-reviewed evidence",
+  "observed_at": "2026-12-19T00:00:00Z",
+  "kpi": {"impressions": 10000, "clicks": 1000, "conversions": 100, "new_customers": 80, "spend_cents": 10000, "revenue_cents": 30000},
+  "funnel": {"stages": [{"id":"visit","people":1000},{"id":"interest","people":400},{"id":"purchase","people":100}]},
+  "experiment": {"control":{"visitors":1000,"conversions":80},"variant":{"visitors":1000,"conversions":130},"alpha":0.05,"randomized":true,"preregistered":true,"reference":"SYNTHETIC experimental fixture; not a real experiment"},
+  "design": {"title":"FOX Architects","subtitle":"Eine lokale Werkzeugbank mit überprüfbaren Ergebnissen","language":"de","sections":[{"id":"value","title":"Werkzeuge für konkrete Aufgaben","description":"Strukturierte Werkzeuge, Nachweise und kontrollierte Freigaben."}],"signals":{"market_value":65,"competition":20,"vitality":90,"source":"SYNTHETIC design fixture","observed_at":"2026-12-19T00:00:00Z"}},
+  "targets":{"min_conversion_rate":0.08,"min_roas":2,"min_task_success":0.8,"max_task_seconds":60,"min_absolute_lift":0.02},
+  "user_review":{"participants":10,"successful":9,"median_task_seconds":24,"source":"SYNTHETIC usability fixture; replace with observed tests","accessibility_reviewed":true,"consented":true}
+}

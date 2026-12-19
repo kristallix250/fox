@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {readSecretFile} from './model-client.mjs';
 const VAULT='fox-credentials.bin';
 const presets=Object.freeze({
+ xai:{variable:'XAI_API_KEY',origin:'https://api.x.ai',onboarding:'https://console.x.ai/'},
  groq:{variable:'GROQ_API_KEY',origin:'https://api.groq.com',onboarding:'https://console.groq.com/keys'},
  gemini:{variable:'GEMINI_API_KEY',origin:'https://generativelanguage.googleapis.com',onboarding:'https://aistudio.google.com/apikey'},
  cloudflare:{variable:'CLOUDFLARE_API_TOKEN',origin:'https://api.cloudflare.com',onboarding:'https://dash.cloudflare.com/profile/api-tokens'},
@@ -53,7 +54,7 @@ export async function storeCredential({directory,pin,provider,name,token,origin,
   return {decision:'STORED',provider,name,origin:bound,owner:data.owner};});
 }
 export async function importExistingCredentials({directory,pin,providers,env=process.env,approved=false}){
- if(approved!==true||!Array.isArray(providers)||providers.length<1||providers.length>4||new Set(providers).size!==providers.length||providers.some(p=>!own(presets,p)))throw Error('Select and approve explicit provider references.');
+ if(approved!==true||!Array.isArray(providers)||providers.length<1||providers.length>5||new Set(providers).size!==providers.length||providers.some(p=>!own(presets,p)))throw Error('Select and approve explicit provider references.');
  const dir=await ownerKeyDirectory(directory);
  // Only provider-specific declared references; no scanning environment names, accounts or arbitrary paths.
  return locked(dir,async()=>{const {data}=await readStore(dir,pin),results=[];

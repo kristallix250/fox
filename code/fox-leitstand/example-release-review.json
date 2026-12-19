@@ -1,0 +1,7 @@
+{
+  "market_contract": "example-market-review.json",
+  "owner_reviewed": false,
+  "runs": 10,
+  "max_cycles": 2,
+  "budget_ms": 10
+}

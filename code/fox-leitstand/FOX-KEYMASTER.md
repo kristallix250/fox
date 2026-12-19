@@ -75,3 +75,7 @@ Die EULA `FOX-ARCHITECTS-EULA.md` ist ein separater Entwurf und ändert die best
 
 **Copyright (c) 2026 SÆPHRiX — AGPL-3.0-or-later**  
 **Fox Architects — Projektzeichnung**
+
+## xAI / Grok
+
+`npm run keymaster -- add xai XAI_API_KEY --approve`; eigener gebundener Ursprung `https://api.x.ai`. Details und Live-Replay-Prüfung in [FOX-NERVOUS-SYSTEM.md](FOX-NERVOUS-SYSTEM.md). Groq und xAI sind unterschiedliche Anbieter.

@@ -1,6 +1,6 @@
 {
   "name": "fox-schnittstellen",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -34,7 +34,9 @@
     "verify:architects": "node scripts/verify-architects-release.mjs",
     "architects:key": "node scripts/architects-key.mjs",
     "keymaster": "node scripts/fox-keymaster.mjs",
-    "fox:terminal": "node scripts/fox-terminal.mjs"
+    "fox:terminal": "node scripts/fox-terminal.mjs",
+    "nerve": "node scripts/fox-nerve.mjs",
+    "nerve:benchmark": "node scripts/nerve-cache-benchmark.mjs --local-test"
   },
   "license": "AGPL-3.0-or-later"
 }

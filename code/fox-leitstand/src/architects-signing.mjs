@@ -100,7 +100,10 @@ export async function verifyRelease({publicKeyPath,expectedFingerprint,manifestP
 // Domain-separated encrypted credential store; never share with model tools.
 export const protectCredentialBytes=(bytes,pin)=>seal(bytes,pin,VAULT_MAGIC);
 export const openCredentialBytes=(blob,pin)=>unseal(blob,pin,VAULT_MAGIC,512000);
-export {privateDir as ownerKeyDirectory,boundedRead as readOwnerFile};
+const MEMORY_MAGIC=Buffer.from('FOXMEM01','ascii');
+export const protectMemoryBytes=(bytes,pin)=>seal(bytes,pin,MEMORY_MAGIC);
+export const openMemoryBytes=(blob,pin)=>unseal(blob,pin,MEMORY_MAGIC,4096);
+export {privateDir as ownerKeyDirectory,boundedRead as readOwnerFile,disallowShared as assertOwnerPrivateLocation};
 export async function proveMasterIdentity(directory,pin,expectedFingerprint=null){
  const dir=await privateDir(directory),blob=await boundedRead(join(dir,PRIVATE),{max:2048,privateFile:true}),pub=await boundedRead(join(dir,PUBLIC),{max:1024});
  const fingerprint=hash(pub);if(expectedFingerprint!==null&&(!isHex(expectedFingerprint)||!timingSafeEqual(Buffer.from(fingerprint,'hex'),Buffer.from(expectedFingerprint,'hex'))))throw Error('Owner identity fingerprint mismatch.');

@@ -82,3 +82,7 @@ Gaming, Marketing, Technologie, Film und Serien, jeweils mit eigenem Rollenprofi
 
 ## FOX 0.8 – Werkzeugbank und Multiplikator
 [FOX-TOOLBANK.md](FOX-TOOLBANK.md): ein gemeinsamer MCP-/IPC-Einstieg für registrierte Fachwerkzeuge, Suchfunktion, fachübergreifende Kits, sichere Ausführung, finite Multiplikatorprofile und kombinierte Abnahme.
+
+## FOX Nervensystem und Eminence 0.14.0
+
+[FOX-NERVOUS-SYSTEM.md](FOX-NERVOUS-SYSTEM.md) — Grok (xAI), verknüpfte verschlüsselte Gedächtnisse, lokale Nutzerauswahl, sichere Wiederherstellung, Engpassprüfung und gemeinsame Release-Kette. Die vorhandenen Freigaben bleiben erhalten.
