@@ -12,6 +12,9 @@ import {series} from "./series.mjs";
 import {gamingDeep,marketingDeep,technologyDeep,filmDeep,seriesDeep} from "./deep-tools.mjs";
 import {masteryTools} from "./mastery.mjs";
 import {bankTools} from "./capability-bank.mjs";
+import {competenceTools} from "./competence-bank.mjs";
+import {commandTools} from "./command-engine.mjs";
+let bankTable;
 const roles=Object.freeze({fox:Object.freeze(fox),marketing:Object.freeze({...marketing,...marketingSpecialist,...marketingDeep,...masteryTools("marketing")}),gaming:Object.freeze({...gaming,...gamingExtra,...gamingDeep,...masteryTools("gaming")}),technology:Object.freeze({...technology,...technologyDeep,...masteryTools("technology")}),film:Object.freeze({...film,...filmDeep,...masteryTools("film")}),series:Object.freeze({...series,...seriesDeep,...masteryTools("series")})});
 export const LINE_MAX=128*1024;
 const own=(o,k)=>Object.hasOwn(o,k);
@@ -21,7 +24,7 @@ const protocols=new Set(["2025-11-25","2025-06-18","2025-03-26"]);
 const annotations=Object.freeze({readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false});
 export function createRegistry(role){
  if(role!=="bank"&&!own(roles,role))throw new Error("Unbekannte Rolle.");
- const table=role==="bank"?bankTools(createRegistry):roles[role];
+ const table=role==="bank"?(bankTable??=Object.freeze({...bankTools(createRegistry),...competenceTools(createRegistry),...commandTools(createRegistry)})):roles[role];
  return Object.freeze({
   list:()=>Object.entries(table).map(([name,t])=>({name,description:t.description,inputSchema:t.inputSchema,annotations})),
   call(name,args){

@@ -1,0 +1,370 @@
+{
+  "version": "0.9.0",
+  "decision": "PASS",
+  "complete_graph": {
+    "nodes": 2010,
+    "edges": 2191,
+    "counts": {
+      "domain": 6,
+      "tool": 168,
+      "discipline": 80,
+      "competence": 178,
+      "method": 1078,
+      "criterion": 500
+    },
+    "prerequisites": 47,
+    "cross_domain_prerequisites": 8,
+    "tool_supported_competences": 140,
+    "mastery_claim": false
+  },
+  "registered_bank_tools": [
+    "fox_bank_inventory",
+    "fox_bank_search",
+    "fox_bank_describe",
+    "fox_bank_execute",
+    "fox_bank_kit",
+    "fox_bank_multiplier",
+    "fox_competence_inventory",
+    "fox_competence_search",
+    "fox_competence_describe",
+    "fox_competence_path",
+    "fox_competence_exam_chain",
+    "fox_command_catalog",
+    "fox_command_run",
+    "fox_strategy_engine"
+  ],
+  "command": {
+    "runs": 20,
+    "actual_tool_calls": 40,
+    "model_calls": 0,
+    "first_roundtrip_ms": 2.591,
+    "warm_roundtrip_median_ms": 0.313,
+    "all_passed": true,
+    "benchmark_scope": "Local synthetic 3×3 route, warm IPC; not a market or general latency claim."
+  },
+  "strategy": {
+    "decision": "PASS",
+    "recommendation": "4-domains",
+    "pareto": [
+      "3-domains",
+      "4-domains"
+    ],
+    "ranking": [
+      "4-domains",
+      "3-domains"
+    ],
+    "compared": [
+      {
+        "id": "2-domains",
+        "eligible": true,
+        "score": 0.2333333333333333,
+        "values": {
+          "workers": 20,
+          "surviving-rps": 800
+        },
+        "decision": "PASS",
+        "actual_tool_calls": 1,
+        "exam": [
+          {
+            "step": "capacity",
+            "checks": [
+              {
+                "path": [
+                  "surviving_capacity"
+                ],
+                "op": "gte",
+                "expected": 800,
+                "actual": 800,
+                "passed": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3-domains",
+        "eligible": true,
+        "score": 0.35,
+        "values": {
+          "workers": 15,
+          "surviving-rps": 800
+        },
+        "decision": "PASS",
+        "actual_tool_calls": 1,
+        "exam": [
+          {
+            "step": "capacity",
+            "checks": [
+              {
+                "path": [
+                  "surviving_capacity"
+                ],
+                "op": "gte",
+                "expected": 800,
+                "actual": 800,
+                "passed": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4-domains",
+        "eligible": true,
+        "score": 0.44666666666666666,
+        "values": {
+          "workers": 16,
+          "surviving-rps": 960
+        },
+        "decision": "PASS",
+        "actual_tool_calls": 1,
+        "exam": [
+          {
+            "step": "capacity",
+            "checks": [
+              {
+                "path": [
+                  "surviving_capacity"
+                ],
+                "op": "gte",
+                "expected": 800,
+                "actual": 960,
+                "passed": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "metrics": [
+      {
+        "name": "workers",
+        "path": [
+          "capacity",
+          "total_workers"
+        ],
+        "direction": "min",
+        "min": 0,
+        "max": 30,
+        "weight": 70
+      },
+      {
+        "name": "surviving-rps",
+        "path": [
+          "capacity",
+          "surviving_capacity"
+        ],
+        "direction": "max",
+        "min": 800,
+        "max": 1200,
+        "weight": 30
+      }
+    ],
+    "actual_tool_calls": 3,
+    "model_calls": 0,
+    "scope": "Ranks actual tool outputs under owner-defined bounds and weights; estimated inputs remain estimates, not market guarantees."
+  },
+  "autonomy": {
+    "run_id": "fb398a2f-1aa6-48b3-8104-2dd1bece3644",
+    "project": "FOX-Metacause",
+    "manifest_hash": "6c7ea70ac1cf18e1f979cda660a05f1eac9e016ac3b368c2bd5a90e8d0f3319b",
+    "decision": "PASS",
+    "stop_reason": "verified_regression_and_zero_model_reuse",
+    "max_requests": 20,
+    "model_calls": 20,
+    "actual_tool_calls": 25,
+    "cycles": [
+      {
+        "cycle": 1,
+        "primary_chain": {
+          "name": "FOX-PRODUCTION",
+          "all_passed": true,
+          "model_calls": 20,
+          "actual_tool_calls": 20,
+          "projects": [
+            {
+              "project": "FOX-Model-Practice",
+              "run_id": "6aa3fc44-3f8a-4c7b-a5e5-fd5d9911ce66",
+              "contract_hash": "f38b3018239ea278abb3a5bbe6000aa6fea92725282ed1651432af82286cd20d",
+              "report_hash": "aecb95686d2a8d06003b828e864195db8c34f76dddf73b712ce9f762882179a5",
+              "decision": "PASS",
+              "model_calls": 20,
+              "actual_tool_calls": 20,
+              "attempts": [
+                "FAIL",
+                "PASS"
+              ],
+              "winners": [
+                {
+                  "task": "game-route",
+                  "provider": "scripted-fixture-beta",
+                  "source": "provider"
+                },
+                {
+                  "task": "marketing-frequency",
+                  "provider": "scripted-fixture-beta",
+                  "source": "provider"
+                },
+                {
+                  "task": "technology-capacity",
+                  "provider": "scripted-fixture-beta",
+                  "source": "provider"
+                },
+                {
+                  "task": "film-render",
+                  "provider": "scripted-fixture-beta",
+                  "source": "provider"
+                },
+                {
+                  "task": "series-recap",
+                  "provider": "scripted-fixture-beta",
+                  "source": "provider"
+                }
+              ]
+            }
+          ]
+        },
+        "improvement_chain": {
+          "chain": "FOX-METACAUSE",
+          "observed_evidence": [
+            {
+              "project": "FOX-Model-Practice",
+              "run_id": "6aa3fc44-3f8a-4c7b-a5e5-fd5d9911ce66",
+              "report_hash": "aecb95686d2a8d06003b828e864195db8c34f76dddf73b712ce9f762882179a5",
+              "contract_hash": "f38b3018239ea278abb3a5bbe6000aa6fea92725282ed1651432af82286cd20d"
+            }
+          ],
+          "quality_gate": "PASS",
+          "promotions": [
+            {
+              "promoted": 5,
+              "evidence_run": "6aa3fc44-3f8a-4c7b-a5e5-fd5d9911ce66",
+              "exam_hash": "e9b338594826e24b8a7796b84bb59d6fbfcc6eb9aecaa17a3ab32493568ee6aa"
+            }
+          ],
+          "regressed": false,
+          "model_requests_saved_vs_previous": 0,
+          "feedback": "Verified strategies available for independent replay on the next cycle.",
+          "verified_memory_replay": false,
+          "allowed_actions": [
+            "learn approved candidates",
+            "retain passing strategies",
+            "replay frozen assertions"
+          ],
+          "forbidden_actions": [
+            "modify acceptance criteria",
+            "change FOX core",
+            "spend outside request budget",
+            "self-deploy"
+          ]
+        },
+        "remaining_requests": 0
+      },
+      {
+        "cycle": 2,
+        "primary_chain": {
+          "name": "FOX-PRODUCTION",
+          "all_passed": true,
+          "model_calls": 0,
+          "actual_tool_calls": 5,
+          "projects": [
+            {
+              "project": "FOX-Model-Practice",
+              "run_id": "eff618b1-9b3f-437f-ae24-265d63fec54f",
+              "contract_hash": "f38b3018239ea278abb3a5bbe6000aa6fea92725282ed1651432af82286cd20d",
+              "report_hash": "a4e038f50158d5b4927ac290c199b3fb6fda36b9145716ccc564f7a3f6bec0dc",
+              "decision": "PASS",
+              "model_calls": 0,
+              "actual_tool_calls": 5,
+              "attempts": [
+                "PASS"
+              ],
+              "winners": [
+                {
+                  "task": "game-route",
+                  "provider": "scripted-fixture-beta",
+                  "source": "verified-memory"
+                },
+                {
+                  "task": "marketing-frequency",
+                  "provider": "scripted-fixture-beta",
+                  "source": "verified-memory"
+                },
+                {
+                  "task": "technology-capacity",
+                  "provider": "scripted-fixture-beta",
+                  "source": "verified-memory"
+                },
+                {
+                  "task": "film-render",
+                  "provider": "scripted-fixture-beta",
+                  "source": "verified-memory"
+                },
+                {
+                  "task": "series-recap",
+                  "provider": "scripted-fixture-beta",
+                  "source": "verified-memory"
+                }
+              ]
+            }
+          ]
+        },
+        "improvement_chain": {
+          "chain": "FOX-METACAUSE",
+          "observed_evidence": [
+            {
+              "project": "FOX-Model-Practice",
+              "run_id": "eff618b1-9b3f-437f-ae24-265d63fec54f",
+              "report_hash": "a4e038f50158d5b4927ac290c199b3fb6fda36b9145716ccc564f7a3f6bec0dc",
+              "contract_hash": "f38b3018239ea278abb3a5bbe6000aa6fea92725282ed1651432af82286cd20d"
+            }
+          ],
+          "quality_gate": "PASS",
+          "promotions": [
+            {
+              "promoted": 5,
+              "evidence_run": "eff618b1-9b3f-437f-ae24-265d63fec54f",
+              "exam_hash": "52f6c635e3a0112e8dc807feea47a4b55b1372a4a6e5ac14a9a1c1816f36d1e2"
+            }
+          ],
+          "regressed": false,
+          "model_requests_saved_vs_previous": 20,
+          "feedback": "Verified strategies available for independent replay on the next cycle.",
+          "verified_memory_replay": true,
+          "allowed_actions": [
+            "learn approved candidates",
+            "retain passing strategies",
+            "replay frozen assertions"
+          ],
+          "forbidden_actions": [
+            "modify acceptance criteria",
+            "change FOX core",
+            "spend outside request budget",
+            "self-deploy"
+          ]
+        },
+        "remaining_requests": 0
+      }
+    ],
+    "scope": "Two interlocking causal chains; passing only requires the fixed tasks and fresh verified-memory regression. No model-weight update, open-ended self-modification, automatic spend or market superiority claim."
+  },
+  "provider_test": "Two scripted fixture providers, actual IPC specialist tools. No live external inference, no financial claims.",
+  "test_suite": {
+    "tests": 87,
+    "pass": 87,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "base_commit": "53ff5d9d4229ffd6277470edffd8411c789d0026",
+  "previous_evidence_preserved": [
+    "ABNAHME-TOOLBANK.json",
+    "ABNAHME-AGENT.json",
+    "ABNAHME-RELEASE.json",
+    "FOX-BANK-INVENTAR.json",
+    "FOX-0.7-BUILD-PLAN.json",
+    "LERNPHASEN-NACHWEIS.json"
+  ],
+  "cloudflare": "Prior deployment unchanged; new features have been verified in local MCP/IPC and loopback chat only."
+}

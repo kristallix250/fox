@@ -1,0 +1,15 @@
+{
+  "allow_parallel_learning": true,
+  "max_requests": 24,
+  "max_parallel": 2,
+  "providers": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "token_env": "GROQ_API_KEY",
+      "token_file_env": "GROQ_API_KEY_FILE",
+      "timeout_ms": 30000,
+      "max_tokens": 4096
+    }
+  ]
+}

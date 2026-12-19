@@ -108,3 +108,14 @@ export function modelFromEnv(env=process.env,{fetchImpl=fetch}={}){
  if(provider==='openai-compatible')return createModelClient({...opts,url:env.FOX_MODEL_URL,token:secret(env,'FOX_MODEL_TOKEN','FOX_MODEL_TOKEN_FILE')});
  throw Error('Unknown FOX_MODEL_PROVIDER.');
 }
+
+// Separate approval for parallel learning: no automatic scanning of credentials.
+export function learningPoolFromEnv(env=process.env,{fetchImpl=fetch}={}){
+ const path=env.FOX_LEARNING_PROFILE;if(!path)throw Error('Set FOX_LEARNING_PROFILE to an explicitly approved non-secret provider configuration.');
+ const s=lstatSync(resolve(path));if(!s.isFile()||s.size>32000)throw Error('Invalid learning profile file.');
+ const p=JSON.parse(readFileSync(resolve(path),'utf8'));
+ if(!plain(p)||Object.keys(p).some(k=>!['providers','allow_parallel_learning','max_requests','max_parallel'].includes(k))||p.allow_parallel_learning!==true||!Array.isArray(p.providers)||p.providers.length<1||p.providers.length>4||!Number.isSafeInteger(p.max_requests)||p.max_requests<1||p.max_requests>200||!Number.isSafeInteger(p.max_parallel)||p.max_parallel<1||p.max_parallel>4)throw Error('Explicit parallel learning approval and finite request limits required.');
+ const clients=p.providers.map(x=>fromProfile(x,env,fetchImpl));
+ if(new Set(clients.map(c=>c.identity)).size!==clients.length)throw Error('Duplicate learning provider/model.');
+ return {clients,maxRequests:p.max_requests,maxParallel:p.max_parallel,approved:true};
+}

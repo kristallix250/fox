@@ -84,3 +84,4 @@ export async function runAgentPhase({contract,directory,model}){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  try{const [file,directory]=process.argv.slice(2);if(!file||!directory)throw Error('node src/agent-learning.mjs CONTRACT.json WORKSPACE');const bytes=await readFile(file);if(bytes.length>256000)throw Error('Contract too large.');const r=await runAgentPhase({contract:JSON.parse(bytes.toString('utf8')),directory,model:modelFromEnv()});console.log(JSON.stringify({run_id:r.run_id,decision:r.decision,attempts:r.attempts.map(a=>a.exam.decision)}));if(r.decision!=='PASS')process.exitCode=1;}catch(e){console.error(e.message);process.exitCode=1;}
 }
+export {validate as validateAgentContract,assemble as assembleAgentProposal,examine as examineAgentAssertions,propose as proposeAgentCandidate};

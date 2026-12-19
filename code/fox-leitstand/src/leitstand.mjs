@@ -48,9 +48,14 @@ export async function startLeitstand(port=4173,{model=modelConfigured()?modelFro
       for await(const chunk of req)data.push(chunk);
       const body=JSON.parse(Buffer.concat(data).toString('utf8'));
       if(req.url==='/api/chat'){
+        if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['role','messages'].includes(k))||!workers.has(body.role)||!Array.isArray(body.messages)||body.messages.length<1||body.messages.length>12)return error(400,'Ungültige Chat-Anfrage.');
+        const last=body.messages.at(-1);
+        if(last?.role==='user'&&typeof last.text==='string'&&/^:(?:route|render|chain|strategy)\s/.test(last.text)){
+          const result=await workers.get('bank').call('fox_command_run',{command:last.text});
+          return send(200,{answer:'Werkzeugkette: '+result.decision+' · '+result.actual_tool_calls+' Werkzeugaufrufe · 0 Modellaufrufe',evidence:[{tool:'fox_command_run',result}],model:null});
+        }
         if(!model)return error(503,'Kein Modell konfiguriert. Modellanbieter und Schlüsselreferenz konfigurieren.');
         if(chatBusy)return error(429,'Chat läuft bereits.');
-        if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['role','messages'].includes(k))||!workers.has(body.role))return error(400,'Ungültige Chat-Anfrage.');
         chatBusy=true;
         try{return send(200,await toolChat({model,role:body.role,messages:body.messages,worker:workers.get(body.role)}));}
         finally{chatBusy=false;}

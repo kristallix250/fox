@@ -1,0 +1,28 @@
+{
+  "steps": [
+    {
+      "id": "capacity",
+      "role": "technology",
+      "tool": "technology_failover_capacity",
+      "args": {
+        "peak_rps": 800,
+        "worker_rps": 100,
+        "utilization": 0.8,
+        "domains": {"$input": ["domains"]},
+        "lost_domains": 1
+      },
+      "checks": [
+        {"path": ["surviving_capacity"], "op": "gte", "expected": 800}
+      ]
+    }
+  ],
+  "variants": [
+    {"id": "2-domains", "inputs": {"domains": 2}},
+    {"id": "3-domains", "inputs": {"domains": 3}},
+    {"id": "4-domains", "inputs": {"domains": 4}}
+  ],
+  "metrics": [
+    {"name": "workers", "path": ["capacity", "total_workers"], "direction": "min", "min": 0, "max": 30, "weight": 70},
+    {"name": "surviving-rps", "path": ["capacity", "surviving_capacity"], "direction": "max", "min": 800, "max": 1200, "weight": 30}
+  ]
+}
