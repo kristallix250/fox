@@ -35,7 +35,8 @@ class FoxKernInstanzen:
 
     ANZAHL = 5
 
-    def __init__(self, modell: LokalesModell | None = None, muster_ordner: Path | None = None, zustand_ordner: Path | None = None, sentinel: bool = False):
+    def __init__(self, modell: LokalesModell | None = None, muster_ordner: Path | None = None, zustand_ordner: Path | None = None, sentinel: bool = False, nexus=None):
+        self.nexus = nexus
         wissen = wissen_laden()
         modell = modell or LokalesModell()
         self.instanzen = [FoxInstanz(n, wissen, modell, muster_ordner, zustand_ordner) for n in range(1, self.ANZAHL + 1)]
@@ -70,6 +71,11 @@ class FoxKernInstanzen:
 
     def frage(self, text: str, absender: str = "gast", klone: int = 1) -> dict:
         """klone=1: eine passende Instanz. klone=2..5: mehrere Instanzen, Konsens wählt die beste Antwort."""
+        if self.nexus is not None:
+            return self.nexus.invoke(self._frage, text, absender, klone)
+        return self._frage(text, absender, klone)
+
+    def _frage(self, text: str, absender: str, klone: int) -> dict:
         klone = max(1, min(self.ANZAHL, int(klone)))
         klone = max(klone, EFF.klone_mindestens(text, self.ANZAHL))   # Dimensionsdoppelgaenger: mindestens 2 Kopien, nie ueber 5
         erste = self.waehle(text)
@@ -81,7 +87,10 @@ class FoxKernInstanzen:
                 "konsens_score": score, "ergebnisse": ergebnisse}
 
     def _lage(self) -> dict:
-        return {"instanzen": self.ANZAHL, "oben": sum(1 for i in self.instanzen if i.laeuft), "bearbeitet": {i.name: i.bearbeitet for i in self.instanzen}}
+        lage = {"instanzen": self.ANZAHL, "oben": sum(1 for i in self.instanzen if i.laeuft), "bearbeitet": {i.name: i.bearbeitet for i in self.instanzen}}
+        if self.nexus is not None:
+            lage["nexus"] = self.nexus.snapshot()
+        return lage
 
     def status(self) -> dict:
         modell = self.instanzen[0].modell
