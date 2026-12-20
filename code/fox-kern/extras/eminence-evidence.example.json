@@ -1,0 +1,11 @@
+{
+  "unit_tests": false,
+  "integration_tests": false,
+  "security_review": false,
+  "rollback_test": false,
+  "user_journey_tests": false,
+  "owner_approval": false,
+  "fps_4k": null,
+  "resolution": null,
+  "hardware": ""
+}
