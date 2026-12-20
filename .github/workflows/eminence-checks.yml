@@ -1,0 +1,18 @@
+name: FOX Eminence checks
+on:
+  push:
+    branches: [fox-transcendence-eminence]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release evidence evaluator
+        working-directory: code/fox-kern/extras
+        run: python3 -m unittest -v test_eminence_gate
