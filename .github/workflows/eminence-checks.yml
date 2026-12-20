@@ -1,7 +1,7 @@
 name: FOX Eminence checks
 on:
   push:
-    branches: [fox-transcendence-eminence]
+    branches: [main, fox-transcendence-eminence]
   pull_request:
     branches: [main]
   workflow_dispatch:
