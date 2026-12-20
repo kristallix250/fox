@@ -15,4 +15,4 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify release evidence evaluator
         working-directory: code/fox-kern/extras
-        run: python3 -m unittest -v test_eminence_gate test_eminence_cli test_velocity_metrics test_nexus test_cortex_grok
+        run: python3 -m unittest -v test_eminence_gate test_eminence_cli test_velocity_metrics test_nexus test_cortex_grok test_cortex_memory
